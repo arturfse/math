@@ -1,0 +1,55 @@
+{"version": "0.1.0",
+ "sandboxed": false,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "kernel_reports":
+  {"nanoda":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "lean4lean":
+   {"output":
+    {"proc":
+     {"stdout":
+      "[anonymous]:thmDecl _private.Susceptibility.Graph.RowData.0.Susceptibility.Graph.Seeds.first_at_one._proof_1_1: lean4lean took 1072\n[anonymous]:thmDecl _private.Susceptibility.Graph.RowData.0.Susceptibility.Graph.Seeds.table_at_one._proof_1_1: lean4lean took 1838\n[anonymous]:thmDecl _private.Susceptibility.Graph.RowData.0.Susceptibility.Graph.Seeds.first_bits._proof_1_1: lean4lean took 3402\n[anonymous]:thmDecl _private.Susceptibility.Graph.Coefficients.0.Susceptibility.Graph.Packed.wide_slope._proof_1_1: lean4lean took 1183\n[anonymous]:thmDecl _private.Susceptibility.Graph.Coefficients.0.Susceptibility.Graph.Packed.wide_right._proof_1_1: lean4lean took 1220\n[anonymous]:thmDecl _private.Susceptibility.Graph.Coefficients.0.Susceptibility.Graph.Packed.wide_left._proof_1_1: lean4lean took 1148\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through385._proof_1: lean4lean took 23205\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through336._proof_1: lean4lean took 12538\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through304._proof_1: lean4lean took 12019\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through272._proof_1: lean4lean took 8233\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through256._proof_1: lean4lean took 7097\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through240._proof_1: lean4lean took 6007\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through208._proof_1: lean4lean took 4789\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through192._proof_1: lean4lean took 4141\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through176._proof_1: lean4lean took 3231\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through112._proof_1: lean4lean took 1373\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through128._proof_1: lean4lean took 1606\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through144._proof_1: lean4lean took 2024\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through160._proof_1: lean4lean took 2310\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through224._proof_1: lean4lean took 5438\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through288._proof_1: lean4lean took 8450\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through320._proof_1: lean4lean took 11355\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through352._proof_1: lean4lean took 12857\n[anonymous]:thmDecl _private.Susceptibility.Graph.Numerical.0.Susceptibility.Graph.Expansion.through368._proof_1: lean4lean took 13244\nchecked 54257 declarations\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 54260 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-leche":
+   {"output":
+    {"proc":
+     {"stdout": "con-leche: accepted 54260 declarations (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 2.4s (index 0.1s), check 61.1s\ncon-leche: stats: check (one worker): 61.147s wall, 1 worker, 54260 records, busy 61.133s (99.9%)\n"}},
+    "judgement": "success"},
+   "Lean paranoid":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "export_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "config":
+  {"theorem_names": ["Susceptibility.Graph.theorem11"],
+   "solution_module": "Susceptibility.Graph.Article",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "external_kernels":
+   {"nanoda": ["nanoda_bin"],
+    "lean4lean": ["lean4lean", "--import"],
+    "con-ron": ["con-ron", "--verified", "--jobs=1"],
+    "con-leche": ["con-leche", "--verified", "--jobs=1"],
+    "Lean paranoid": ["leanchecker-paranoid", "--silent", "--from-export"]},
+   "definition_names": [],
+   "challenge_module": "Susceptibility.Graph.Excursion"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "accepted"}

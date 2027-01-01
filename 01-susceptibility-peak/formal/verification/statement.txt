@@ -1,0 +1,31 @@
+structure Susceptibility.Graph.Peak (g : ℝ → ℝ) (z : ℝ) : Prop
+number of parameters: 2
+fields:
+  Susceptibility.Graph.Peak.bracket : z ∈ Ioo lower upper
+  Susceptibility.Graph.Peak.critical : deriv g z = 0
+  Susceptibility.Graph.Peak.only : ∀ (x : ℝ), deriv g x = 0 → x = z
+  Susceptibility.Graph.Peak.left : ∀ x < z, 0 < deriv g x
+  Susceptibility.Graph.Peak.right : ∀ (x : ℝ), z < x → deriv g x < 0
+  Susceptibility.Graph.Peak.curvature : deriv (deriv g) z < 0
+  Susceptibility.Graph.Peak.maximum : ∀ (x : ℝ), x ≠ z → g x < g z
+constructor:
+  Susceptibility.Graph.Peak.mk {g : ℝ → ℝ} {z : ℝ} (bracket : z ∈ Ioo lower upper) (critical : deriv g z = 0)
+    (only : ∀ (x : ℝ), deriv g x = 0 → x = z) (left : ∀ x < z, 0 < deriv g x) (right : ∀ (x : ℝ), z < x → deriv g x < 0)
+    (curvature : deriv (deriv g) z < 0) (maximum : ∀ (x : ℝ), x ≠ z → g x < g z) : Peak g z
+def Susceptibility.Graph.lower : ℝ :=
+1008817680289224 / 1000000000000000
+def Susceptibility.Graph.upper : ℝ :=
+1008817680289225 / 1000000000000000
+def Susceptibility.Graph.tightL : ℝ :=
+1008817680289224291912063856 / 10 ^ 27
+def Susceptibility.Graph.tightU : ℝ :=
+1008817680289224291912063857 / 10 ^ 27
+Susceptibility.Graph.theorem11 : ∃ z, Peak (deriv (Real.log ∘ profile)) z ∧ z ∈ Ioo tightL tightU
+'Susceptibility.Graph.theorem11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Susceptibility.Graph.Wright.answer :
+  ∃ z,
+    1 < z ∧
+      StrictMonoOn (deriv (Real.log ∘ Wright.f)) (Iic z) ∧
+        StrictAntiOn (deriv (Real.log ∘ Wright.f)) (Ici z) ∧
+          ∀ (x : ℝ), x ≠ z → deriv (Real.log ∘ Wright.f) x < deriv (Real.log ∘ Wright.f) z
+'Susceptibility.Graph.Wright.answer' depends on axioms: [propext, Classical.choice, Quot.sound]

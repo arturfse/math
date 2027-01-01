@@ -1,0 +1,1176 @@
+% Standalone manuscript. All bibliography entries and the exact verifier are inline.
+% Run the build script in submission to prepare the Hexagon deposit.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=27mm,outer=27mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,xcolor,fancyhdr,fancyvrb}
+\usepackage{upquote}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{20,57,79}
+\definecolor{link}{RGB}{12,82,104}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Strict unimodality of the logarithmic derivative of susceptibility in the critical random graph},
+  pdfauthor={},pdfsubject={Critical Erdos-Renyi random graphs and the Janson-Warnke questions}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Critical random graphs}
+\fancyhead[R]{\small\itshape Strict unimodality of the susceptibility log-derivative}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ls}{\lambda_*}
+\newcommand{\gs}{g_*}
+\newcommand{\fs}{f_*}
+\newcommand{\cs}{c_*}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\refsec}[1]{Section~\ref{#1}}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}}{}#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Strict unimodality of the logarithmic derivative\\[3pt]
+   of susceptibility in the critical random graph\par}
+\end{center}
+\begin{abstract}
+Let \(C(v)\) be the component of a fixed vertex \(v\) in
+\(G(n,n^{-1}+\lambda n^{-4/3})\). Write \(f(\lambda)\) for the limit
+of \(n^{-1/3}\mathbb E|C(v)|\).
+Janson and Warnke asked whether \(g=(\log f)'\) is unimodal with a
+unique maximum. We prove that \(g\) increases strictly up to
+\(\lambda_*=1.008817680289224\ldots\) and decreases strictly
+thereafter, with \(g''(\lambda_*)<0\). This confirms their conjecture
+that \(\lambda_*>1\). We bound \(g'\) analytically on the tails.
+On \([-3,3]\) an integer calculation certifies that \(g'\) changes
+sign exactly once. Starting from the integral formula for \(f\),
+we formalized the proof in Lean~4 with Mathlib.
+\end{abstract}
+
+\sect{The question}\label{intro}
+In \(G(n,p)\) each edge is present independently with probability
+\(p\). Fix a vertex \(v\). The expected size of its component \(C(v)\)
+is the susceptibility
+\[
+  \chi_n(p)=\E_p|C(v)|=\frac1n\E_p\sum_i |C_i|^2,
+\]
+where the \(C_i\) are the components. At what value of \(p\) does a
+small increase in edge probability give the largest percentage increase
+in susceptibility?
+
+In the critical window, Janson and Warnke~\cite[Theorem~1.3]{JW} set
+\begin{equation}\label{window}
+ p_n(\lambda)=n^{-1}+\lambda n^{-4/3},\qquad
+ F_n(\lambda)=n^{-1/3}\chi_n(p_n(\lambda)).
+\end{equation}
+For each fixed \(\lambda\in\R\) they proved that
+\[
+ F_n(\lambda)\longrightarrow f(\lambda)>0,\qquad
+ (\log F_n)'(\lambda)\longrightarrow g(\lambda):=(\log f)'(\lambda).
+\]
+The plot just after their Theorem~1.3 makes it hard to tell whether
+\(g\) peaks at \(1\) or slightly to the right. Indeed, the maximum
+exceeds \(g(1)\) by only \(1.55\cdot10^{-5}\) to three significant
+figures (Figure~\ref{fig:profile}). They asked whether the maximizer
+is unique and whether \(g\) is unimodal.
+
+\begin{theorem}\label{main}
+There is exactly one zero \(\ls\) of \(g'\).
+\[
+ g'(\lambda)>0\quad(\lambda<\ls),\qquad g''(\ls)<0,\qquad
+ g'(\lambda)<0\quad(\lambda>\ls).
+\]
+The unique global maximizer satisfies
+\[
+ 1.008817680289224<\ls<1.008817680289225.
+\]
+\end{theorem}
+
+The \hyperref[reproduce]{Lean~4 proof} of Theorem~\ref{main} takes
+the integral in~\eqref{fk} as the definition of \(f\).
+Janson and Warnke~\cite{JW} showed that \(F_n\) converges to this integral.
+
+The estimates on the two tails take the form
+\begin{equation}\label{tails}
+ r^2g'(-r)>\frac{241}{972},\qquad
+ r^2g'(r)<-\frac18\qquad(r\ge3).
+\end{equation}
+Table~\ref{numbers} gives a narrower interval for \(\ls\) and bounds
+for \(\gs=g(\ls)\), \(\fs=f(\ls)\) and \(\cs=-g''(\ls)\).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,line join=round]
+\begin{scope}[x=1.025cm,y=2.90cm]
+ \node[anchor=west] at (-0.54,1.34) {\(\boldsymbol{g(\lambda)}\)};
+ \foreach \y in {0.4,0.8,1.2}{
+   \draw[black!16] (0,\y)--(6,\y);
+   \node[left] at (0,\y) {\(\y\)};}
+ \draw[black!55] (0,1.2)--(0,0.2)--(6,0.2);
+ \foreach \x/\lab in {0/-3,1/-2,2/-1,3/0,4/1,5/2,6/3}{
+   \draw[black!55] (\x,0.2)--(\x,0.17) node[below,text=black] {\(\lab\)};}
+ \draw[black!60,densely dashed] (4.008818,0.2)--(4.008818,1.134890);
+ \draw[link,line width=1.1pt] plot coordinates {
+% BEGIN profile
+(0.000000,0.318050) (0.062500,0.323968) (0.125000,0.330085)
+(0.187500,0.336408) (0.250000,0.342946) (0.312500,0.349709)
+(0.375000,0.356706) (0.437500,0.363947) (0.500000,0.371442)
+(0.562500,0.379202) (0.625000,0.387237) (0.687500,0.395559)
+(0.750000,0.404179) (0.812500,0.413109) (0.875000,0.422361)
+(0.937500,0.431948) (1.000000,0.441880) (1.062500,0.452172)
+(1.125000,0.462834) (1.187500,0.473879) (1.250000,0.485319)
+(1.312500,0.497165) (1.375000,0.509429) (1.437500,0.522119)
+(1.500000,0.535246) (1.562500,0.548817) (1.625000,0.562840)
+(1.687500,0.577318) (1.750000,0.592256) (1.812500,0.607653)
+(1.875000,0.623508) (1.937500,0.639815) (2.000000,0.656568)
+(2.062500,0.673753) (2.125000,0.691354) (2.187500,0.709351)
+(2.250000,0.727719) (2.312500,0.746427) (2.375000,0.765438)
+(2.437500,0.784711) (2.500000,0.804198) (2.562500,0.823845)
+(2.625000,0.843592) (2.687500,0.863374) (2.750000,0.883117)
+(2.812500,0.902746) (2.875000,0.922177) (2.937500,0.941324)
+(3.000000,0.960095) (3.062500,0.978396) (3.125000,0.996132)
+(3.187500,1.013203) (3.250000,1.029512) (3.312500,1.044963)
+(3.375000,1.059460) (3.437500,1.072912) (3.500000,1.085232)
+(3.562500,1.096339) (3.625000,1.106156) (3.687500,1.114618)
+(3.750000,1.121665) (3.812500,1.127249) (3.875000,1.131329)
+(3.937500,1.133877) (4.000000,1.134875) (4.062500,1.134316)
+(4.125000,1.132205) (4.187500,1.128557) (4.250000,1.123398)
+(4.312500,1.116766) (4.375000,1.108710) (4.437500,1.099285)
+(4.500000,1.088559) (4.562500,1.076607) (4.625000,1.063512)
+(4.687500,1.049362) (4.750000,1.034253) (4.812500,1.018284)
+(4.875000,1.001559) (4.937500,0.984183) (5.000000,0.966264)
+(5.062500,0.947909) (5.125000,0.929223) (5.187500,0.910311)
+(5.250000,0.891272) (5.312500,0.872202) (5.375000,0.853191)
+(5.437500,0.834324) (5.500000,0.815677) (5.562500,0.797319)
+(5.625000,0.779310) (5.687500,0.761702) (5.750000,0.744539)
+(5.812500,0.727855) (5.875000,0.711678) (5.937500,0.696025)
+(6.000000,0.680907)
+% END profile
+ };
+ \fill[ink] (4.008818,1.134890) circle (1.7pt);
+ \node at (3,-0.064) {\(\lambda\)};
+\end{scope}
+\begin{scope}[shift={(7.75cm,0)},x=0.3075cm,y=0.90625cm]
+ \begin{scope}[shift={(0,1.84)}]
+ \node[anchor=west] at (-1.84,2.448) {\(\boldsymbol{10^5\bigl(g(\lambda)-g(1)\bigr)}\)};
+ \foreach \y in {-1,0,1,2}{
+   \draw[black!16] (0,\y)--(20,\y);
+   \node[left] at (0,\y) {\(\y\)};}
+ \draw[black!55] (0,2)--(0,-1.2)--(20,-1.2);
+ \foreach \x/\lab in {0/1,5/1.005,10/1.010,15/1.015,20/1.020}{
+   \draw[black!55] (\x,-1.2)--(\x,-1.296) node[below,text=black] {\(\lab\)};}
+ \draw[black!60,densely dashed] (8.817680,-1.2)--(8.817680,1.550442);
+ \draw[link,line width=1.1pt] plot coordinates {
+% BEGIN detail
+(0.000000,0.000000) (0.312500,0.107948) (0.625000,0.212001)
+(0.937500,0.312160) (1.250000,0.408424) (1.562500,0.500793)
+(1.875000,0.589268) (2.187500,0.673848) (2.500000,0.754533)
+(2.812500,0.831324) (3.125000,0.904220) (3.437500,0.973221)
+(3.750000,1.038328) (4.062500,1.099540) (4.375000,1.156857)
+(4.687500,1.210280) (5.000000,1.259807) (5.312500,1.305440)
+(5.625000,1.347179) (5.937500,1.385022) (6.250000,1.418971)
+(6.562500,1.449025) (6.875000,1.475184) (7.187500,1.497449)
+(7.500000,1.515819) (7.812500,1.530294) (8.125000,1.540874)
+(8.437500,1.547560) (8.750000,1.550351) (9.062500,1.549247)
+(9.375000,1.544248) (9.687500,1.535355) (10.000000,1.522567)
+(10.312500,1.505884) (10.625000,1.485307) (10.937500,1.460835)
+(11.250000,1.432468) (11.562500,1.400206) (11.875000,1.364050)
+(12.187500,1.324000) (12.500000,1.280054) (12.812500,1.232214)
+(13.125000,1.180479) (13.437500,1.124850) (13.750000,1.065326)
+(14.062500,1.001908) (14.375000,0.934595) (14.687500,0.863387)
+(15.000000,0.788285) (15.312500,0.709289) (15.625000,0.626398)
+(15.937500,0.539612) (16.250000,0.448932) (16.562500,0.354358)
+(16.875000,0.255889) (17.187500,0.153526) (17.500000,0.047268)
+(17.812500,-0.062883) (18.125000,-0.176929) (18.437500,-0.294870)
+(18.750000,-0.416705) (19.062500,-0.542434) (19.375000,-0.672057)
+(19.687500,-0.805574) (20.000000,-0.942985)
+% END detail
+ };
+ \fill[ink] (8.817680,1.550442) circle (1.7pt);
+ \node at (10,-2.045) {\(\lambda\)};
+ \end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{Left, the relative growth rate \(g\) across the critical
+window. Right, the same curve near \(1\), with \(g(1)\) subtracted
+and the vertical scale enlarged by a factor of \(10^5\).
+Both plots use the polynomial in \refsec{cert}.}
+\label{fig:profile}
+\end{figure}
+
+
+\paragraph{Proof outline.}
+For large positive \(\lambda\), the two terms in
+\(g'=\Var(q(X))-\E X\) nearly cancel (see~\eqref{variance}).
+Integration by parts expresses \(\lambda g\) as \(2\) plus a remainder.
+We bound \(g'\) by estimating a combination of the remainder and its derivative.
+
+On the left, the asymptotics in~\cite[Appendix~A]{JW} already
+give the sign for large \(r\). A change of density reduces the
+estimate for all \(r\ge3\) to a lower bound on one second moment.
+
+On \([-3,3]\) the sign of \(g'\) is the sign of \(ff''-(f')^2\).
+We approximate a multiple of \(f\) by a polynomial with error bounds
+through the third derivative. Bernstein coefficients certify signs on
+whole intervals. Two rational evaluations locate the unique zero.
+
+\sect{The integral and a moment identity}\label{inputs}
+Let \(\mathcal A\) be the area under a standard Brownian excursion of
+duration one. Define
+\begin{gather}
+ w_j=\E(\mathcal A^j)/j!,\qquad
+ \Psi(t)=\sum_{j\ge0}w_jt^j,\qquad
+ F(x,z)=x^3/6-zx^2/2+z^2x/2,\label{kernel}\\
+ f_k(z)=\int_0^\infty x^{k-5/2}\Psi(x^{3/2})\ee^{-F(x,z)}
+                        \frac{\dd x}{\sqrt{2\pi}},\quad k\ge2,\qquad f=f_2 .
+ \label{fk}
+\end{gather}
+Equations (3.1) to (3.4) of Janson and Warnke~\cite{JW} give this
+normalization. In particular, the \(f\) in~\eqref{fk} is the limit
+in \refsec{intro}. We follow the numbering in the arXiv versions
+of the papers cited here.
+
+For \(p=p_n(\lambda)\), let \(S_k=\sum_i(n^{-2/3}|C_i|)^k\).
+The only moment limits needed below are
+\begin{equation}\label{input}
+ \E S_k\longrightarrow f_k(\lambda)\qquad (k=2,3,4)
+\end{equation}
+for fixed \(\lambda\). These follow from~\cite[Lemma~3.1 and Theorem~3.2]{JW}.
+
+\begin{lemma}[Third moment]\label{third}
+For all real \(\lambda\), \(f_3(\lambda)=2+2\lambda f(\lambda)\).
+\end{lemma}
+\begin{proof}
+Janson and Spencer~\cite[Remark~4.4]{JS} obtained this identity.
+We derive it directly from~\eqref{input}. Put \(s=|C(v)|\)
+and \(b=-n\log(1-p)\). Removing a second fixed vertex
+and comparing the two laws of the component of \(v\) gives
+\begin{equation}\label{rath}
+ \E[(1-s/n)\ee^{bs/n}]=1-1/n.
+\end{equation}
+For \(n\ge2\) and \(0<p<1\), write \(a_m(k)=\Prob_{G(m,p)}(|C(v)|=k)\)
+for \(m=n-1,n\), with \(a_{n-1}(n)=0\). Compute the probability
+that \(C(v)\) has size \(k\) and misses the second vertex in two ways.
+Symmetry gives \(a_n(k)(n-k)/(n-1)\). Removing the vertex first
+gives \(a_{n-1}(k)(1-p)^k\), since all \(k\) edges back to the
+removed vertex must be absent. Equate the two expressions, multiply by
+\((1-p)^{-k}\) and sum over \(k=1,\ldots,n\). This proves~\eqref{rath},
+which is also the case \(j=-1\) of~\cite[Proposition~1.1]{Rath}.
+
+For fixed \(\lambda\), \(b=1+\lambda n^{-1/3}+O(n^{-1})\).
+Uniformly on \(0\le y\le1\),
+\[
+ (1-y)\ee^{by}
+ =1+(b-1)y+\bigl(-1/2+(b-1)^2/2\bigr)y^2+O(y^3).
+\]
+By symmetry, \(\E s^j=n^{2(j+1)/3-1}\E S_{j+1}\) for \(j=1,2,3\).
+Subtract one in~\eqref{rath}, multiply by \(n\) and take limits.
+The expected remainder after scaling is \(O(\E s^3/n^2)=O(n^{-1/3})\) by~\eqref{input}. Hence
+\(-1=\lambda f-f_3/2\).
+\end{proof}
+
+\sect{Excursion moments and a signed remainder}\label{weights}
+We use the Tak\'acs recurrence~\cite{Takacs} in the normalization of
+Janson~\cite[eqs.~(6)--(7)]{Areas},
+\begin{align}
+ K_0&=-\tfrac12,\qquad
+ K_m=\tfrac{3m-4}{4}K_{m-1}+\sum_{j=1}^{m-1}K_j K_{m-j}
+ \quad(m\ge1),\label{tak}\\
+ w_m&=\frac{4\sqrt\pi\,2^{-m/2}K_m}{\Gamma((3m-1)/2)} .
+ \label{w}
+\end{align}
+In particular \(K_1=1/8,\ K_2=5/64\), all \(K_m\) with \(m\ge1\)
+are positive, and
+\[
+ w_0=1,\quad w_1=\sqrt{\pi/8},\quad w_2=5/24,\quad w_3=5w_1/64.
+\]
+
+\begin{lemma}\label{ratios}
+For \(m\ge3\),
+\[
+ \frac{3(m-1)}4\le R_m:=\frac{K_m}{K_{m-1}}
+ \le \frac{3(m-1)}4+\frac5{8m}.
+\]
+The upper bound holds also for \(m=2\).
+\end{lemma}
+\begin{proof}
+Write \(E_m=R_m-3(m-1)/4\). For \(m\ge3\) the two end
+terms in the convolution are distinct, so
+\[
+ E_m=\sum_{j=2}^{m-2}\frac{K_jK_{m-j}}{K_{m-1}}\ge0 .
+\]
+For the upper bound we have \(R_2=5/8,\ E_3=0,\ E_4=5/96\).
+Suppose \(m\ge5\) and the upper bound holds through \(m-1\).
+Put \(v_i=5/(6i(i-1))\). Multiplying the ratio bounds gives,
+for \(2\le j\le m-2\),
+\[
+ K_j\le K_2(3/4)^{j-2}(j-1)!\prod_{i=3}^{j}(1+v_i),
+ \qquad
+ \frac{K_{m-j}}{K_{m-1}}\le
+ (4/3)^{j-1}\frac{(m-j-1)!}{(m-2)!}.
+\]
+Only ratios with index at least three occur in the second product.
+Since \(\sum_{i\ge3}v_i=5/12\), the first product is at most \(12/7\)
+by \(1+v\le(1-v)^{-1}\) for \(0\le v<1\) and
+\(\prod(1-v_i)\ge1-\sum v_i\).
+Thus the corresponding term in the sum for the excess is at most
+\((5/48)\binom{m-2}{j-1}^{-1}\) times this product.
+At \(j=2\) the product is one, and symmetry gives the same estimate
+at \(j=m-2\). The \(m-5\) remaining binomial coefficients are at least
+\(\binom{m-2}2\). Thus
+\[
+ E_m\le\frac5{48}\left(\frac2{m-2}
+       +\frac{24(m-5)}{7(m-2)(m-3)}\right)<\frac5{8m}.
+\]
+Indeed \(6(m-2)(m-3)-2m(m-3)-24m(m-5)/7
+=4((m-6)^2+27)/7\). This proves the induction step.
+\end{proof}
+
+The integration by parts on the positive tail leaves a remainder
+whose coefficients change sign at degree four. Write
+\[
+ \mathcal D(t)=t\Psi'(t)-(2+t^2/12)\Psi(t)
+              =\sum_{m\ge0}\delta_m w_m t^m .
+\]
+We first work with formal power series.
+\begin{lemma}\label{delta}
+For \(m\ge4\) one has \(1/(9(m-2))\le\delta_m<2/m\).
+Consequently \(\mathcal D=P-Q\), where
+\begin{align}
+ Q(t)&=2+w_1t+t^2/12+w_1t^3/192,\label{Q}\\
+ P(t)&=\sum_{m\ge4}\delta_m w_m t^m,\qquad
+ 0\le P(t)\le\min\{1/2,24/t^2\}\Psi(t)\quad(t>0).\label{P}
+\end{align}
+The series for \(\Psi\) is entire and, for \(t\ge0\),
+\begin{equation}\label{growth}
+ \Psi(t)\le4(1+t^{8/3})\ee^{t^2/24}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the gamma recurrence and~\eqref{w}, for \(m\ge3\)
+\[
+ \delta_m=m-2-\frac{w_{m-2}}{12w_m}
+   =m-2-\frac{(3m-3)(3m-5)(3m-7)}{48R_mR_{m-1}} .
+\]
+The terms up to degree three give \(-Q\), with \(\delta_3=-1/15\).
+For \(m\ge4\), substitute the lower bounds from Lemma~\ref{ratios}
+into the last fraction. Since \((3m-5)(3m-7)=9(m-2)^2-1\), this
+gives \(\delta_m\ge1/(9(m-2))\). For the reverse estimate write
+\(v_m=5/(6m(m-1))\), so \(R_m\le3(m-1)(1+v_m)/4\).
+The inequality \(1/((1+u)(1+v))\ge1-u-v\) for \(u,v\ge0\) gives
+\[
+ \delta_m\le\frac1{9(m-2)}+(m-2)(v_m+v_{m-1})
+       =\frac1{9(m-2)}+\frac5{3m}<\frac2m .
+\]
+In particular for \(j\ge2\),
+\begin{equation}\label{two}
+ \frac1{12j}<\frac{w_{j+2}}{w_j}
+  =\frac1{12(j-\delta_{j+2})}
+  \le\frac1{12(j-2/(j+2))}.
+\end{equation}
+Thus the even and odd parts of the series both converge everywhere.
+For \(j\ge4\), \(\delta_jw_j<24w_{j+2}\) and \(\delta_j<1/2\),
+which proves~\eqref{P} by summation.
+
+The ratios \(w_{j+2}/w_j\) for \(j\ge1\) are at most \(1/12\),
+using \(w_3/w_1=5/64\) at \(j=1\). Hence
+\(\Psi(1)\le1+(12/11)(w_1+w_2)<4\). For \(t>0\),
+\(\mathcal D(t)\le\Psi(t)/2\) gives
+\(t\Psi'(t)\le(5/2+t^2/12)\Psi(t)\).
+Integrating the logarithmic inequality from \(1\) to \(t\ge1\) gives
+\(\Psi(t)\le4t^{5/2}\ee^{t^2/24}\), which implies~\eqref{growth}.
+For \(0\le t\le1\) use monotonicity.
+\end{proof}
+
+It follows that, at infinity, the integrands in~\eqref{fk} are bounded
+by a polynomial times \(\exp(-x^3/8+O(x^2+x))\), locally uniformly in
+\(z\in\mathbb C\). At zero the worst singularity is \(x^{-1/2}\).
+The same bounds with additional polynomial factors apply to parameter
+derivatives of every fixed order. Thus the \(f_k\) are entire and
+\begin{equation}\label{deriv}
+ f_k'=\tfrac12 f_{k+2}-\lambda f_{k+1}
+ \quad\text{on }\R .
+\end{equation}
+
+\sect{Analytic control outside the central interval}\label{analysis}
+Write \(t=x^{3/2}\) and
+\[
+ I_\lambda[B]=\int_0^\infty B(x^{3/2})\ee^{-F(x,\lambda)}
+                         \frac{\dd x}{\sqrt{2\pi x}}.
+\]
+Thus \(f=I_\lambda[\Psi]\). Let \(X\) have the probability density
+obtained by dividing the integrand by \(f\). In each expectation the
+law of \(X\) corresponds to the indicated real \(\lambda\).
+With \(q(x)=x^2/2-\lambda x\), differentiation gives
+\begin{equation}\label{variance}
+ g=\E q(X),\qquad g'=\Var(q(X))-\E X .
+\end{equation}
+The term \(-\E X\) comes from differentiating \(q\) itself.
+By Lemma~\ref{third},
+\begin{equation}\label{mean}
+ \E X=2\lambda+2/f,\qquad
+ g\ge\tfrac12(\E X)^2-\lambda\E X=\E X/f>0 .
+\end{equation}
+In particular \(f\) is increasing.
+
+\subsection{The negative tail}
+Let \(\lambda=-r\), \(r\ge3\). Since \(f_3>0\) and
+\(f_3'=\tfrac12 f_5+r f_4>0\), Lemma~\ref{third} and its derivative give
+\begin{equation}\label{leftsimpler}
+ rf(-r)<1,\qquad rg(-r)<1.
+\end{equation}
+The second inequality follows from \(f_3'(-r)=2f(-r)-2rf'(-r)\).
+Set \(a=r^{-3},\ V=r^2 X,\ Z=V+aV^2/2\). Then \(Z=rq(X)\),
+so \(0\le\E V\le\E Z<1\) and
+\begin{equation}\label{z}
+ r^2g'(-r)=\E Z^2-(\E Z)^2-\E V>\E Z^2-2.
+\end{equation}
+The unnormalized density of \(V\) is
+\[
+ \frac{\ee^{-v/2}}{\sqrt{2\pi v}}\,
+ \Psi(av^{3/2})\exp(-av^2/2-a^2v^3/6)
+\]
+with integral \(rf(-r)\). Let \(Y\) have the
+\(\chi^2_5\) law. Multiplying the \(\chi^2_1\) density by \(v^2\)
+gives three times the density of \(Y\). Jensen's inequality for the excursion area gives
+\(\Psi(t)\ge\ee^{w_1t}\). As \(rf(-r)<1\), we get a lower bound by integrating against the
+unnormalized density
+\[
+ \E Z^2\ge 3\,\E\exp\left(
+ 2\log(1+aY/2)+w_1aY^{3/2}-aY^2/2-a^2Y^3/6\right).
+\]
+We first apply \(\log(1+u)\ge u-u^2/2\) for \(u\ge0\), then
+\(\ee^v\ge1+v\) for all real \(v\).
+From \(\E Y^b=2^b\Gamma(5/2+b)/\Gamma(5/2)\) for \(b\ge0\) we get
+\(\E Y=5,\ \E Y^2=35,\ \E Y^3=315\) and \(w_1\E Y^{3/2}=8\).
+Since \(0<a\le1/27\),
+\begin{equation}\label{leftmoment}
+ \E Z^2\ge3\left(1-\frac92 a-\frac{245}4 a^2\right)
+ \ge \frac{2185}{972}.
+\end{equation}
+By~\eqref{z}, \(r^2g'(-r)>241/972\).
+
+\subsection{The positive tail}
+\paragraph{A lower bound at three.}
+Set \(U(t)=t^{-2}\ee^{-t^2/24}(\Psi(t)-1-w_1t)\) for \(t>0\).
+The decomposition \(\mathcal D=P-Q\) gives
+\[
+ U(0+)=w_2,\qquad
+ U'(t)=\ee^{-t^2/24}\bigl(w_3+t^{-3}P(t)\bigr)
+ \ge w_3\ee^{-t^2/24}.
+\]
+Integrate from zero to \(t\). To replace the upper limit in the
+Gaussian integral by infinity, observe that
+\(\int_t^\infty \ee^{-y^2/24}\dd y\le(12/t)\ee^{-t^2/24}\)
+and \(12w_3=15w_1/16\). Restoring the term \(w_1t\) therefore
+covers the missing tail. Thus
+\[
+ \frac{\Psi(t)\ee^{-t^2/24}}{t^2}
+ \ge w_2+w_3\sqrt{6\pi}
+ =\frac5{24}+\frac{5\pi\sqrt3}{128}>\frac25 .
+\]
+Use \(F(x,3)-x^3/24=x(x-6)^2/8\) and restrict to \(4\le x\le8\).
+Applying the arithmetic-geometric mean inequality to the integrands
+at \(x=6+u\) and \(x=6-u\) yields
+\begin{align*}
+ f(3)&>\frac25\int_4^8 x^{5/2}\ee^{-x(x-6)^2/8}
+                           \frac{\dd x}{\sqrt{2\pi}}\\
+ &\ge\frac25\int_{-2}^2(36-u^2)^{5/4}\ee^{-3u^2/4}
+                       \frac{\dd u}{\sqrt{2\pi}}
+ >\frac25\cdot75\cdot\frac45=24 .
+\end{align*}
+Indeed \(32^{5/4}>75\). By symmetry it suffices to bound the omitted tail for
+\(u\ge2\), where multiplying the Gaussian by \(u/2\) gives an upper
+bound. The normalized integral
+of the Gaussian on \([-2,2]\) is thus at least
+\(\sqrt{2/3}-2\ee^{-3}/(3\sqrt{2\pi})>4/5\)
+using \(\pi>3,\ \ee>8/3\).
+
+\paragraph{Removing the leading term.}
+Put \(J_\lambda=I_\lambda[\mathcal D]\) and write \(J=J_\lambda,\ I=I_\lambda\). If \(h\) denotes the unnormalized
+density of \(X\), then \(xh(x)\to0\) at both endpoints by~\eqref{growth}.
+The identity \(t\Psi'=(2+t^2/12)\Psi+\mathcal D\) and
+the bound \(|\mathcal D|\le Q+\Psi/2\) imply that the derivative
+is integrable.
+Integrating \(8(xh)'\) over the positive axis gives
+\[
+ 0=4f+12 I[t\Psi']-4 f_5+8\lambda f_4-4\lambda^2 f_3
+  =28f+12J-3 f_5+8\lambda f_4-4\lambda^2 f_3.
+\]
+Indeed \(x\partial_x F=x(x-\lambda)^2/2\) and \(t^2=x^3\).
+Use \(f_5=2f_3'+2\lambda f_4\), \(f_3'=2f+2\lambda f'\) and
+\(f_4=2f'+2\lambda f_3\) to obtain \(8\lambda f'=16f+12J\).
+Consequently
+\begin{align}
+ \lambda g&=2+\frac{3J}{2f}\le 2+\frac34<3,\label{gupper}\\
+ \lambda^2g'&=-2+\frac{3}{2f}
+       \bigl(\lambda J'-(1+\lambda g)J\bigr).\label{residual}
+\end{align}
+Here \(J\le I[P]\le f/2\). We may differentiate under the integral
+in~\eqref{residual} by~\eqref{P} and~\eqref{growth}.
+
+Suppose now that \(\lambda\ge3\). Then \(f\ge f(3)>24\) and
+\begin{equation}\label{centered}
+ \E(X-2\lambda)^2=2g-4\lambda/f\le6/\lambda .
+\end{equation}
+For an upper bound on the contribution of \(P\), discard the nonpositive
+term \(-(1+\lambda g)I[P]\) and retain only \(x>2\lambda\) in
+\(I[P]'\), since only there is the factor \(q(x)\) positive.
+On this set \(P/\Psi\le24/x^3\), so
+\begin{align}
+ \frac{\lambda I[P]'-(1+\lambda g)I[P]}{f}
+ &\le12\lambda\,\E\frac{(X-2\lambda)_+}{X^2}\notag\\
+ &\le\frac{3}{2\lambda}\left(\sqrt{6/\lambda}+2/f\right)
+ \le\tfrac12(\sqrt2+1/12)<\tfrac34 .\label{pos}
+\end{align}
+The second line uses \(2y_+=|y|+y\), Cauchy--Schwarz,
+\eqref{centered} and~\eqref{mean}.
+
+For \(-Q\) we keep part of the Gaussian in the integrand.
+Put \(z=\lambda\sqrt x\) and
+\(s=\sqrt{x/6}(3\lambda/2-x)\). Then
+\(F=s^2+z^2/8\) and \(-\lambda q=z^2/4+\sqrt6\,zs/2\).
+Use \(1+\lambda g\le15/4\) and \(s\ee^{-s^2}\le1/\sqrt{2\ee}\)
+to obtain
+\[
+ (1+\lambda g-\lambda q)\ee^{-s^2}
+ \le\frac{15}4+\frac{z^2}4+\frac{\sqrt3}{2\sqrt\ee}z
+ \le\frac92+\frac{3z^2}8 .
+\]
+The last step uses \(\sqrt3\, z/(2\sqrt\ee)\le z^2/8+3/(2\ee)\).
+For \(s_j=(1+3j)/2\) put
+\(B_j(\lambda)=([t^j]Q)\,\Gamma(s_j)(8/\lambda^2)^{s_j}/\sqrt{2\pi}\).
+By the gamma integral,
+\begin{align*}
+ (1+\lambda g)I[Q]-\lambda I[Q]'
+ &\le\int_0^\infty (9/2+3\lambda^2x/8)Q(x^{3/2})\ee^{-\lambda^2x/8}
+                 \frac{\dd x}{\sqrt{2\pi x}}\\
+ &=\sum_{j=0}^3(9/2+3s_j)B_j(\lambda)
+ \le\sum_{j=0}^3(9/2+3s_j)B_j(3).
+\end{align*}
+Evaluated at three, the four \(B_j\) are
+\(4/3,\ 16/81,\ 160/2187,\ 1024/59049\), respectively.
+The weighted sum is \(226544/19683<12\). Combining this with
+\eqref{pos} in~\eqref{residual} gives
+\[
+ \lambda^2g'<-2+\tfrac32\left(\tfrac34+\tfrac{12}{24}\right)=-\tfrac18 .
+\]
+
+\sect{The sign of the derivative on the central interval}\label{cert}
+For a smooth function \(y\) put \(H_y=yy''-(y')^2\), so that
+\(H_y'=yy'''-y'y''\). The rescaling \(\Phi=\sqrt{2\pi}\,f/8\)
+leaves \(g\) unchanged. Since \(g'=H_\Phi/\Phi^2\), we can
+work entirely with the numerator.
+
+\begin{prop}\label{compact}
+We have \(\Phi(3)>11\), and
+\begin{align*}
+ H_\Phi&>0 &&\text{on }[-3,1],\\
+ H_\Phi'&<0 &&\text{on }[7/8,9/8],\\
+ H_\Phi&<0 &&\text{on }[9/8,3].
+\end{align*}
+The enclosures in Table~\ref{numbers} hold at the resulting unique zero
+of \(H_\Phi\) in \([-3,3]\).
+\end{prop}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified enclosures. A row \((y,d,a,b)\) means
+\(a\le10^d y\le b\). Both endpoints for \(\ls\) are strict.}
+\label{numbers}
+\smallskip\small
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+\(y\)&\(d\)&\(a\)&\(b\)\\
+\midrule
+\(\ls\)&27&1008817680289224291912063856&1008817680289224291912063857\\
+\(\gs\)&27&1134890488069183332694122077&1134890488069183332694122081\\
+\(\fs\)&18&5403697785910703187&5403697785910703188\\
+\(\cs\)&18&398820358094747696&398820358094747697\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Proof of Proposition~\ref{compact}.}
+We approximate \(\Phi\) and its first three derivatives by a
+polynomial and its derivatives, keeping track of the error at each step. The only
+computations needed are rational operations and integer square roots.
+Appendix~A gives the complete program, also supplied as
+\texttt{anc/checks/exact.py}.
+
+\subsection{Polynomial construction}
+With \(x=16u^2\) and \(\alpha=2048/3\), formula~\eqref{fk} becomes
+\begin{equation}\label{phi}
+ \Phi(z)=\int_0^\infty \Psi(64u^3)
+       \exp(-\alpha u^6+128zu^4-8z^2u^2)\dd u.
+\end{equation}
+Use the cutoffs \(J=900\) and \(N=384\). Denote by \(\Phi_J\)
+the integral over \(0\le u\le1\) with \(\Psi(64u^3)\) replaced by
+\(\sum_{j=0}^J W_j u^{3j}\), where \(W_j=64^jw_j\).
+Write
+\[
+ M_s=\int_0^1u^s\ee^{-\alpha u^6}\dd u,\qquad
+ T_m=\sum_{j=0}^J W_j M_{2m+3j}\quad(0\le m\le 2N).
+\]
+On this finite interval the two parameter-dependent exponential
+series in~\eqref{phi} converge absolutely and locally uniformly.
+Multiplying the series gives, for \(0\le n\le N\),
+\begin{equation}\label{coeff}
+ a_n=[z^n]\Phi_J(z)
+   =\sum_{k=0}^{\lfloor n/2\rfloor}
+     \frac{128^{n-2k}(-8)^k}{(n-2k)!\,k!}\,T_{2n-3k}.
+\end{equation}
+The largest moment index needed here is \(4N+3J\).
+
+\subsection{Three analytic truncation bounds}
+The bounds below hold uniformly for real \(|\lambda|\le3\), simultaneously
+for derivative orders \(0\le d\le3\). Differentiating \(\ee^{-F}\)
+gives the multipliers \(1,q,q^2-x,q^3-3xq\), respectively.
+Since \(|q|\le176\max(1,u^4)\), each is bounded in absolute value
+by \(2^{23}\max(1,u^{12})\).
+
+\paragraph{The interval \(u>1\).}
+Here \(F-x^3/24=x(x-2\lambda)^2/8\ge200u^6\), since \(x=16u^2\)
+and \(x-2\lambda\ge10u^2\). Also
+\((64u^3)^{8/3}=2^{16}u^8\).
+By~\eqref{growth} the error is bounded by
+\[
+ 2^{42}\int_1^\infty u^{20}\ee^{-200u^6}\dd u
+ \le 2^{42}\ee^{-200}/1180<2^{-180}.
+\]
+We used \(u^6\ge1+6(u-1)\) and \(\log u\le u-1\).
+
+\paragraph{Excursion series on \(0\le u\le1\).}
+By~\eqref{two}, \(W_{j+2}/W_j\le4096/[12(j-2/(j+2))]<1/2\)
+for \(j\ge899\). The integer bounds below give \(W_{899}+W_{900}<10^{10}\).
+For each parity the sum of the omitted coefficients is thus at most
+the last coefficient retained for that parity. The discarded series is bounded by
+\(10^{10}u^{2703}\). Now \(F\ge x^3/24=512u^6/3\), and
+\(u^{2703}\exp(-512u^6/3)\) is increasing on \([0,1]\).
+The error is at most \(2^{23}\cdot 10^{10}\exp(-512/3)<2^{-180}\).
+
+\paragraph{Taylor series in \(z\).}
+On \(|z|=6\), writing \(b=\Re z\), completion of the square gives
+\[
+ \Re(zx^2/2-z^2x/2)=bx^2/2-xb^2+18x\le x^3/16+18x .
+\]
+Combining this with~\eqref{growth} leaves
+\(-x^3/16+18x\le48\sqrt6<118\) in the exponent.
+The truncated excursion polynomial has nonnegative coefficients,
+so \(|\Phi_J(z)|\le4(1+16^4)\ee^{118}<2^{207}\).
+By Cauchy's estimate the remainder and each of its first
+three derivatives are bounded in absolute value by
+\[
+ 2^{207}\sum_{n\ge385}n^3 2^{-n}
+ \le3\cdot 2^{207}\cdot385^3\cdot2^{-385}<2^{-150}.
+\]
+Here \((386/385)^3/2<2/3\). All numerical bounds involving \(\ee\)
+above follow from \(8/3<\ee<11/4\), by the exponential series.
+
+\subsection{Directed rounding by integer division}
+Take \(S=2^{1320}\). Store an interval as two integers \((l,h)\)
+meaning \([l/S,h/S]\). Round the lower endpoint down and the upper
+endpoint up, even for negative summands. For nonnegative intervals
+multiply corresponding endpoints and divide by \(S\) to restore the scale. In~\eqref{coeff} a factor \(v/d\) with
+\(v\in\mathbb Z\), \(d>0\), acting on a scaled pair \((L,U)\), gives
+\[
+ \left(\left\lfloor\frac{\min(vL,vU)}d\right\rfloor,\ %
+       \left\lceil\frac{\max(vL,vU)}d\right\rceil\right).
+\]
+It remains to enclose the nonrational inputs.
+
+\paragraph{The weights.}
+Let \(\beta=\sqrt{\pi/2}\). In Machin's identity
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\), take 320 terms of each
+alternating series, flooring each signed term after multiplication by
+\(S\). Since \(5^{641}>S\), each omitted tail has magnitude less than
+one unit. Thus the computed integer differs from \(S\pi\) by less
+than \(20(320+1)<6500\). Take integer square roots of the bounds for
+\(S^2\pi/2\) and add one to the upper root. This encloses
+\(S\beta\). The same calculation gives \(\pi<22/7\).
+
+Put \(u_j=8^jK_j\) for \(j\ge1\). By~\eqref{tak}, \(u_1=1\) and
+\(u_j=2(3j-4)u_{j-1}+\sum_{i=1}^{j-1}u_i u_{j-i}\) for \(j\ge2\).
+Set
+\(v_j=4\cdot4^j2^{\lfloor j/2\rfloor}u_j\).
+The half-integer gamma formula in~\eqref{w} gives \(W_0=1\) and
+\[
+ W_j=\begin{cases}
+ 2v_j\beta/((3j-3)/2)!, & j\text{ odd},\\
+ v_j4^m m!/(2m)!,\quad m=(3j-2)/2, & j\ge2\text{ even}.
+ \end{cases}
+\]
+The routine \texttt{weights} checks the ratio bound through \(J\)
+and the two final weights.
+
+\paragraph{The moments.}
+For \(B_s=\ee^\alpha M_s\), integration of the derivative of
+\(u^{s+1}\ee^{\alpha(1-u^6)}\) gives
+\begin{equation}\label{B}
+ B_s=\frac{1+4096B_{s+6}}{s+1}.
+\end{equation}
+Since \(B_{s+6}\le B_s\), for \(15000\le s\le15005\) we have
+\(0\le B_s\le1/(s+1-4096)<1\).
+We may therefore initialize all six entries with \([0,1]\) and apply~\eqref{B} down to
+zero. Enclose \(\ee^\alpha\) by summing its series through degree
+3500 using successive term ratios \(\alpha/j\). Adding the last retained term once more to
+the upper bound covers the tail, since all subsequent ratios are below
+\(1/2\). Divide the \(B_s\) intervals by this positive enclosure.
+
+\paragraph{Propagation to derivatives.}
+Write the intervals obtained from~\eqref{coeff} as
+\([l_n/S,h_n/S]\). Define the polynomial
+\(p(z)=\sum_{n=0}^N(l_n/S)z^n\) and weights \(b_n=3^n\max(1,n^3)\).
+The routine \texttt{polynomial} verifies
+\[
+ \sum b_n(h_n-l_n)<S2^{-140},\qquad \sum b_n|l_n|<S2^{20}.
+\]
+These weights bound the absolute value of every derivative of \(z^n\) of order at most
+three on \([-3,3]\). Including the three truncations, we have
+\[
+ \|p^{(d)}\|_\infty<2^{20},\qquad
+ \|\Phi^{(d)}-p^{(d)}\|_\infty
+ <2\cdot2^{-180}+2^{-150}+2^{-140}<\eta:=2^{-139}.
+\]
+Each of \(H_y,H_y'\) is a difference of two products. Consequently
+\begin{equation}\label{budget}
+ \max\{\|H_\Phi-H_p\|_\infty,\|H_\Phi'-H_p'\|_\infty\}
+ \le4\cdot2^{20}\eta+2\eta^2<2^{-110}.
+\end{equation}
+
+\subsection{Signs on closed intervals and isolation of the root}
+To bound a polynomial \(V\) of degree at most \(d\) from below on
+\([a/8,b/8]\), form the two polynomials
+\[
+ D_d(t)=[8(1+t)]^d,\qquad
+ R_d(t)=D_d(t)V\left(\frac{a+bt}{8(1+t)}\right).
+\]
+The minimum of the ratios \([t^i]R_d/[t^i]D_d\) bounds \(V\) from
+below. Indeed, subtracting the minimum times \(D_d\) from \(R_d\)
+leaves a polynomial with nonnegative coefficients. It is nonnegative for every
+\(t\ge0\). The substitution covers the interval except for the right endpoint,
+where the bound follows by continuity. The ratios are the Bernstein
+coefficients of the polynomial on the given interval.
+
+Apply this test using the integer coefficient arrays of \(S^2H_p\)
+and \(S^2H_p'\), dividing the ratios by \(S^2\). Process the coefficients in descending order. For each
+coefficient \(v\), the Horner step multiplies
+the denominator by \(8(1+t)\), then replaces the numerator by
+\((a+bt)R+vD_{\rm new}\). The routine \texttt{bernstein} yields the
+following lower bounds, rounded down.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Interval & \(V\) & \(d\) & Lower bound\\
+\midrule
+\([-3,1]\)    & \(H_p\)   & 766 & \(0.00098266\)\\
+\([7/8,9/8]\) & \(-H_p'\) & 765 & \(0.57636625\)\\
+\([9/8,3]\)   & \(-H_p\)  & 766 & \(0.17212082\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three bounds exceed \(2^{-110}\), proving the signs by~\eqref{budget}.
+Horner evaluation gives \(p(3)-\eta>11\), so \(\Phi(3)>11\)
+and \(f(3)=4\Phi(3)/\beta>35\). This last inequality checks the
+normalization. Neither tail estimate depends on it.
+
+Let the rescaled endpoints in the first row of Table~\ref{numbers} be \(l\) and \(h\). Direct rational evaluation with outward
+rounding gives \(H_p(l)>2^{-110}\) and \(H_p(h)<-2^{-110}\).
+This isolates the zero. On \([l,h]\) evaluate \(p,p',H_p'\) by interval
+Horner and enlarge by \(\eta,\eta,2^{-110}\), respectively. Since the argument is nonnegative, the product of
+\([A,B]\) and \([l,h]\) has endpoints \(\min(lA,hA)\) and \(\max(lB,hB)\).
+The remaining rows follow by interval substitution in
+\[
+ f=4\Phi/\beta,\qquad g=\Phi'/\Phi,\qquad
+ \cs=-H_\Phi'(\ls)/\Phi(\ls)^2
+\]
+evaluated at \(\lambda=\ls\). The last equality uses \(H_\Phi(\ls)=0\).
+The program checks that the denominators are positive.
+This completes the proof of Proposition~\ref{compact}.\hfill\(\square\)
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+As \(\Phi>0\), \(g'=H_\Phi/\Phi^2\).
+Proposition~\ref{compact} shows that \(H_\Phi\) has opposite signs
+at \(1\) and \(9/8\) and decreases strictly between them. The other
+two sign tests exclude further zeros on \([-3,3]\).
+The estimates~\eqref{tails} from \refsec{analysis} cover the two
+remaining half-lines. The crossing is simple since \(H_\Phi'(\ls)<0\).
+The bounds for \(\ls\) follow from Table~\ref{numbers}.
+\end{proof}
+
+\sect{Checking the proof}\label{reproduce}
+\paragraph{Lean formalization.}
+The Lean~4 statement
+\href{https://github.com/arturfse/math/blob/main/01-susceptibility-peak/formal/Susceptibility/Graph/Article.lean}{\texttt{Susceptibility.Graph.theorem11}} concerns the function \(f\)
+in~\eqref{fk} with coefficients given by~\eqref{tak} and~\eqref{w}.
+Lean proves the bounds in~\eqref{tails} and the strict
+interval for \(\ls\) in Table~\ref{numbers}. For Lemma~\ref{third}
+the formal proof uses an integral equation derived from the
+recurrence in place of the graph argument in \refsec{inputs}.
+The identification of the integral with a random graph limit and
+the interpretation of the coefficients as excursion moments
+come from the cited papers. The Lean proof does not formalize
+those probabilistic results.
+
+\paragraph{Numerical checks.}
+The program in Appendix~A starts from the recurrence for the
+excursion moments and needs no tables of special functions.
+A failed check raises an exception even under Python optimization.
+
+For a separate calculation of the signs on \([-3,3]\) and the bounds
+in Table~\ref{numbers}, run \verb|anc/checks/arb_verify.py|. It uses the linear excursion recurrence~\cite[eqs.~(4)--(5)]{Areas},
+whole-line gamma integrals, and subdivision with Arb ball arithmetic
+\cite{Arb}. Both programs use the same analytic representation
+and tail estimates. Each program checks containment before printing
+the endpoints in the table.
+
+\paragraph{Conversion of the linear recurrence.}
+With \(\gamma_j\) as in~\cite[eqs.~(4)--(5)]{Areas}, the integer
+arrays \texttt{a} and \texttt{u} in this second program represent
+\(A_0=1\) and, for \(j\ge1\),
+\[
+ A_j=\frac{16^j\Gamma(3j+1/2)}{j!\,\Gamma(j+1/2)},\qquad
+ U_j=\frac{16^j\gamma_j}{j!}=2\cdot576^jK_j .
+\]
+The notation is local to this calculation. The entry of \(U_j\)
+at index zero is unused.
+Applying the gamma recurrence and multiplying (5) of that paper by \(16^j/j!\)
+give
+\[
+ A_j=\frac{12(6j-5)(6j-1)}j A_{j-1},\qquad
+ U_j=\frac{12jA_j}{6j-1}-\sum_{i=1}^{j-1}A_iU_{j-i}.
+\]
+The formula in terms of \(K_j\) follows by comparing (4) with~\eqref{w}.
+Thus \(w_0=1\) and \(w_j=2\sqrt\pi\,U_j/
+ ((576\sqrt2)^j\Gamma((3j-1)/2))\) for \(j\ge1\).
+The program checks that each division in the two recurrences has
+zero remainder.
+
+\paragraph{Error bounds for the second program.} In~\eqref{fk} at
+\(z=0\) the \(j\)-th summand is \(w_j I_s\), where
+\[
+ s=2k+3j-3,\qquad
+ I_s=\frac{6^{s/6}\Gamma(s/6)}{3\sqrt{2\pi}},\qquad I_{s+6}=s I_s.
+\]
+For a Taylor polynomial of degree \(448\) we need \(2\le k\le898\). By~\eqref{two}
+the ratio of successive terms of either parity is at most
+\((3j+1793)/(12(j-2/(j+2)))<1/2\) for \(j\ge1599\).
+The terms at \(1599,1600\) thus bound the omitted odd and even
+tails, respectively.
+Equation~\eqref{deriv} gives the recursion
+\(n a_{k,n}=a_{k+2,n-1}/2-a_{k+1,n-2}\)
+for \(a_{k,n}=[z^n]f_k\), with negative indices zero.
+On \(|z|=5\) completion of the square as in \refsec{cert} leaves
+\(-x^3/16+25x/2\le100-x^3/32\) in the exponent. Thus
+\[
+ |f(z)|\le4\ee^{100}\int_0^\infty x^{-1/2}(1+x^4)\ee^{-x^3/32}\dd x
+ \le4\ee^{100}(4+2\cdot32^2/3)<\ee^{120},
+\]
+by splitting at one and bounding the polynomial factor by \(2x^5\)
+above one. Cauchy's bound for the tail, simultaneously through three
+derivatives on \([-3,3]\), is
+\(3\ee^{120}\cdot449^3(3/5)^{449}<10^{-38}\), using a ratio below \(2/3\).
+The program adds this radius after evaluating each differentiated
+polynomial. It accepts a subinterval only if the resulting ball certifies
+the sign throughout. Otherwise it bisects the interval or reports failure.
+
+\paragraph{Methodology and contact.}
+AI assistants, including OpenAI Codex, developed the argument and
+wrote the manuscript, verification programs and Lean formalization.
+The \href{https://github.com/arturfse/math/tree/main/01-susceptibility-peak}{project repository}
+describes the checks. Please send corrections by email or open an
+issue on \href{https://github.com/arturfse/math/issues}{GitHub}.
+
+\smallskip
+\noindent\emph{Project coordination and correspondence:} Artur Arslanov
+(\href{mailto:arthur.arslanoov@gmail.com}{\texttt{arthur.arslanoov@gmail.com}})
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{Areas}
+S.~Janson.
+Brownian excursion area, Wright's constants in graph enumeration,
+and other Brownian areas.
+\emph{Probab. Surv.} \textbf{4} (2007), 80--145.
+\doi{10.1214/07-PS104}. \ax{0704.2289v3}.
+
+\bibitem{JS}
+S.~Janson and J.~Spencer.
+A point process describing the component sizes in the critical window
+of the random graph evolution.
+\emph{Combin. Probab. Comput.} \textbf{16} (2007), 631--658.
+\doi{10.1017/S0963548306008327}. \ax{math/0505529v1}.
+
+\bibitem{JW}
+S.~Janson and L.~Warnke.
+On the critical probability in percolation.
+\emph{Electron. J. Probab.} \textbf{23} (2018), paper 1, 1--25.
+\doi{10.1214/17-EJP52}. \ax{1611.08549v1}.
+
+\bibitem{Arb}
+F.~Johansson.
+Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic.
+\emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292.
+\doi{10.1109/TC.2017.2690633}.
+
+\bibitem{Rath}
+B.~R\'ath.
+A moment-generating formula for Erd\H{o}s--R\'enyi component sizes.
+\emph{Electron. Commun. Probab.} \textbf{23} (2018), paper 24, 1--14.
+\doi{10.1214/18-ECP126}. \ax{1707.05169v1}.
+
+\bibitem{Takacs}
+L.~Tak\'acs.
+On a probability problem connected with railway traffic.
+\emph{J. Appl. Math. Stochastic Anal.} \textbf{4} (1991), 1--27.
+\doi{10.1155/S1048953391000011}.
+\end{thebibliography}
+
+\medskip
+\noindent{\small
+The article and figures are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The Lean proofs and programs, including the listing in Appendix~A,
+are available under the
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0}.\par}
+
+\ifdefined\ShortVersion\else
+\clearpage
+\appendix
+\fancyhead[L]{\small\itshape Reproducibility supplement}
+\fancyhead[R]{\small\itshape Integer certificate}
+\renewcommand{\theFancyVerbLine}{\color{gray}\scriptsize\arabic{FancyVerbLine}}
+\DefineVerbatimEnvironment{Certificate}{Verbatim}{fontsize=\small,
+  numbers=left,numbersep=7pt,xleftmargin=1em,baselinestretch=0.88}
+\sect{Complete integer verifier}\label{listing}
+From the \texttt{anc} directory beside \texttt{paper.tex}, run
+\texttt{python3 -BO checks/exact.py} with Python 3.8 or later.
+The four blocks below reproduce that file in order. Omit the line
+numbers when copying. Division is exact or rounded outwards.
+\subsection{Truncation estimates and the normalization constant}
+% BEGIN exact.py 1
+\begin{Certificate}[firstnumber=1]
+"""Integer certificate. Run with Python 3.8+ and no third-party packages."""
+from fractions import Fraction as Q
+from math import factorial as fac, isqrt
+
+J, N, S = 900, 384, 1 << 1320
+
+
+def check(ok, label):
+    if not ok:
+        raise ArithmeticError(label)
+
+
+def ceildiv(x, y):
+    return -((-x) // y)
+
+
+def analytic_bounds():
+    # Truncation estimates for the compact interval only.
+    check(2**42*Q(3, 8)**200/1180 < Q(1, 2**180), "space")
+    check(2**23*10**10*Q(3, 8)**170 < Q(1, 2**180), "series")
+    check(4*(1+16**4)*Q(11, 4)**118 < 2**207, "circle")
+    check(3*2**207*385**3*2**150 < 2**385, "Cauchy")
+    eta = Q(1, 2**139)
+    check(2*Q(1, 2**180)+Q(1, 2**150)+Q(1, 2**140) < eta, "eta")
+    check(4*2**20*eta+2*eta**2 < Q(1, 2**110), "products")
+
+
+def beta_interval():
+    # pi/4 = 4 atan(1/5) - atan(1/239).
+    def atan(q):
+        return sum((-1)**i*S//((2*i+1)*q**(2*i+1)) for i in range(320))
+    p = 16*atan(5)-4*atan(239)
+    check(5**641 > S and 7*(p+6500) < 22*S, "pi")
+    return isqrt((p-6500)*S//2), isqrt((p+6500)*S//2)+1
+\end{Certificate}
+% END exact.py 1
+\clearpage
+\subsection{Excursion weights, moments and polynomial coefficients}
+Each pair of integers gives an interval in units of \(1/S\).
+Starting with the last six intervals, the program fills \texttt{b}
+backwards using~\eqref{B}. The ratio test in \texttt{weights}
+checks the implementation. Lemma~\ref{ratios} already proves the bound.
+
+% BEGIN exact.py 2
+\begin{Certificate}[firstnumber=37]
+def weights(bl, bh):
+    # U[j] = 8^j K_j for j >= 1. U[0] is unused.
+    u, w = [0, 1], [(S, S)]
+    for j in range(1, J+1):
+        if j >= 2:
+            conv = sum(u[i]*u[j-i] for i in range(1, j))
+            u.append(2*(3*j-4)*u[-1]+conv)
+            check(j*u[j] <= (6*j*(j-1)+5)*u[j-1], "ratio")
+        v = 4*4**j*2**(j//2)*u[j]
+        if j % 2:
+            lo, hi, d = 2*v*bl, 2*v*bh, fac((3*j-3)//2)
+        else:
+            m = (3*j-2)//2
+            lo = hi = v*4**m*fac(m)*S
+            d = fac(2*m)
+        w.append((lo//d, ceildiv(hi, d)))
+    check(w[-1][1]+w[-2][1] < S*10**10, "last two weights")
+    return w
+
+
+def moments():
+    # Enclose exp(alpha), then B_s, then M_s. Scale S throughout.
+    el = eh = lo = hi = S
+    for j in range(1, 3501):
+        lo, hi = 2048*lo//(3*j), ceildiv(2048*hi, 3*j)
+        el, eh = el+lo, eh+hi
+    eh += hi
+    b = [(0, S)]*15006
+    for s in reversed(range(15000)):
+        lo, hi = b[s+6]
+        b[s] = ((S+4096*lo)//(s+1), ceildiv(S+4096*hi, s+1))
+    return [(l*S//eh, ceildiv(h*S, el)) for l, h in b[:3*J+4*N+1]]
+
+
+def polynomial(w, m):
+    t = []
+    for r in range(2*N+1):
+        lo = sum(l*m[2*r+3*j][0] for j, (l, h) in enumerate(w))
+        hi = sum(h*m[2*r+3*j][1] for j, (l, h) in enumerate(w))
+        t.append((lo//S, ceildiv(hi, S)))
+    p = []
+    error = norm = 0
+    for n in range(N+1):
+        lo = hi = 0
+        for k in range(n//2+1):
+            a, b = t[2*n-3*k]
+            v = 128**(n-2*k)*(-8)**k
+            d = fac(n-2*k)*fac(k)
+            lo += min(a*v, b*v)//d
+            hi += ceildiv(max(a*v, b*v), d)
+        p.append(lo)
+        weight = 3**n*max(1, n**3)
+        error += weight*(hi-lo)
+        norm += weight*abs(lo)
+    check(0 <= error*2**140 < S and norm < S*2**20, "coefficients")
+    return p
+\end{Certificate}
+% END exact.py 2
+\clearpage
+\subsection{Interval signs and directed evaluation}
+Here \texttt{p} stores the coefficients of the integer polynomial \(Sp\).
+Both the coefficients returned by \texttt{numerator} and those
+of the derivative have scale \(S^2\). The routine \texttt{bernstein} takes endpoints in
+units of \(1/8\) and bounds rounded down in units of \(10^{-8}\).
+% BEGIN exact.py 3
+\begin{Certificate}[firstnumber=95]
+def deriv(p):
+    return [i*p[i] for i in range(1, len(p))]
+
+
+def numerator(p, d):
+    h = [0]*(2*N-1)
+    for u, v, sign in ((p, deriv(d), 1), (d, d, -1)):
+        for i, a in enumerate(u):
+            for j, b in enumerate(v):
+                h[i+j] += sign*a*b
+    return h
+
+
+def bernstein(p, a, b, sign, target, name):
+    check(a < b and sign in (-1, 1), "Bernstein domain")
+    check(name in ("H", "H'") and len(p) == 2*N-1-(name == "H'"),
+          "Bernstein degree")
+    den, r = [1], [sign*p[-1]]
+    for v in reversed(p[:-1]):
+        den = [8*(x+y) for x, y in zip(den+[0], [0]+den)]
+        r = [a*x+b*y+sign*v*z for x, y, z in zip(r+[0], [0]+r, den)]
+    lower = min(10**8*x//(S*S*z) for x, z in zip(r, den))
+    check(lower == target > 1000, "Bernstein")
+    print("Bernstein", name, sign, a, b, 8, len(p)-1, 10**8, lower)
+
+
+def value(p, a, b, q, error):
+    # Horner on [a/q,b/q]. The argument must be nonnegative.
+    check(0 <= a <= b and q > 0 and error >= 0, "Horner domain")
+    lo = hi = 0
+    for v in reversed(p):
+        lo, hi = v+min(a*lo, b*lo)//q, v+ceildiv(max(a*hi, b*hi), q)
+    return lo-error, hi+error
+
+
+def enclose(data, name, a, b, target, width=1, scale=10**18):
+    check(name not in data and width > 0 and scale > 0, "row")
+    data[name] = (a, b)
+    check(target <= a*scale <= b*scale <= target+width, name)
+    print(name, "x", scale, target, target+width)
+\end{Certificate}
+% END exact.py 3
+\clearpage
+\subsection{Location, height and curvature of the peak}
+Pass the error to \texttt{value} on the same scale as the
+polynomial coefficients. In \texttt{enclose}, the two arguments after
+the name give exact rational bounds. A failed comparison raises an exception.
+% BEGIN exact.py 4
+\begin{Certificate}[firstnumber=137]
+def isolate(p, h, e, e2, r, x):
+    check(value(p, 3, 3, 1, e)[0] > 11*S, "Phi(3)")
+    check(value(h, x, x, r, e2)[0] > 0, "left endpoint")
+    check(value(h, x+1, x+1, r, e2)[1] < 0, "right endpoint")
+
+
+def main():
+    analytic_bounds()
+    bl, bh = beta_interval()
+    p = polynomial(weights(bl, bh), moments())
+    d = deriv(p)
+    h = numerator(p, d)
+    hp = deriv(h)
+    bernstein(h, -24, 8, 1, 98266, "H")
+    bernstein(hp, 7, 9, -1, 57636625, "H'")
+    bernstein(h, 9, 24, -1, 17212082, "H")
+    e, e2 = S >> 139, (S*S) >> 110
+    r, x = 10**27, 1008817680289224291912063856
+    isolate(p, h, e, e2, r, x)
+    print("Phi 3 > 11")
+    data = {"lambda": (Q(x, r), Q(x+1, r))}
+    print("lambda x", r, x, x+1)
+    l, u = value(p, x, x+1, r, e)
+    a, b = value(d, x, x+1, r, e)
+    y, z = value(hp, x, x+1, r, e2)
+    check(l > 0 and a > 0 and z < 0, "signs at peak")
+    f0, f1 = Q(4*l, bh), Q(4*u, bl)
+    g0, g1 = Q(a, u), Q(b, l)
+    c0, c1 = Q(-z, u**2), Q(-y, l**2)
+    enclose(data, "g", g0, g1, 1134890488069183332694122077, 4, r)
+    enclose(data, "f", f0, f1, 5403697785910703187)
+    enclose(data, "-g''", c0, c1, 398820358094747696)
+    print("PASS exact")
+    return data, p, h
+
+
+if __name__ == "__main__":
+    main()
+\end{Certificate}
+% END exact.py 4
+\fi
+\end{document}

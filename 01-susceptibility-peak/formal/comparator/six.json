@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Susceptibility.Graph.Excursion",
+  "solution_module": "Susceptibility.Graph.Article",
+  "theorem_names": [
+    "Susceptibility.Graph.theorem11"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "Lean paranoid": [
+      "leanchecker-paranoid",
+      "--silent",
+      "--from-export"
+    ],
+    "lean4lean": [
+      "lean4lean",
+      "--import"
+    ],
+    "nanoda": [
+      "nanoda_bin"
+    ],
+    "con-leche": [
+      "con-leche",
+      "--verified",
+      "--jobs=1"
+    ],
+    "con-ron": [
+      "con-ron",
+      "--verified",
+      "--jobs=1"
+    ]
+  }
+}

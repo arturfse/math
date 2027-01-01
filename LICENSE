@@ -1,0 +1,16 @@
+This repository uses separate licenses for writing and software.
+
+The article, figures and documentation are licensed under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0). This includes
+the text in the PDF, LaTeX source and Markdown files. For attribution,
+please cite the title and link to https://github.com/arturfse/math.
+
+The Lean proofs, Python programs, shell scripts and other source code are
+licensed under the Apache License, Version 2.0. This includes the Python
+listing in Appendix A, the Comparator template and the build scripts.
+
+These terms apply to the original material in this repository to the
+extent that the contributors hold the relevant rights. Third-party
+materials and dependencies retain their own licenses.
+
+The full terms are in LICENSES/CC-BY-4.0.txt and LICENSES/Apache-2.0.txt.

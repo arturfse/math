@@ -1,0 +1,1 @@
+import Susceptibility.Graph.Wright
