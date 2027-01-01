@@ -1,0 +1,34 @@
+{"version": "0.1.0",
+ "sandboxed": false,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "kernel_reports":
+  {"Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "export_challenge":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "config":
+  {"theorem_names": ["Susceptibility.Graph.theorem11"],
+   "solution_module": "Susceptibility.Graph.Article",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "definition_names": [],
+   "challenge_module": "Challenge"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution":
+  {"output":
+   {"proc":
+    {"stdout": "Build completed successfully (6074 jobs).\n", "stderr": ""}},
+   "judgement": "success"},
+  "build_challenge":
+  {"output":
+   {"proc":
+    {"stdout":
+     "⚠ [5837/5839] Built Challenge (1.8s)\nwarning: Challenge.lean:84:8: declaration uses `sorry`\nBuild completed successfully (5839 jobs).\n",
+     "stderr": ""}},
+   "judgement": "success"}},
+ "judgement": "accepted"}

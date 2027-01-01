@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 THEOREM = "Susceptibility.Graph.theorem11"
 MODULE = "Susceptibility.Graph.Article"
-EXPECTED = "Susceptibility.Graph.Excursion"
+EXPECTED = "Challenge"
 AXIOMS = ["propext", "Quot.sound", "Classical.choice"]
 # Built-in and primitive declarations exported by Lake 4.37.1 (Lake/CLI/Check.lean).
 QUOT = "Quot Quot.mk Quot.lift Quot.ind".split()
@@ -51,34 +51,29 @@ def export(project, env, module, output):
 
 def challenge(folder, env, changed):
     # The expected type lives in a separate project. Its only import is Mathlib.
-    # The module name fixes the names of the recurrence's auxiliary declarations.
     folder.mkdir()
     for item in ["lakefile.toml", "lake-manifest.json", "lean-toolchain"]:
         shutil.copyfile(PROJECT / item, folder / item)
     (folder / ".lake").mkdir()
     (folder / ".lake/packages").symlink_to((PROJECT / ".lake/packages").resolve(),
                                           target_is_directory=True)
-    src = (HERE / "Expected.lean.in").read_text(encoding="utf-8")
-    require(src.count("@EXPECTED@") == 1 and src.count("x^3 / 6") == 1,
-            "Unexpected specification")
+    src = (PROJECT / "Challenge.lean").read_text(encoding="utf-8")
+    require(src.count("x^3 / 6") == 1, "Unexpected cubic coefficient in the challenge")
     if changed:
         src = src.replace("x^3 / 6", "x^3 / 7")
-    target = folder / "Susceptibility/Graph/Excursion.lean"
-    target.parent.mkdir(parents=True)
-    # Only the temporary question needs a hole. The candidate proof is built separately.
-    target.write_text(src.replace("@EXPECTED@", "by sorry"), encoding="utf-8")
+    (folder / "Challenge.lean").write_text(src, encoding="utf-8")
     export(folder, env, EXPECTED, folder / "challenge.ndjson")
 
 
 def compare(folder, records, env, changed, six):
     name = "control" if changed else "six" if six else "default"
     question, answer = folder / "challenge.ndjson", folder.parent / "solution.ndjson"
-    config = json.loads((HERE / "six.json").read_text(encoding="utf-8"))
-    require(config["theorem_names"] == [THEOREM] and config["permitted_axioms"] == AXIOMS
-            and config["challenge_module"] == EXPECTED and config["solution_module"] == MODULE,
-            "Unexpected target or axiom list")
-    if not six:
-        del config["external_kernels"]
+    config = json.loads((PROJECT / "comparator.json").read_text(encoding="utf-8"))
+    require(config == {"theorem_names": [THEOREM], "permitted_axioms": AXIOMS,
+                       "challenge_module": EXPECTED, "solution_module": MODULE,
+                       "definition_names": []}, "Unexpected Comparator configuration")
+    if six:
+        config["external_kernels"] = json.loads((HERE / "kernels.json").read_text(encoding="utf-8"))
     cfg = folder / "config.json"
     write_json(cfg, config)
     command = ["lake", "comparator", "--config=" + str(cfg), "--inadvisably-no-sandbox",

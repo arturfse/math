@@ -1,0 +1,24 @@
+{
+  "Lean paranoid": [
+    "leanchecker-paranoid",
+    "--silent",
+    "--from-export"
+  ],
+  "lean4lean": [
+    "lean4lean",
+    "--import"
+  ],
+  "nanoda": [
+    "nanoda_bin"
+  ],
+  "con-leche": [
+    "con-leche",
+    "--verified",
+    "--jobs=1"
+  ],
+  "con-ron": [
+    "con-ron",
+    "--verified",
+    "--jobs=1"
+  ]
+}

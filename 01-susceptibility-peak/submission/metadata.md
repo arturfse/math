@@ -16,7 +16,7 @@ and 60C05 (combinatorial probability).
 
 Use [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt) for the upload. The ZIP
 contains the paper and figures. The Lean project and Python programs
-remain on GitHub under [Apache 2.0](../../LICENSES/Apache-2.0.txt).
+remain on GitHub under [Apache 2.0](../../LICENSE).
 
 ## Version comment
 

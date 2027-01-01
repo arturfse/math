@@ -37,6 +37,9 @@ python3 -BO source/anc/checks/exact.py
 
 The [verification notes](VERIFICATION.md) explain the output, and the
 [Lean instructions](formal/) give a separate check of the theorem.
+[Challenge.lean](formal/Challenge.lean) states exactly what Comparator
+checks, using only definitions built on Mathlib.
+
 For Lemma 2.1 the paper removes a vertex from a finite graph. The Lean
 proof gets the same identity directly from an integral equation.
 
@@ -55,5 +58,5 @@ include instructions for rebuilding both versions.
 ## License
 
 [CC BY 4.0](../LICENSES/CC-BY-4.0.txt) covers the paper, figures and documentation.
-[Apache 2.0](../LICENSES/Apache-2.0.txt) covers the code, including the Lean
+[Apache 2.0](../LICENSE) covers the code, including the Lean
 proofs and the Python listing in Appendix A.

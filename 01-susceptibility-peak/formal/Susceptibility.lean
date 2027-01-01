@@ -1,1 +1,3 @@
-import Susceptibility.Graph.Wright
+module
+
+public import Susceptibility.Graph.Wright

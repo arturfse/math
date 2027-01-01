@@ -18,10 +18,11 @@ namespace Susceptibility.Graph
 
 def takacsStep (n : ℕ) (prev : ∀ j, j < n → ℝ) : ℝ :=
   if h : 0 < n then
-    (3 * (n : ℝ) - 4) / 4 * prev (n-1) (by omega) +
+    (3 * (n : ℝ) - 4) / 4 * prev (n-1) (Nat.sub_lt h Nat.zero_lt_one) +
       ∑ j ∈ (Finset.Icc 1 (n-1)).attach,
-        prev j.val (by have := Finset.mem_Icc.mp j.property; omega) *
-        prev (n - j.val) (by have := Finset.mem_Icc.mp j.property; omega)
+        prev j.val (Nat.lt_of_le_of_lt (Finset.mem_Icc.mp j.property).2
+          (Nat.sub_lt h Nat.zero_lt_one)) *
+        prev (n - j.val) (Nat.sub_lt h (Finset.mem_Icc.mp j.property).1)
   else -(1 / 2)
 
 def takacs : ℕ → ℝ := Nat.strongRec (motive := fun _ => ℝ) takacsStep

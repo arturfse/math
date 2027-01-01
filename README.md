@@ -17,5 +17,12 @@ If you spot a mistake or know of an earlier proof, please
 
 ## License
 
-The paper, figures and documentation are licensed under [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
-The Lean proofs and other code are licensed under [Apache 2.0](LICENSES/Apache-2.0.txt).
+[Apache 2.0](LICENSE) covers the Lean proofs, verification programs and
+other code, including the Python listing in Appendix A.
+[CC BY 4.0](LICENSES/CC-BY-4.0.txt) covers the paper, figures and
+documentation. For attribution, cite the title of the work and link to
+[this repository](https://github.com/arturfse/math).
+
+These licenses apply to original material to the extent that the contributors
+hold the relevant rights. Third-party sources and dependencies retain their
+own licenses.

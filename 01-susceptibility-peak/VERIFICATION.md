@@ -62,12 +62,14 @@ In particular, the Lean theorem starts after the identification of the
 integral with the limiting susceptibility. It has no graph convergence
 hypothesis.
 
-The [Lean build](formal/) audits all 1,730 declarations across 60 modules
+The [Lean build](formal/) audits all 1,727 declarations across 60 modules
 and replays the proofs. A separate [Comparator check](formal/comparator/)
-compares the exported theorem with a specification written using Mathlib.
-The [six kernel results](formal/verification/six.json) concern that export.
-The report marks the build steps as skipped because the script supplied
-both exports directly.
+compares the exported theorem with the [independent statement](formal/Challenge.lean)
+using only Mathlib.
+The [standard run](formal/verification/standard.json) records both module
+builds and exports. The [six-kernel run](formal/verification/six.json)
+marks these steps as skipped because the script supplied both exports
+directly.
 
 ## Why the two proofs of Lemma 2.1 differ
 

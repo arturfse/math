@@ -10,9 +10,7 @@ fi
 
 # Fetch only the Mathlib imports used in the proof and the challenge.
 sources=(Susceptibility.lean Susceptibility/Graph/*.lean)
-imports=("${sources[@]}")
-template=comparator/Expected.lean.in
-if [[ -f "$template" ]]; then imports+=("$template"); fi
+imports=("${sources[@]}" Challenge.lean)
 mathlib=$(awk '
   $1 == "import" && $2 ~ /^Mathlib[.]/ {print $2}
   $2 == "import" && $3 ~ /^Mathlib[.]/ {print $3}
@@ -30,7 +28,7 @@ logs=.lake/graph
 mkdir -p "$logs"
 modules=$(printf '%s\n' "${sources[@]}" | sed -e 's/\.lean$//' -e 's,/,.,g')
 targets=$(printf '%s\n' "$modules" | sed 's/^/+/')
-lake build $targets
+lake build $targets +Audit
 
 failed() {
   printf 'Check failed. See %s for the full output.\n' "$1" >&2
@@ -38,7 +36,12 @@ failed() {
   exit 1
 }
 
-lake env lean Audit.lean > "$logs/axioms.log" 2>&1 || failed "$logs/axioms.log"
+# A plain Lean driver imports full proof bodies, including private declarations.
+lake env lean --stdin > "$logs/axioms.log" 2>&1 <<'LEAN' || failed "$logs/axioms.log"
+import Audit
+import Susceptibility
+run_cmd auditSusceptibility
+LEAN
 grep -E '^Axiom check passed for [0-9]+ declarations in [0-9]+ modules\.$' "$logs/axioms.log" ||
   failed "$logs/axioms.log"
 awk '$1 == "theorem" && $2 == "Susceptibility.Graph.theorem11" {ok=1} END {exit !ok}' \

@@ -1,0 +1,119 @@
+version: "v0.4"
+project:
+  name: Strict unimodality of the logarithmic derivative of susceptibility in the critical random graph
+  description: >-
+    How fast does susceptibility grow relative to its current value in the
+    critical window of the Erdős–Rényi random graph? Janson and Warnke asked
+    whether the limiting relative growth rate has a unique peak. Starting
+    from the integral for the limiting susceptibility f, we prove in Lean
+    that g = (log f)′ has exactly one stationary point. The derivative of g
+    is positive to its left and negative to its right, and the second
+    derivative is negative there. The maximum occurs strictly between
+    1.008817680289224291912063856 and 1.008817680289224291912063857.
+  authors: [Artur Arslanov]
+  responsible_maintainers: [Artur Arslanov]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.PR, math.CO]
+  msc2020: [05C80, 60C05]
+
+sources:
+  - title: Strict unimodality of the logarithmic derivative of susceptibility in the critical random graph
+    type: paper
+    id: https://github.com/arturfse/math/blob/b35b7a03d740201a364d6fc9015965c2038bdf0e/01-susceptibility-peak/submission/hexagon.pdf
+    contributors:
+      - name: Artur Arslanov
+        role: Project coordination and correspondence
+    location: Theorem 1.1, equations (2.2), (3.1) and (3.2), and the first row of Table 1
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The accompanying manuscript and the formalization were developed in
+      the same project. The link pins the submitted text of hexagon:2701.00567.
+      The integral is the starting definition of f in Lean.
+  - title: On the critical probability in percolation
+    type: paper
+    authors: [Svante Janson, Lutz Warnke]
+    id: https://arxiv.org/abs/1611.08549v1
+    location: Page 3 following Theorem 1.3, equations (3.1)–(3.4), Lemma 3.1 and Theorem 3.2
+    relationship: background
+    note: >-
+      The authors posed the question and conjectured that the maximizer exceeds
+      one. Their limit theorem identifies the susceptibility profile in the
+      random graph model. That probabilistic identification is outside this proof.
+  - title: Brownian excursion area, Wright's constants in graph enumeration, and other Brownian areas
+    type: paper
+    authors: [Svante Janson]
+    id: https://arxiv.org/abs/0704.2289v3
+    location: Equations (6), (7), (21), (23) and (37)
+    relationship: background
+    note: >-
+      The recurrence and normalization specify the series coefficients.
+      The Wright module proves the agreement of the two recursively
+      defined coefficient sequences in this normalization.
+  - title: On a probability problem connected with railway traffic
+    type: paper
+    authors: [Lajos Takács]
+    id: https://doi.org/10.1155/S1048953391000011
+    relationship: background
+    note: Origin of the excursion moment recurrence, used here in Janson's normalization.
+
+status:
+  scope: >-
+    The analytic assertion of Theorem 1.1 for the integral on the positive
+    half-line, with the tighter bound on the maximizer from Table 1.
+    The solution imports no part of the separate Comparator challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Susceptibility.Graph.theorem11
+      file: Susceptibility/Graph/Article.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        AI assistants, including Codex, searched the literature, developed the
+        argument, wrote the paper and Python checks, and implemented the proof
+        in Lean 4.37.1 with Mathlib v4.37.1.
+      prompting_notes: >-
+        Artur Arslanov chose the question, coordinated the work and asked
+        separate AI sessions to look for errors in the proofs and calculations.
+  notes: >-
+    Artur Arslanov is credited for directing and maintaining the project.
+    AI assistants wrote the proofs. The Python calculations are supplementary.
+    The Lean proof checks its own certificates.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Artur Arslanov compared the abstract with the statement of Theorem 1.1
+    and understands the claim. He has not independently checked the proof,
+    calculations or Lean code. Separate AI sessions reviewed the argument
+    and calculations. There has been no independent human peer review.
+
+fidelity:
+  divergences: >-
+    The Lean proof obtains the third moment identity from an integral
+    equation instead of the finite graph argument in Lemma 2.1.
+    It does not derive the random graph limit or the Brownian excursion
+    interpretation of the coefficients. The other three numerical rows
+    of Table 1 are outside the compared theorem.
+
+alignment:
+  namespace: Susceptibility.Graph
+  statements:
+    - source: Theorem 1.1 and the first row of Table 1
+      lean: Susceptibility.Graph.theorem11
+      module: Susceptibility.Graph.Article
+      status: proved
+      note: >-
+        Peak gives the bracket from the theorem, the unique zero of g′,
+        both strict signs, negative curvature and the strict global maximum.
+        Membership in Ioo tightL tightU gives both strict bounds in Table 1.

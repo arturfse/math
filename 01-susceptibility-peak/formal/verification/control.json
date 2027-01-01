@@ -14,7 +14,7 @@
    "solution_module": "Susceptibility.Graph.Article",
    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
    "definition_names": [],
-   "challenge_module": "Susceptibility.Graph.Excursion"},
+   "challenge_module": "Challenge"},
   "compare_statements":
   {"output":
    {"str":

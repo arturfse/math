@@ -1,12 +1,13 @@
-import Lean
-import Susceptibility
+module
+
+public meta import Lean
 
 /- Run after building the library. Inspect declarations by their defining file,
    including private constants and names outside the Susceptibility namespace. -/
 
 open Lean
 
-private def kind : ConstantInfo → String
+private meta def kind : ConstantInfo → String
   | .thmInfo _ => "theorem"
   | .defnInfo _ => "definition"
   | .opaqueInfo _ => "opaque"
@@ -16,7 +17,8 @@ private def kind : ConstantInfo → String
   | .axiomInfo _ => "axiom"
   | .quotInfo _ => "quotient"
 
-run_cmd do
+/-- Run from a non-module driver so that Lean loads private declarations and proof bodies. -/
+public meta def auditSusceptibility : Elab.Command.CommandElabM Unit := do
   let header := (← getEnv).header
   let mut sources := #[`Susceptibility]
   for file in ← System.FilePath.walkDir "Susceptibility" do

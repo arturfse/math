@@ -1,2 +1,2 @@
-Axiom check passed for 1730 declarations in 60 modules.
+Axiom check passed for 1727 declarations in 60 modules.
 Theorem 1.1 passed the statement, axiom and kernel checks.
