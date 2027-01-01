@@ -1,0 +1,40 @@
+{"version": "0.1.0",
+ "sandboxed": false,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "kernel_reports":
+  {"Lean default": {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+  "export_solution":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "export_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "config":
+  {"theorem_names":
+   ["ForgetDB.Harmonics.Signed.Gichev.gichev_complete",
+    "ForgetDB.Harmonics.Signed.Gichev.sphere_gcd",
+    "ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_signature",
+    "ForgetDB.Harmonics.Signed.Gichev.sphere_coprime_count",
+    "ForgetDB.Harmonics.Signed.Gichev.winding_gcd",
+    "ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_sharp",
+    "ForgetDB.Harmonics.Signed.Gichev.sharp_orders",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.shared_spectrum",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_restriction",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_unique",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.all_planar_indices",
+    "Conic.not_circles"],
+   "solution_module": "Solution",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "definition_names": [],
+   "challenge_module": "WrongDivisor"},
+  "compare_statements":
+  {"output":
+   {"str":
+    {"string":
+     "Challenge and solution theorem statement do not match: 'ForgetDB.Harmonics.Signed.Gichev.Spectrum.shared_spectrum'"}},
+   "judgement": "failure"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "failure"}

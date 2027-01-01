@@ -1,0 +1,696 @@
+@[reducible] def ForgetDB.Harmonics.Signed.Sphere : Set Space :=
+Metric.sphere 0 1
+def ForgetDB.Harmonics.Signed.Harmonic : ℕ → Form → Prop :=
+fun n f => MvPolynomial.IsHomogeneous f n ∧ ∑ i, (MvPolynomial.pderiv i) ((MvPolynomial.pderiv i) f) = 0
+def ForgetDB.Harmonics.Signed.value : Form → ↑Sphere → ℝ :=
+fun f z => (MvPolynomial.eval ((EuclideanSpace.equiv (Fin 3) ℝ) ↑z)) f
+@[reducible] def ForgetDB.Harmonics.Signed.SphereZero : Form → Form → Type :=
+fun f g => { z // value f z = 0 ∧ value g z = 0 }
+def ForgetDB.Harmonics.Signed.Gichev.nodalLines : Form → ↑Sphere → Set (Submodule ℝ Space) :=
+fun f z =>
+  {L |
+    ∃ γ v,
+      γ 0 = z ∧
+        v ≠ 0 ∧
+          HasDerivAt (fun t => ↑(γ t)) v 0 ∧
+            (∀ᶠ (s : ℝ) in nhds 0, ContDiffAt ℝ (↑⊤) (fun t => ↑(γ t)) s ∧ value f (γ s) = 0) ∧ L = ℝ ∙ v}
+@line_count : ∀ {f : Form} {z : ↑Sphere} {n : ℕ},
+  Harmonic n f → f ≠ 0 → value f z = 0 → (nodalLines f z).Finite ∧ Nat.card ↑(nodalLines f z) = branches f z
+@branches_order : ∀ {n : ℕ} {f : Form} {z : ↑Sphere},
+  Harmonic n f → f ≠ 0 → value f z = 0 → (Directions f z).Finite ∧ branches f z = localOrder f z
+@gichev_complete : ∀ {n : ℕ} {f g : Form},
+  0 < n →
+    Harmonic n f →
+      Harmonic n g →
+        Infinite (SphereZero f g) ∨
+          Finite (SphereZero f g) ∧
+            (∀ (z : SphereZero f g),
+                ((nodalLines f ↑z).Finite ∧ 0 < Nat.card ↑(nodalLines f ↑z) ∧ Nat.card ↑(nodalLines f ↑z) ≤ n) ∧
+                  (nodalLines g ↑z).Finite ∧ 0 < Nat.card ↑(nodalLines g ↑z) ∧ Nat.card ↑(nodalLines g ↑z) ≤ n) ∧
+              2 * n ≤ ∑ᶠ (z : SphereZero f g), (Nat.card ↑(nodalLines f ↑z)).gcd (Nat.card ↑(nodalLines g ↑z)) ∧
+                ∑ᶠ (z : SphereZero f g), (Nat.card ↑(nodalLines f ↑z)).gcd (Nat.card ↑(nodalLines g ↑z)) ≤
+                    ∑ᶠ (z : SphereZero f g), Nat.card ↑(nodalLines f ↑z) * Nat.card ↑(nodalLines g ↑z) ∧
+                  2 * n ≤ ∑ᶠ (z : SphereZero f g), Nat.card ↑(nodalLines f ↑z) * Nat.card ↑(nodalLines g ↑z)
+@sphere_gcd : ∀ {n : ℕ} {f g : Form},
+  0 < n →
+    Harmonic n f →
+      Harmonic n g →
+        ∀ [Finite (SphereZero f g)],
+          2 * n ≤ ∑ᶠ (z : SphereZero f g), (Nat.card ↑(nodalLines f ↑z)).gcd (Nat.card ↑(nodalLines g ↑z))
+@sphere_gcd_signature : ∀ {n : ℕ} {f g : Form},
+  0 < n →
+    Harmonic n f →
+      Harmonic n g →
+        ∀ [Finite (SphereZero f g)],
+          2 * n ≤ ∑ᶠ (z : SphereZero f g), (Nat.card ↑(nodalLines f ↑z)).gcd (Nat.card ↑(nodalLines g ↑z))
+@equality_signs : ∀ {n : ℕ} {f g : Form} {P : Type} [Fintype P],
+  0 < n →
+    Harmonic n f →
+      Harmonic n g →
+        NoRealInfinity f g →
+          ∀ (D : Chart P n f g),
+            ∑ᶠ (z : SphereZero f g), (Nat.card ↑(nodalLines f ↑z)).gcd (Nat.card ↑(nodalLines g ↑z)) = 2 * n →
+              ∀ (i : P),
+                |D.degree i| = ↑((orderAt (D.center i) f).gcd (orderAt (D.center i) g)) ∧ 0 < D.moment i * ↑(D.degree i)
+@two_zeros_iff : ∀ {n : ℕ} {f g : Form},
+  0 < n →
+    Harmonic n f →
+      Harmonic n g →
+        (Nat.card (SphereZero f g) = 2 ↔
+          ∃ p a b,
+            ForgetDB.Harmonics.Angular.det a b ≠ 0 ∧
+              ForgetDB.Harmonics.Law.inFrame ForgetDB.Harmonics.Angular.Cartesian.frames p f =
+                  ForgetDB.Harmonics.Angular.Cartesian.solid n a ∧
+                ForgetDB.Harmonics.Law.inFrame ForgetDB.Harmonics.Angular.Cartesian.frames p g =
+                  ForgetDB.Harmonics.Angular.Cartesian.solid n b)
+def ForgetDB.Harmonics.Signed.Gichev.Projective.point : ↑Sphere → Set ↑Sphere :=
+fun z => {z, Projective.anti z}
+@[reducible] def ForgetDB.Harmonics.Signed.Gichev.Projective.Zeros : Form → Form → Type :=
+fun f g => ↑(Set.range fun z => Projective.point ↑z)
+def ForgetDB.Harmonics.Signed.Gichev.Projective.weight : {f g : Form} → Projective.Zeros f g → ℕ :=
+fun {f g} p =>
+  (Nat.card ↑(nodalLines f ↑(Projective.representative p))).gcd
+    (Nat.card ↑(nodalLines g ↑(Projective.representative p)))
+@Projective.same_lines : ∀ {n : ℕ} {f : Form},
+  Harmonic n f → Even n → ∀ (z : ↑Sphere), nodalLines f (Projective.anti z) = nodalLines f z
+@Projective.projective_gcd : ∀ {n : ℕ} {f g : Form},
+  0 < n →
+    Even n →
+      Harmonic n f →
+        Harmonic n g → ∀ [Finite (Projective.Zeros f g)], n ≤ ∑ᶠ (p : Projective.Zeros f g), Projective.weight p
+@Projective.one_iff : ∀ {n : ℕ} {f g : Form},
+  0 < n →
+    Even n →
+      Harmonic n f →
+        Harmonic n g →
+          (Nat.card (Projective.Zeros f g) = 1 ↔
+            ∃ p a b,
+              ForgetDB.Harmonics.Angular.det a b ≠ 0 ∧
+                ForgetDB.Harmonics.Law.inFrame ForgetDB.Harmonics.Angular.Cartesian.frames p f =
+                    ForgetDB.Harmonics.Angular.Cartesian.solid n a ∧
+                  ForgetDB.Harmonics.Law.inFrame ForgetDB.Harmonics.Angular.Cartesian.frames p g =
+                    ForgetDB.Harmonics.Angular.Cartesian.solid n b)
+@Jordan.inertia : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V] (T : Module.End ℝ V)
+  (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ),
+  (∀ (x y : V), (B (T x)) y = (B x) (T y)) →
+    ∀ [FiniteDimensional ℝ V],
+      IsNilpotent T →
+        ∀ (P : Submodule ℝ V),
+          (∀ x ∈ P, x ≠ 0 → 0 < (B x) x) →
+            2 * Module.finrank ℝ ↥P ≤ Module.finrank ℝ V + Module.finrank ℝ ↥(LinearMap.ker T)
+@Jordan.nonreal : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V] (T : Module.End ℝ V)
+  [FiniteDimensional ℝ V] (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ),
+  (∀ (x y : V), (B (T x)) y = (B x) (T y)) →
+    (∀ (x : V), T (T x) = -x) →
+      ∀ (P : Submodule ℝ V), (∀ x ∈ P, x ≠ 0 → 0 < (B x) x) → 2 * Module.finrank ℝ ↥P ≤ Module.finrank ℝ V
+def ForgetDB.Harmonics.Signed.Gichev.Spectrum.LocalDegree : (ℂ → ℂ) → ℤ → Prop :=
+fun f D => ∀ᶠ (r : ℝ) in nhdsWithin 0 (Set.Ioi 0), Winds (fun t => f (Spectrum.ringPt r t)) D
+def ForgetDB.Harmonics.Signed.Gichev.Spectrum.Leading : (ℂ → ℝ) → ℕ → ℂ → Prop :=
+fun u k c =>
+  InnerProductSpace.HarmonicAt u 0 ∧
+    u 0 = 0 ∧
+      ∀ (x : ℝ),
+        Filter.Tendsto (fun r => u (Spectrum.rayPt r x) / r ^ k) (nhdsWithin 0 (Set.Ioi 0))
+          (nhds (Spectrum.piece k c (Spectrum.phase x)))
+def ForgetDB.Harmonics.Signed.Gichev.Spectrum.AngularMode.Occurs : ℕ → ℕ → ℕ → ℂ → ℂ → ℤ → Prop :=
+fun n k l C E D =>
+  ∃ f g,
+    Harmonic n f ∧
+      Harmonic n g ∧
+        onChart f 0 = 0 ∧
+          onChart g 0 = 0 ∧
+            (∀ (s t : ℝ),
+                (MvPolynomial.eval (polarPoint s t)) f =
+                  Spectrum.AngularMode.rad n k s * Spectrum.piece k C (Spectrum.phase t)) ∧
+              Spectrum.AngularMode.Lead l g E ∧ (Conic.zeroSet f g).Finite ∧ Spectrum.AngularMode.Degree f g D
+def ForgetDB.Harmonics.Signed.Gichev.Spectrum.AngularMode.Lead : ℕ → Form → ℂ → Prop :=
+fun l g E =>
+  ∀ (t : ℝ),
+    Filter.Tendsto (fun s => (MvPolynomial.eval (polarPoint s t)) g / s ^ l) (nhdsWithin 0 (Set.Ioi 0))
+      (nhds (Spectrum.piece l E (Spectrum.phase t)))
+def ForgetDB.Harmonics.Signed.Gichev.Spectrum.AngularMode.Degree : Form → Form → ℤ → Prop :=
+fun f g D => ∀ᶠ (s : ℝ) in nhdsWithin 0 (Set.Ioi 0), Winds (polarTrace f g s) D
+def ForgetDB.Harmonics.Signed.Gichev.Spectrum.PairRange : ℕ → ℕ → ℂ → ℂ → ℤ → Prop :=
+fun k l C E D => ∃ u v, Spectrum.Leading u k C ∧ Spectrum.Leading v l E ∧ Spectrum.LocalDegree (Spectrum.couple u v) D
+@Spectrum.AngularMode.mode_spectrum : ∀ {k l : ℕ} {C E : ℂ},
+  k > 0 →
+    l > 0 →
+      C ≠ 0 →
+        E ≠ 0 →
+          ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (D : ℤ), Spectrum.AngularMode.Occurs n k l C E D ↔ Spectrum.PairRange k l C E D
+Spectrum.AngularMode.sharp_finite : ∀ (k l : ℕ),
+  k > 0 →
+    0 < l →
+      have N := (2 * l + 1) * k;
+      ∃ f g,
+        Harmonic N f ∧
+          Harmonic N g ∧
+            onChart f 0 = 0 ∧
+              onChart g 0 = 0 ∧
+                Spectrum.AngularMode.Single N k f ∧
+                  (∀ (s t : ℝ),
+                      (MvPolynomial.eval (polarPoint s t)) g =
+                        Spectrum.AngularMode.rad N l s * Spectrum.sn l t +
+                          Spectrum.AngularMode.rad N N s * Real.cos (↑N * t)) ∧
+                    Spectrum.AngularMode.Lead k f 1 ∧
+                      Spectrum.AngularMode.Lead l g 1 ∧
+                        Spectrum.AngularMode.Degree f g (-↑(k.gcd l)) ∧ (Conic.zeroSet f g).Finite
+Spectrum.gcd_six_example : have u := fun z => (z ^ 12).im;
+have v := fun z => (z ^ 18).im + (z ^ 21).im + (z ^ 24).re;
+Spectrum.Leading u 12 1 ∧
+  Spectrum.Leading v 18 1 ∧ Spectrum.LocalDegree (Spectrum.couple u v) (-3) ∧ ¬Spectrum.Planar 12 18 1 4
+def ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.JetOrder : Spectrum.Surface.Plane → ℕ → Prop :=
+fun u k => (∀ i < k, iteratedFDeriv ℝ i u 0 = 0) ∧ iteratedFDeriv ℝ k u 0 ≠ 0
+structure ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.{u_1} {S : Type u_1} [TopologicalSpace S] (o : S) :
+  Type u_1
+number of parameters: 3
+fields:
+  ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.param : OpenPartialHomeomorph ℂ S
+  ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.origin : 0 ∈ self.param.source
+  ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.centre : ↑self.param 0 = o
+  ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.metric : Spectrum.Surface.MetricData
+constructor:
+  ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.mk.{u_1} {S : Type u_1} [TopologicalSpace S] {o : S}
+    (param : OpenPartialHomeomorph ℂ S) (origin : 0 ∈ param.source) (centre : ↑param 0 = o)
+    (metric : Spectrum.Surface.MetricData) : Spectrum.Surface.Chart o
+structure ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.IsothermalFor.{u_1} {S : Type u_1}
+  [TopologicalSpace S] {o : S} (a b : Spectrum.Surface.Chart o) : Prop
+number of parameters: 5
+fields:
+  ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.IsothermalFor.regular : a.metric.Regular
+  ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.IsothermalFor.compatible : a.Compatible b
+  ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.IsothermalFor.oriented : 0 <
+      Spectrum.Surface.jac (a.transition b)
+  ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.IsothermalFor.tensor : a.metric.Pullback b.metric
+      (a.transition b)
+  ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.IsothermalFor.conformal : b.metric.Isothermal
+constructor:
+  ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.IsothermalFor.mk.{u_1} {S : Type u_1} [TopologicalSpace S]
+    {o : S} {a b : Spectrum.Surface.Chart o} (regular : a.metric.Regular) (compatible : a.Compatible b)
+    (oriented : 0 < Spectrum.Surface.jac (a.transition b)) (tensor : a.metric.Pullback b.metric (a.transition b))
+    (conformal : b.metric.Isothermal) : a.IsothermalFor b
+def ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.RangeAt.{u_1} : {S : Type u_1} →
+  [inst : TopologicalSpace S] →
+    {o : S} → Spectrum.Surface.Chart o → Spectrum.Surface.Chart o → ℕ → ℕ → ℂ → ℂ → ℤ → Prop :=
+fun {S} [TopologicalSpace S] {o} a b k l c e D =>
+  ∃ u v, a.Initial b u k c ∧ a.Initial b v l e ∧ u o = 0 ∧ v o = 0 ∧ Spectrum.Surface.Punctured o u v ∧ a.Index u v D
+def ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.Initial.{u_1} : {S : Type u_1} →
+  [inst : TopologicalSpace S] →
+    {o : S} → Spectrum.Surface.Chart o → Spectrum.Surface.Chart o → (S → ℝ) → ℕ → ℂ → Prop :=
+fun {S} [TopologicalSpace S] {o} a b u k c => a.Harmonic u ∧ a.Order u k ∧ b.Taylor u k = Spectrum.piece k c
+def ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.Index.{u_1} : {S : Type u_1} →
+  [inst : TopologicalSpace S] → {o : S} → Spectrum.Surface.Chart o → (S → ℝ) → (S → ℝ) → ℤ → Prop :=
+fun {S} [TopologicalSpace S] {o} a u v D => Spectrum.LocalDegree (Spectrum.couple (a.pull u) (a.pull v)) D
+def ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.MetricData.Eigen : Spectrum.Surface.MetricData →
+  Spectrum.Surface.Plane → ℝ → Prop :=
+fun g u μ => ∀ᶠ (z : ℂ) in nhds 0, g.laplace u z + μ * u z = 0
+@Spectrum.Surface.elliptic_jet_index : ∀ {u v : Spectrum.Surface.Plane} {k l : ℕ} {L K : Spectrum.Surface.Operator},
+  0 < k →
+    0 < l →
+      Spectrum.Surface.Smooth u →
+        Spectrum.Surface.Smooth v →
+          Spectrum.Surface.JetOrder u k →
+            Spectrum.Surface.JetOrder v l →
+              L.Regular →
+                K.Regular →
+                  L.Common K →
+                    L.Solves u →
+                      K.Solves v →
+                        Spectrum.Surface.Isolated (Spectrum.couple u v) →
+                          u 0 = 0 ∧ v 0 = 0 ∧ ∃! D, Spectrum.LocalDegree (Spectrum.couple u v) D ∧ D.natAbs ≤ k.gcd l
+@Spectrum.Surface.Chart.eigen_index : ∀ {S : Type u_1} [inst : TopologicalSpace S] {o : S} {k l : ℕ} {u v : S → ℝ}
+  {μ ν : ℝ} {a : Spectrum.Surface.Chart o},
+  a.metric.Regular →
+    0 < k →
+      0 < l →
+        Spectrum.Surface.Smooth (a.pull u) →
+          Spectrum.Surface.Smooth (a.pull v) →
+            a.Order u k →
+              a.Order v l →
+                a.Eigen u μ →
+                  a.Eigen v ν →
+                    Spectrum.Surface.Punctured o u v → u o = 0 ∧ v o = 0 ∧ ∃! D, a.Index u v D ∧ D.natAbs ≤ k.gcd l
+@Spectrum.Surface.Chart.surface_point : ∀ {S : Type u_1} [inst : TopologicalSpace S] {o : S} {u v : S → ℝ}
+  {a b : Spectrum.Surface.Chart o},
+  a.IsothermalFor b →
+    a.Harmonic u →
+      a.Harmonic v →
+        u o = 0 →
+          v o = 0 →
+            Spectrum.Surface.Punctured o u v →
+              ∃ k l c e,
+                0 < k ∧
+                  0 < l ∧
+                    c ≠ 0 ∧
+                      e ≠ 0 ∧
+                        a.Order u k ∧
+                          a.Order v l ∧
+                            b.Taylor u k = Spectrum.piece k c ∧
+                              b.Taylor v l = Spectrum.piece l e ∧
+                                ∃! D,
+                                  a.Index u v D ∧
+                                    (D = 0 ∨ D.natAbs ∣ k.gcd l) ∧
+                                      D.natAbs ≤ k.gcd l ∧ (¬Spectrum.SharedRay k l c e → D = 0 ∨ D.natAbs = k.gcd l)
+@Spectrum.Surface.Chart.surface_shared : ∀ {S : Type u_1} [inst : TopologicalSpace S] {o : S} {k l : ℕ} {D : ℤ}
+  {a b : Spectrum.Surface.Chart o} {c e : ℂ},
+  a.IsothermalFor b →
+    0 < k → 0 < l → c ≠ 0 → e ≠ 0 → Spectrum.SharedRay k l c e → (a.RangeAt b k l c e D ↔ D = 0 ∨ D.natAbs ∣ k.gcd l)
+@Spectrum.Surface.Chart.surface_separated : ∀ {S : Type u_1} [inst : TopologicalSpace S] {o : S} {k l : ℕ}
+  {a b : Spectrum.Surface.Chart o} {c e : ℂ},
+  a.IsothermalFor b →
+    0 < k →
+      0 < l →
+        c ≠ 0 →
+          e ≠ 0 →
+            ¬Spectrum.SharedRay k l c e →
+              (∃! D, a.RangeAt b k l c e D) ∧ ∀ (D : ℤ), a.RangeAt b k l c e D → D = 0 ∨ D.natAbs = k.gcd l
+@Spectrum.Surface.Chart.surface_polynomials : ∀ {S : Type u_1} [inst : TopologicalSpace S] {o : S} {k l : ℕ} {D : ℤ}
+  {a b : Spectrum.Surface.Chart o} {c e : ℂ},
+  a.IsothermalFor b →
+    0 < k →
+      0 < l →
+        c ≠ 0 →
+          e ≠ 0 →
+            a.RangeAt b k l c e D →
+              ∃ u v,
+                b.PolynomialGerm u ∧
+                  b.PolynomialGerm v ∧
+                    a.Initial b u k c ∧
+                      a.Initial b v l e ∧ u o = 0 ∧ v o = 0 ∧ Spectrum.Surface.Punctured o u v ∧ a.Index u v D
+@Spectrum.Surface.Chart.surface_signed : ∀ {S : Type u_1} [inst : TopologicalSpace S] {o : S} {k l : ℕ} {D : ℤ}
+  {a b : Spectrum.Surface.Chart o} {e : ℂ} {B φ : ℝ},
+  a.IsothermalFor b →
+    k > 0 →
+      l > 0 →
+        e ≠ 0 →
+          ¬Spectrum.SharedRay k l 1 e →
+            B > 0 →
+              (∀ (x : ℝ), Spectrum.piece l e (Spectrum.phase x) = B * Spectrum.rot l φ x) →
+                a.RangeAt b k l 1 e D →
+                  have g := k.gcd l;
+                  have j := k / g;
+                  have i := l / g;
+                  ↑D =
+                    if j % 2 = 1 ∧ i % 2 = 1 then -↑g * (-1) ^ ((j - 1) / 2) * Spectrum.sgn (Real.cos (↑j * φ)) else 0
+Spectrum.EllipticExample.two_indices : Spectrum.LocalDegree
+    (Spectrum.couple Spectrum.EllipticExample.cubic Spectrum.EllipticExample.quintic) 3 ∧
+  Spectrum.LocalDegree (Spectrum.couple Spectrum.EllipticExample.cubic Spectrum.EllipticExample.skew) (-3)
+Spectrum.EllipticExample.orders : Spectrum.Surface.HasOrder Spectrum.EllipticExample.cubic 3 ∧
+  Spectrum.Surface.HasOrder Spectrum.EllipticExample.quintic 5 ∧
+    Spectrum.Surface.HasOrder Spectrum.EllipticExample.skew 5
+@Spectrum.separated_sign : ∀ {k l : ℕ} {u b : ℝ} {D : ℤ} {C : ℂ} {U V : ℂ → ℝ},
+  k > 0 →
+    l > 0 →
+      Spectrum.Separate k l C →
+        Spectrum.Leading U k 1 →
+          Spectrum.Leading V l C →
+            Spectrum.LocalDegree (Spectrum.couple U V) D →
+              b > 0 →
+                (∀ (x : ℝ), Spectrum.piece l C (Spectrum.phase x) = b * Spectrum.rot l u x) →
+                  have g := k.gcd l;
+                  have a := k / g;
+                  have c := l / g;
+                  ↑D =
+                    if a % 2 = 1 ∧ c % 2 = 1 then -↑g * (-1) ^ ((a - 1) / 2) * Spectrum.sgn (Real.cos (↑a * u)) else 0
+def ForgetDB.Harmonics.Signed.Gichev.Spectrum.Planar : ℕ → ℕ → ℝ → ℤ → Prop :=
+fun k l B D => ∃ u v, Spectrum.Leading u k 1 ∧ Spectrum.Leading v l ↑B ∧ Spectrum.LocalDegree (Spectrum.couple u v) D
+@Spectrum.planar_spectrum : ∀ {k l : ℕ} {B : ℝ} {D : ℤ},
+  k > 0 → l > 0 → B ≠ 0 → (Spectrum.Planar k l B D ↔ D = 0 ∨ D.natAbs ∣ k.gcd l)
+@Spectrum.crossing : ∀ {k : ℕ} {V : ℝ → ℝ} {D : ℤ},
+  0 < k →
+    Spectrum.Loop V →
+      Winds (Spectrum.w (Spectrum.sn k) V) D →
+        ↑D * 2 = -∑ j ∈ Finset.range (2 * k), (-1) ^ j * Spectrum.sgn (V (Spectrum.ray k j))
+def ForgetDB.Harmonics.Signed.Gichev.Spectrum.Prescribe.corrected : ℕ → ℝ → Spectrum.Prescribe.Bin → ℂ → ℝ :=
+fun l B P z => Spectrum.piece l (↑B) z + Complex.normSq z ^ l * (MvPolynomial.eval (Spectrum.Prescribe.pt z)) P
+@Spectrum.Prescribe.all_intermediate : ∀ {k l : ℕ} {B : ℝ} {D : ℤ},
+  k > 0 →
+    l > 0 →
+      B ≠ 0 →
+        D.natAbs ≤ k.gcd l →
+          ∃ P,
+            (∀ (x : ℝ),
+                Filter.Tendsto (fun r => Spectrum.Prescribe.corrected l B P (Spectrum.rayPt r x) / r ^ l)
+                  (nhdsWithin 0 (Set.Ioi 0)) (nhds (B * Spectrum.sn l x))) ∧
+              Spectrum.LocalDegree (Spectrum.couple (Spectrum.piece k 1) (Spectrum.Prescribe.corrected l B P)) D
+def SplitRoots.minimum : ℕ → ℕ → ℕ :=
+fun n m => if n = m then 2 * n else if Odd n ∧ Odd m then 2 else 0
+def SplitRoots.Achieves : ℕ → ℕ → ℕ → Prop :=
+fun n m c =>
+  ∃ p q,
+    Harmonic n p ∧
+      Harmonic m q ∧
+        Finite (SphereZero p q) ∧ Nat.card (SphereZero p q) = c ∧ ∀ (z : SphereZero p q), TransverseAt p q ↑z
+SplitRoots.sphere_table : ∀ (n m : ℕ),
+  0 < n →
+    SplitRoots.Achieves n m (SplitRoots.minimum n m) ∧
+      ∀ (p q : Form),
+        Harmonic n p →
+          Harmonic m q →
+            ∀ [Finite (SphereZero p q)],
+              (∀ (z : SphereZero p q), TransverseAt p q ↑z) → SplitRoots.minimum n m ≤ Nat.card (SphereZero p q)
+def SplitRoots.Joint.RegularNodal : Form → Prop :=
+fun u => ∀ (z : ↑Sphere), value u z = 0 → ∃ A v, Differential u z A ∧ inner ℝ (↑z) v = 0 ∧ A v ≠ 0
+def SplitRoots.Joint.GoodPair : ℕ → Form → Form → Prop :=
+fun n u v => Finite (SphereZero u v) ∧ Nat.card (SphereZero u v) = n ∧ ∀ (z : SphereZero u v), TransverseAt u v ↑z
+@SplitRoots.Joint.full_list : ∀ {ι : Type} [Finite ι] (d : ι → ℕ),
+  (∀ (i : ι), 0 < d i) →
+    ∃ p,
+      (∀ (i : ι), Harmonic (d i) (p i)) ∧
+        (∀ (i : ι), SplitRoots.Joint.RegularNodal (p i)) ∧
+          (∀ (i j : ι), i ≠ j → SplitRoots.Joint.GoodPair (SplitRoots.minimum (d i) (d j)) (p i) (p j)) ∧
+            (∀ (i j k : ι),
+                i ≠ j → i ≠ k → j ≠ k → ∀ (z : ↑Sphere), value (p i) z = 0 → value (p j) z = 0 → value (p k) z ≠ 0) ∧
+              (∀ (n : ℕ), {i | d i = n}.ncard ≤ 2 * n + 1 → LinearIndepOn ℝ p {i | d i = n}) ∧
+                ∀ (n : ℕ),
+                  {i | d i = n}.ncard = 2 * n + 1 →
+                    ∀ (q : Form), Harmonic n q → q ∈ Submodule.span ℝ (p '' {i | d i = n})
+def ForgetDB.Harmonics.Signed.Gichev.complexPair : Form → Form → Set (Fin 3 → ℂ) :=
+fun p q =>
+  {w |
+    ∑ i, w i ^ 2 = 1 ∧
+      (MvPolynomial.eval₂Hom Complex.ofRealHom w) p = 0 ∧ (MvPolynomial.eval₂Hom Complex.ofRealHom w) q = 0}
+SplitRoots.Joint.sphere_table_complex : ∀ (n m : ℕ),
+  0 < n →
+    0 < m →
+      (∃ p q,
+          Harmonic n p ∧
+            Harmonic m q ∧
+              (complexPair p q).Finite ∧
+                LinearIndependent ℝ ![p, q] ∧ SplitRoots.Joint.GoodPair (SplitRoots.minimum n m) p q) ∧
+        ∀ (p q : Form),
+          Harmonic n p →
+            Harmonic m q →
+              (complexPair p q).Finite →
+                (∀ (z : SphereZero p q), TransverseAt p q ↑z) → SplitRoots.minimum n m ≤ Nat.card (SphereZero p q)
+SplitRoots.Joint.distinct_complex_independent : ∀ (n : ℕ),
+  0 < n →
+    (∀ (p q : Form), Harmonic n p → Harmonic n q → (complexPair p q).Finite → 2 ≤ Nat.card (SphereZero p q)) ∧
+      ∃ p q,
+        Harmonic n p ∧
+          Harmonic n q ∧
+            (complexPair p q).Finite ∧
+              LinearIndependent ℝ ![p, q] ∧ Nat.card (SphereZero p q) = 2 ∧ complexPair p q = {![0, 0, 1], ![0, 0, -1]}
+def Extremal.Cx.quadric : {ι J : Type} → [Fintype ι] → (J → Higher.Poly ι) → Set (ι → ℂ) :=
+fun {ι J} [Fintype ι] p => {z | z ∈ Extremal.Cx.common p ∧ ∑ i, z i ^ 2 = 1}
+Extremal.Cx.sphere_min_complex : ∀ (j n : ℕ),
+  0 < n →
+    (Even n →
+        ∃ p,
+          Extremal.Harm j n p ∧
+            (Extremal.Cx.quadric p).Finite ∧
+              (LinearIndependent ℝ fun i => Extremal.Cx.restrict (p i)) ∧
+                ∀ (x : Higher.Vars j → ℝ), ¬Extremal.Roots p x) ∧
+      (Odd n →
+        (∀ (p : Extremal.Rows j → Higher.Poly (Higher.Vars j)),
+            Extremal.Harm j n p → ∃ x, x ≠ -x ∧ Extremal.Roots p x ∧ Extremal.Roots p (-x)) ∧
+          ∃ p,
+            Extremal.Harm j n p ∧
+              (Extremal.Cx.quadric p).Finite ∧
+                (LinearIndependent ℝ fun i => Extremal.Cx.restrict (p i)) ∧
+                  (∃ y, y ≠ -y ∧ ∀ (x : Higher.Vars j → ℝ), Extremal.Roots p x ↔ x = y ∨ x = -y) ∧
+                    ∀ (x : Higher.Vars j → ℝ), Extremal.Roots p x → Extremal.Simple p x)
+@Extremal.Cx.regular_perturbation : ∀ {ι J : Type} [inst : Fintype ι] {p : J → Higher.Poly ι} {d : J → ℕ} [Fintype J]
+  (e : Option J ≃ ι),
+  (∀ (j : J), 0 < d j) →
+    (∀ (j : J), Higher.Solid (d j) (p j)) →
+      (∀ (x : ι → ℝ), Extremal.Roots p x → Extremal.Simple p x) →
+        {x | Extremal.Roots p x}.Finite ∧
+          ∀ᶠ (t : ℝ) in nhdsWithin 0 {0}ᶜ,
+            have q := Extremal.Cx.vary p e d t;
+            (∀ (j : J), Higher.Solid (d j) (q j)) ∧
+              (Extremal.Cx.quadric q).Finite ∧
+                (LinearIndependent ℝ fun j => Extremal.Cx.restrict (q j)) ∧
+                  {x | Extremal.Roots q x}.Finite ∧
+                    {x | Extremal.Roots q x}.ncard = {x | Extremal.Roots p x}.ncard ∧
+                      ∀ (x : ι → ℝ), Extremal.Roots q x → Extremal.Simple q x
+def Extremal.Harm : (j : ℕ) → ℕ → (Extremal.Rows j → Higher.Poly (Higher.Vars j)) → Prop :=
+fun j n p => ∀ (i : Extremal.Rows j), Higher.Solid n (p i)
+def Extremal.Roots : {ι J : Type} → [Fintype ι] → (J → Higher.Poly ι) → (ι → ℝ) → Prop :=
+fun {ι J} [Fintype ι] p x => ∑ i, x i ^ 2 = 1 ∧ ∀ (j : J), Extremal.val (p j) x = 0
+Extremal.sphere_min : ∀ (j n : ℕ),
+  0 < n →
+    (Even n → ∃ p, Extremal.Harm j n p ∧ ∀ (x : Higher.Vars j → ℝ), ¬Extremal.Roots p x) ∧
+      (Odd n →
+        (∀ (p : Extremal.Rows j → Higher.Poly (Higher.Vars j)),
+            Extremal.Harm j n p → ∃ x, x ≠ -x ∧ Extremal.Roots p x ∧ Extremal.Roots p (-x)) ∧
+          ∃ p,
+            Extremal.Harm j n p ∧
+              (∀ (x : Higher.Vars j → ℝ), Extremal.Roots p x ↔ x = Extremal.axisPt j ∨ x = -Extremal.axisPt j) ∧
+                ∀ (x : Higher.Vars j → ℝ), Extremal.Roots p x → Extremal.Simple p x)
+def Conic.Sections : Set Conic.Vec → Prop :=
+fun S =>
+  ∃ A,
+    A.Finite ∧
+      (∀ a ∈ A, a.1 ≠ 0) ∧
+        ∀ (z : Conic.Vec), z ∈ S ↔ Conic.unit z ∧ ∃ a ∈ A, (MvPolynomial.eval z) (Conic.lin a.1) = a.2
+def Conic.Circular : Set Conic.Vec → Prop :=
+fun S => ∃ T B, Conic.Sections T ∧ B.Finite ∧ S = T ∪ B
+def Conic.zeroSet : Conic.Form → Conic.Form → Set (Fin 3 → ℝ) :=
+fun f g => {z | Conic.unit z ∧ (MvPolynomial.eval z) f = 0 ∧ (MvPolynomial.eval z) g = 0}
+def Conic.isolated : Set (Fin 3 → ℝ) → Set (Fin 3 → ℝ) :=
+fun S => {v | v ∈ S ∧ ∀ᶠ (u : Fin 3 → ℝ) in nhds v, u ∈ S → u = v}
+Conic.circles_iff : ∀ (n : ℕ),
+  (∀ (f g : Conic.Form),
+      MvPolynomial.IsHomogeneous f n →
+        MvPolynomial.IsHomogeneous g n →
+          Conic.lap f = 0 → Conic.lap g = 0 → LinearIndependent ℝ ![f, g] → Conic.Circular (Conic.zeroSet f g)) ↔
+    n ≤ 4
+Conic.quintic_isolated : ∃ f g,
+  MvPolynomial.IsHomogeneous f 5 ∧
+    MvPolynomial.IsHomogeneous g 5 ∧
+      Conic.lap f = 0 ∧
+        Conic.lap g = 0 ∧
+          LinearIndependent ℝ ![f, g] ∧
+            (Conic.isolated (Conic.zeroSet f g)).ncard = 14 ∧
+              ∀ (P : Finset ((Fin 3 → ℝ) × ℝ)),
+                (∀ p ∈ P, p.1 ≠ 0) → ∃ z ∈ Conic.zeroSet f g, ∀ p ∈ P, p.1 0 * z 0 + p.1 1 * z 1 + p.1 2 * z 2 ≠ p.2
+structure Conic.Simple (a b c : ℝ) : Prop
+number of parameters: 3
+fields:
+  Conic.Simple.na : a ≠ 0
+  Conic.Simple.nb : b ≠ 0
+  Conic.Simple.nc : c ≠ 0
+  Conic.Simple.ab : a ≠ b
+  Conic.Simple.ac : a ≠ c
+  Conic.Simple.bc : b ≠ c
+constructor:
+  Conic.Simple.mk {a b c : ℝ} (na : a ≠ 0) (nb : b ≠ 0) (nc : c ≠ 0) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) :
+    Conic.Simple a b c
+def Conic.Five.Ratio : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun a b c s => a / c = Conic.Five.A₀ s ∧ b / c = Conic.Five.B₀ s ∨ a / c = Conic.Five.B₀ s ∧ b / c = Conic.Five.A₀ s
+@Conic.Five.necessary : ∀ {w f g : Conic.Form},
+  MvPolynomial.IsHomogeneous w 2 →
+    w ≠ 0 →
+      MvPolynomial.IsHomogeneous f 5 →
+        MvPolynomial.IsHomogeneous g 5 →
+          Conic.lap f = 0 →
+            Conic.lap g = 0 →
+              LinearIndependent ℝ ![f, g] →
+                w ∣ f →
+                  w ∣ g →
+                    ∃ e a b c,
+                      Orthonormal ℝ e ∧
+                        (Conic.rotate e) w = Niven.Q a b c ∧
+                          (Conic.Simple a b c →
+                            ∃ r,
+                              (r = Conic.Five.plus ∨ r = Conic.Five.minus) ∧
+                                (Conic.Five.Ratio a b c r ∨ Conic.Five.Ratio a c b r ∨ Conic.Five.Ratio b c a r))
+Conic.Five.basis : ∀ (r : ℝ),
+  r = Conic.Five.plus ∨ r = Conic.Five.minus →
+    have a := Conic.Five.A₀ r;
+    have b := Conic.Five.B₀ r;
+    Conic.Simple a b 1 ∧
+      0 < a ∧
+        b < 0 ∧
+          LinearIndependent ℝ ![Conic.U a b, Conic.V a b] ∧
+            Conic.lap (Conic.U a b) = 0 ∧
+              Conic.lap (Conic.V a b) = 0 ∧
+                MvPolynomial.IsHomogeneous (Conic.U a b) 5 ∧
+                  MvPolynomial.IsHomogeneous (Conic.V a b) 5 ∧
+                    Niven.Q a b 1 ∣ Conic.U a b ∧
+                      Niven.Q a b 1 ∣ Conic.V a b ∧
+                        ∀ (p : Conic.Form),
+                          MvPolynomial.IsHomogeneous p 5 →
+                            Conic.lap p = 0 → Niven.Q a b 1 ∣ p → ∃ s t, p = s • Conic.U a b + t • Conic.V a b
+@Conic.Five.distinct : ∀ {e : Conic.Frame},
+  Orthonormal ℝ e →
+    ∀ (t : ℝ),
+      (Conic.rotate e) (Niven.Q (Conic.Five.A₀ Conic.Five.plus) (Conic.Five.B₀ Conic.Five.plus) 1) ≠
+        MvPolynomial.C t * Niven.Q (Conic.Five.A₀ Conic.Five.minus) (Conic.Five.B₀ Conic.Five.minus) 1
+@Niven.all_degrees : ∀ {n : ℕ},
+  5 ≤ n →
+    ∃ f g,
+      MvPolynomial.IsHomogeneous f n ∧
+        MvPolynomial.IsHomogeneous g n ∧
+          Conic.lap f = 0 ∧
+            Conic.lap g = 0 ∧
+              LinearIndependent ℝ ![f, g] ∧
+                ∀ (P : Finset ((Fin 3 → ℝ) × ℝ)),
+                  (∀ p ∈ P, p.1 ≠ 0) →
+                    ∃ z,
+                      z 0 ^ 2 + z 1 ^ 2 + z 2 ^ 2 = 1 ∧
+                        (MvPolynomial.eval z) f = 0 ∧
+                          (MvPolynomial.eval z) g = 0 ∧ ∀ p ∈ P, p.1 0 * z 0 + p.1 1 * z 1 + p.1 2 * z 2 ≠ p.2
+'ForgetDB.Harmonics.Signed.Gichev.gichev_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.AngularMode.mode_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.separated_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.circles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.Prescribe.all_intermediate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SplitRoots.Joint.full_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitRoots.Joint.sphere_table_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extremal.Cx.sphere_min_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_polynomials' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.eigen_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.elliptic_jet_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Projective.projective_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Jordan.inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+winding_gcd : ∀ (F G : Signal) (k l : ℕ),
+  Tone F k →
+    Tone G l →
+      0 < k → 0 < l → ∀ᶠ (s : ℝ) in nhdsWithin 0 (Set.Ioi 0), ∀ (d : ℤ), Winds (tracePair F G s) d → d.natAbs ≤ k.gcd l
+sharp_orders : ∀ (k l : ℕ),
+  0 < k →
+    0 < l →
+      ∃ N f g,
+        0 < N ∧
+          Harmonic N f ∧
+            Harmonic N g ∧
+              onChart f 0 = 0 ∧
+                onChart g 0 = 0 ∧
+                  orderAt 0 f = k ∧
+                    orderAt 0 g = l ∧ ∀ᶠ (s : ℝ) in nhdsWithin 0 (Set.Ioi 0), Winds (polarTrace f g s) (-↑(k.gcd l))
+@Spectrum.shared_spectrum : ∀ {k l : ℕ} {C E : ℂ} {D : ℤ},
+  k > 0 →
+    l > 0 → C ≠ 0 → E ≠ 0 → Spectrum.SharedRay k l C E → (Spectrum.PairRange k l C E D ↔ D = 0 ∨ D.natAbs ∣ k.gcd l)
+@Spectrum.separate_restriction : ∀ {k l : ℕ} {C E : ℂ} {D : ℤ},
+  k > 0 → l > 0 → C ≠ 0 → ¬Spectrum.SharedRay k l C E → Spectrum.PairRange k l C E D → D = 0 ∨ D.natAbs = k.gcd l
+@Spectrum.separate_unique : ∀ {k l : ℕ} {C E : ℂ},
+  k > 0 → l > 0 → C ≠ 0 → ¬Spectrum.SharedRay k l C E → ∃! D, Spectrum.PairRange k l C E D
+@Spectrum.all_planar_indices : ∀ {k l : ℕ} {D : ℤ},
+  k > 0 → l > 0 → ((∃ C E, C ≠ 0 ∧ E ≠ 0 ∧ Spectrum.PairRange k l C E D) ↔ D = 0 ∨ D.natAbs ∣ k.gcd l)
+@sphere_gcd_sharp : ∀ {n : ℕ},
+  0 < n →
+    ∃ f g,
+      Harmonic n f ∧
+        Harmonic n g ∧
+          Nat.card (SphereZero f g) = 2 ∧
+            ∑ᶠ (z : SphereZero f g), (Nat.card ↑(nodalLines f ↑z)).gcd (Nat.card ↑(nodalLines g ↑z)) = 2 * n
+@sphere_coprime_count : ∀ {n : ℕ} {f g : Form},
+  0 < n →
+    Harmonic n f →
+      Harmonic n g →
+        ∀ [Finite (SphereZero f g)],
+          (∀ (z : SphereZero f g), (Nat.card ↑(nodalLines f ↑z)).Coprime (Nat.card ↑(nodalLines g ↑z))) →
+            2 * n ≤ Nat.card (SphereZero f g)
+@sphere_minimum : ∀ {n : ℕ} {f g : Form},
+  0 < n →
+    Harmonic n f →
+      Harmonic n g →
+        ∀ [Finite (SphereZero f g)],
+          2 * n ≤ ∑ᶠ (z : SphereZero f g), min (Nat.card ↑(nodalLines f ↑z)) (Nat.card ↑(nodalLines g ↑z))
+@signed_bound : ∀ {P : Type} {n : ℕ} {f g : Form} [inst : Fintype P],
+  0 < n → Harmonic n f → Harmonic n g → NoRealInfinity f g → ∀ (D : Chart P n f g), Chain D
+@ELK.elk_formula : ∀ {n : ℕ} {f g h F G : Form} {P : Type} [inst : Fintype P] (D : Chart P n f g)
+  [inst_1 : DecidableEq P],
+  0 < n →
+    MvPolynomial.IsHomogeneous f n →
+      MvPolynomial.IsHomogeneous g n →
+        MvPolynomial.IsHomogeneous F n →
+          MvPolynomial.IsHomogeneous G n →
+            Nearby D F G →
+              ∀ (R : Motion n (ELK.top n) f g F G) (B : ELK.Lift n (ELK.top n) f g),
+                B.red = R.reduce 0 →
+                  ∀ (K : ELK.ProductData B h F G) (L : Module.Dual ℝ (ELK.SpaceA n)),
+                    (∀ (i : P), ELK.weights D B L i ≠ 0) →
+                      Function.Injective ⇑(ELK.form K L) →
+                        ELK.HasSignature (ELK.form K L) (ELK.degreeSum (ELK.weights D B L) D.degree)
+@ELK.moment_signature : ∀ {n : ℕ} {f g : Form} {a b : ℝ} {F G : Form} {P : Type} [inst : Fintype P] (D : Chart P n f g)
+  [inst_1 : DecidableEq P],
+  0 < n →
+    Harmonic n f →
+      Harmonic n g →
+        ELK.SectionData n f g a b →
+          MvPolynomial.IsHomogeneous F n →
+            MvPolynomial.IsHomogeneous G n →
+              Nearby D F G →
+                ∀ (R : Motion n (ELK.top n) f g F G) (B : ELK.Lift n (ELK.top n) f g),
+                  B.red = R.reduce 0 →
+                    ∀ (K : ELK.ProductData B (ELK.Plane a b) F G),
+                      ∃ V,
+                        ELK.HasSignature (ELK.form K V) (count D.moment D.degree) ∧
+                          ELK.Positive (ELK.form K V) (n * (n + 1) / 2)
+sphere_two_distinct : ∀ (n : ℕ),
+  0 < n →
+    (∀ (p q : Form), Harmonic n p → Harmonic n q → 2 ≤ ENat.card (SphereZero p q)) ∧
+      ∃ p q, Harmonic n p ∧ Harmonic n q ∧ ENat.card (SphereZero p q) = 2
+@OddZero.odd_zero : ∀ {m : ℕ} [NeZero m] (f : OddZero.V (m + 1) → OddZero.V m),
+  Continuous f → (∀ (x : OddZero.V (m + 1)), f (-x) = -f x) → ∃ x, x ≠ 0 ∧ f x = 0
+Conic.not_circles : ∃ f g,
+  MvPolynomial.IsHomogeneous f 5 ∧
+    MvPolynomial.IsHomogeneous g 5 ∧
+      Conic.lap f = 0 ∧
+        Conic.lap g = 0 ∧
+          LinearIndependent ℝ ![f, g] ∧
+            ∀ (P : Finset ((Fin 3 → ℝ) × ℝ)),
+              (∀ p ∈ P, p.1 ≠ 0) →
+                ∃ z,
+                  z 0 ^ 2 + z 1 ^ 2 + z 2 ^ 2 = 1 ∧
+                    (MvPolynomial.eval z) f = 0 ∧
+                      (MvPolynomial.eval z) g = 0 ∧ ∀ p ∈ P, p.1 0 * z 0 + p.1 1 * z 1 + p.1 2 * z 2 ≠ p.2
+'ForgetDB.Harmonics.Signed.Gichev.winding_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.sharp_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.shared_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.all_planar_indices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.sphere_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.sphere_coprime_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.line_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.branches_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.sphere_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.ELK.elk_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.ELK.moment_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.two_zeros_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sphere_two_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitRoots.sphere_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extremal.sphere_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZero.odd_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.not_circles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.equality_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.quintic_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.Five.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.Five.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.Five.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_shared' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Projective.one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.gcd_six_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgetDB.Harmonics.Signed.Gichev.Spectrum.EllipticExample.two_indices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

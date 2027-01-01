@@ -1,0 +1,269 @@
+version: "v0.4"
+project:
+  name: Counting common zeros of spherical harmonics
+  description: >-
+    How much should a singular common zero count? Two real spherical
+    harmonics of positive degree n on the two-sphere may meet at just two
+    points. For a finite intersection, summing the greatest common divisor
+    of the two vanishing orders gives at least 2n. This sharp bound implies
+    Gichev's conjecture with product weights. We bound the local winding
+    number, classify the indices of planar harmonic germs and give two
+    harmonic quintics whose common zeros escape every finite union of circles.
+  authors: [Artur Arslanov]
+  responsible_maintainers: [Artur Arslanov]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CA, math.DG]
+  msc2020: [33C55, 58J50]
+
+sources:
+  - title: Counting common zeros of spherical harmonics
+    type: paper
+    id: https://github.com/arturfse/math/blob/main/02-gichev/paper.pdf
+    location: Theorems 1.1, 2.2, 2.4, 2.6 and the quintic case of 5.1, Corollary 1.2 and Section 6
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The version formalized here is 02-gichev/paper.pdf at the submitted
+      commit. The paper and formalization were developed together.
+      The SHA-256 digest of this PDF is
+      f8a8f4c0b85416addaff62425438db5386cc795061206228a1cfdfabc8da5c96.
+  - title: A note on common zeroes of Laplace–Beltrami eigenfunctions
+    type: paper
+    authors: [V. M. Gichev]
+    id: https://doi.org/10.1023/B:AGAG.0000031091.61435.a5
+    location: Journal article of 2004, pages 3–4 in arXiv math/0511688
+    relationship: background
+    note: Counting problem and an example on the three-sphere.
+  - title: Some remarks on spherical harmonics
+    type: paper
+    authors: [V. M. Gichev]
+    id: https://arxiv.org/abs/0705.2547v3
+    location: Pages 9–10 of the preprint
+    relationship: background
+    note: The conjectured weight counts all pairs of nodal branches at a common zero.
+  - title: Completely reducible factors of harmonic polynomials of three variables
+    type: paper
+    authors: [V. M. Gichev]
+    id: https://www.mathnet.ru/eng/mt648
+    location: Section 4, especially Theorem 4.1
+    relationship: background
+  - title: Index of a polynomial field
+    type: paper
+    authors: [A. G. Khovanskii]
+    id: https://doi.org/10.1007/BF01076438
+    relationship: background
+  - title: An algebraic formula for the degree of a C^∞ map germ
+    type: paper
+    authors: [D. Eisenbud, H. I. Levine]
+    id: https://doi.org/10.2307/1971156
+    relationship: background
+  - title: Some remarks on cubature formulas with linear operators
+    type: paper
+    authors: [M. Hirao, T. Okuda, M. Sawa]
+    id: https://doi.org/10.2969/jmsj/06820711
+    relationship: background
+  - title: Quadratic divisors of harmonic polynomials in Rⁿ
+    type: paper
+    authors: [M. L. Agranovsky, Y. Krasnov]
+    id: https://doi.org/10.1007/BF02791236
+    relationship: background
+  - title: Quadratic cones on which few harmonic functions vanish
+    type: paper
+    authors: [J. E. Greilhuber]
+    id: https://arxiv.org/abs/2407.07039
+    location: Sections 3 and 4
+    relationship: background
+
+status:
+  scope: >-
+    The twelve entries below are the targets of this comparison. The
+    project also contains Lean proofs of the further statements listed in
+    Section 6, including the sphere minima and the full degree threshold.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ForgetDB.Harmonics.Signed.Gichev.gichev_complete
+      file: Gichev/Final/FinalGichev.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd
+      file: Gichev/Arcs/SphereGCD.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_signature
+      file: Gichev/Arcs/SignatureSphere.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_coprime_count
+      file: Gichev/Arcs/SphereGCD.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ForgetDB.Harmonics.Signed.Gichev.winding_gcd
+      file: Gichev/Arcs/EuclidWinding.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_sharp
+      file: Gichev/Arcs/Rigidity.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ForgetDB.Harmonics.Signed.Gichev.sharp_orders
+      file: Gichev/Arcs/SharpSphere.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.shared_spectrum
+      file: Gichev/Three/PairRange.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_restriction
+      file: Gichev/Three/PairRange.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_unique
+      file: Gichev/Three/FixedForms.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ForgetDB.Harmonics.Signed.Gichev.Spectrum.all_planar_indices
+      file: Gichev/Three/PairRange.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Conic.not_circles
+      file: Gichev/Final/Conic.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        AI assistants developed the proofs, wrote the paper and Lean code,
+        and performed the local checks using Lean and Mathlib v4.37.1.
+      prompting_notes: >-
+        The human contributor chose the problem, coordinated the work and
+        requested separate AI reviews. Claude Opus 5.6 supplied the explicit
+        quintic example and its original Lean proof in one such review.
+  notes: The supplementary polynomial calculation is not an input to Lean.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    There has been no independent human peer review. The project coordinator
+    has not independently checked the mathematical proofs or the Lean code.
+
+fidelity:
+  divergences: >-
+    The challenge counts branches by unoriented tangent lines to regular
+    smooth nodal arcs. The library proves agreement with the vanishing
+    orders. The surface extension assumes a given oriented isothermal chart
+    for the index classification. The general perturbation remark, part of
+    the alternative local algebra argument and the additive-weight remark
+    are outside the comparison. The two global proofs share lemmas.
+
+alignment:
+  statements:
+    - source: Theorem 1.1 and the branch-product consequence
+      lean: ForgetDB.Harmonics.Signed.Gichev.gichev_complete
+      module: Gichev.Final.FinalGichev
+      status: proved
+      note: >-
+        For every pair of positive equal degree, either there are infinitely
+        many common zeros or both branch counts at each zero lie between one and
+        the degree and both weighted sums are at least twice the degree. This
+        includes a zero polynomial.
+    - source: Theorem 1.1, simple fibres
+      lean: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd
+      module: Gichev.Arcs.SphereGCD
+      status: proved
+      note: >-
+        The real unit sphere counts both antipodes. For a finite common zero set
+        the sum of gcd weights is at least twice the degree. A branch is counted
+        by an unoriented tangent line to a smooth arc with nonzero velocity.
+    - source: Theorem 1.1, signature proof
+      lean: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_signature
+      module: Gichev.Arcs.SignatureSphere
+      status: proved
+      note: >-
+        The same inequality is obtained by the signature argument. Both proofs
+        use the local winding bound and share lemmas about simple fibres.
+    - source: Corollary 1.2
+      lean: ForgetDB.Harmonics.Signed.Gichev.sphere_coprime_count
+      module: Gichev.Arcs.SphereGCD
+      status: proved
+      note: >-
+        Coprime branch counts at each common zero give at least twice the degree
+        in distinct points for a finite intersection.
+    - source: Theorem 2.2
+      lean: ForgetDB.Harmonics.Signed.Gichev.winding_gcd
+      module: Gichev.Arcs.EuclidWinding
+      status: proved
+      note: >-
+        The leading angular modes have positive frequencies and nonzero
+        amplitudes. Any winding defined at sufficiently small positive scale has
+        absolute value at most the gcd of these frequencies.
+    - source: Theorem 1.1, sharpness
+      lean: ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_sharp
+      module: Gichev.Arcs.Rigidity
+      status: proved
+      note: >-
+        In each positive degree there is a pair with exactly two common zeros
+        and equality in the gcd count.
+    - source: Theorem 2.4
+      lean: ForgetDB.Harmonics.Signed.Gichev.sharp_orders
+      module: Gichev.Arcs.SharpSphere
+      status: proved
+      note: >-
+        Any two positive orders occur at the north pole for two harmonics of
+        some common degree. The winding on sufficiently small polar circles is
+        the negative gcd.
+    - source: Theorem 2.6, shared ray
+      lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.shared_spectrum
+      module: Gichev.Three.PairRange
+      status: proved
+      note: >-
+        For fixed nonzero harmonic leading forms with a common zero ray, the
+        possible local degrees are exactly zero and the signed divisors of the
+        gcd.
+    - source: Theorem 2.6, separated rays
+      lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_restriction
+      module: Gichev.Three.PairRange
+      status: proved
+      note: >-
+        If there is no shared ray, a realized degree is zero or has magnitude
+        equal to the gcd.
+    - source: Theorem 2.6, uniqueness
+      lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_unique
+      module: Gichev.Three.FixedForms
+      status: proved
+      note: >-
+        In the separated case there is exactly one realized degree for the
+        prescribed leading forms.
+    - source: Theorem 2.6, varying leading forms
+      lean: ForgetDB.Harmonics.Signed.Gichev.Spectrum.all_planar_indices
+      module: Gichev.Three.PairRange
+      status: proved
+      note: >-
+        When the orders alone are prescribed, planar harmonic germs realize
+        exactly zero and the signed divisors of the gcd.
+    - source: Theorem 5.1, degree five
+      lean: Conic.not_circles
+      module: Gichev.Final.Conic
+      status: proved
+      note: >-
+        Two linearly independent real harmonic quintics have common zeros on the
+        unit sphere outside any given finite collection of proper affine planes.
+        The pair is fixed before the choice of planes.

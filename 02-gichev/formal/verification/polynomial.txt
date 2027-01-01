@@ -1,0 +1,22 @@
+degree four Matrix([[6*a + b + c, a, a], [b, a + 6*b + c, b], [c, c, a + b + 6*c]]) det 2*(3*a**3 + 21*a**2*b + 21*a**2*c + 21*a*b**2 + 110*a*b*c + 21*a*c**2 + 3*b**3 + 21*b**2*c + 21*b*c**2 + 3*c**3)
+mixed xy Matrix([[3*a + 3*b + c]]) det eval 96*(a - b)**2*(a + b)
+minor b*(5*a + b + c) -a*(a + 5*b + c)
+degree five Matrix([[10*a + b + c, a, a], [3*b, 3*a + 6*b + c, b], [3*c, c, 3*a + b + 6*c]]) det 6*(15*a**3 + 35*a**2*b + 35*a**2*c + 13*a*b**2 + 62*a*b*c + 13*a*c**2 + b**3 + 7*b**2*c + 7*b*c**2 + c**3)
+xyz Matrix([[3*a + 3*b + 3*c]]) det eval -48*a*(a + 2*b)**2
+symmetric functions sum and difference (16*s1**3 + 42*s1**2 + 20*s1 + 40*s2 + 2, 0) (14*s1**2 + 28*s1 + 8*s2 + 6, 0)
+lap -12*x*y**2*(15*a**3 + 35*a**2*b + 35*a**2 + 13*a*b**2 + 62*a*b + 13*a + b**3 + 7*b**2 + 7*b + 1)
+lap -12*x**2*y*(a**3 + 13*a**2*b + 7*a**2 + 35*a*b**2 + 62*a*b + 7*a + 15*b**3 + 35*b**2 + 13*b + 1)
+coefficients [8.506876411, -4.678449286] [219.8362310, -2159.172847, 55.86968559] [3.542112658, 2.472426868, -23.24226859]
+squares [0, 0, 1.000000000] w [1.000000000]
+squares [0, 0.9038515983, 0.09614840165] w [-4.132475463]
+squares [-0.3407383223, 0, 1.340738322] w [-1.557880474]
+squares [0.7875682657, 0.08352188757, 0.1289098467] w [6.437902833]
+degree five minor -a*(3*a + 5*b + c)
+degree five minor a*(3*a + b + 5*c)
+exact elimination 4*(4*h + 1)*(h**2 - 2*h - 7)
+certified signs of x^2, y^2, z^2, w [0, 0, 1, 1]
+certified signs of x^2, y^2, z^2, w [0, 1, 1, -1]
+certified signs of x^2, y^2, z^2, w [-1, 0, 1, -1]
+certified signs of x^2, y^2, z^2, w [1, 1, 1, 1]
+second cone simple with 0.1 < a < 0.11, b < 0
+All symbolic and rational interval checks passed
