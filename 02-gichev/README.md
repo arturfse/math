@@ -14,6 +14,10 @@ would assign 12 and Gichev's product would assign 216.
 
 ## Where to start
 
+* [A gcd bound for the local index of a planar map](notes/gcd-index.pdf)
+  is a three-page exposition of the local lemma in Section 2, with a
+  crossing count that proves sharpness for every pair of orders.
+  [LaTeX source](notes/gcd-index.tex).
 * [The complete statement](formal/Gichev/Final/FinalGichev.lean) treats
   both the finite and infinite cases. It counts branches using tangent
   lines to smooth arcs with nonzero velocity.

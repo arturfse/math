@@ -12,6 +12,7 @@ arguments varies, and I don't claim authorship of the proofs.
 1. [Strict unimodality of the logarithmic derivative of susceptibility
    in the critical random graph](01-susceptibility-peak/)
 2. [Counting common zeros of spherical harmonics](02-gichev/)
+   ([three-page note on the local index](02-gichev/notes/gcd-index.pdf))
 3. [Equatorial reflection and rearrangements of degree-two
    Rossby–Haurwitz waves](03-rossby/)
 4. [A lower bound on spin for pure anticoherent states](04-spin/)

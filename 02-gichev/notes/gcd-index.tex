@@ -1,0 +1,256 @@
+% Standalone pdfLaTeX source. Run pdflatex three times.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{20,57,79}
+\definecolor{link}{RGB}{12,82,104}
+\definecolor{warm}{RGB}{162,67,25}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={A gcd bound for the local index of a planar map},
+pdfauthor={},pdfsubject={An expository note on the local winding argument in Counting common zeros of spherical harmonics}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape A gcd bound for the local index of a planar map}
+\fancyhead[R]{\small\itshape\rightmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\newtheorem*{lemma}{Local index lemma}
+\newtheorem*{angular}{Angular lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\sect}[1]{\section*{\texorpdfstring{\color{ink}}{}#1}}
+\newcommand{\lean}[2]{\href{https://github.com/arturfse/math/blob/e46a18632ff3db34705f386844839fe2a6de5a14/02-gichev/formal/Gichev/#1}{\texttt{#2}}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink} A gcd bound for the local index of a planar map\par}
+  \vspace{5pt}
+  {\small\itshape An expository note on Section~2 of
+    \href{https://hexagonmath.org/2701.01024v1}{Counting common zeros of spherical harmonics}.}
+\end{center}
+
+\noindent
+Consider two real harmonic functions vanishing to orders three and
+five at an isolated common zero. How many times can their values wind
+around the origin on a small circle? Counting the zeros of the first
+function gives an upper bound of three turns. In fact, the pair can
+make at most one net turn, even when the two leading terms vanish in
+a common direction.
+
+\sect{From a zero to two frequencies}
+Let \(u,v\) be smooth real functions near \(0\in\R^2\) with an
+isolated common zero there. Identify \(z=x+\ii y\) with \((x,y)\).
+For a small \(r>0\), put
+\[
+  \ind_0(u,v)=
+  \wind\bigl(t\longmapsto u(r e^{\ii t})+\ii v(r e^{\ii t})\bigr),
+  \qquad 0\le t\le 2\pi.
+\]
+The winding number is the change in a continuous argument divided
+by \(2\pi\). Varying \(r\) gives a homotopy through loops avoiding
+the origin, so the index is independent of the small radius chosen.
+
+\begin{lemma}
+Suppose the first nonzero homogeneous Taylor terms of \(u\) and \(v\)
+have degrees \(k,\ell\ge1\) and are harmonic in the same Euclidean
+coordinates. Then
+\[
+          \boxed{\quad |\ind_0(u,v)|\ \le\ \gcd(k,\ell).\quad}
+\]
+For every pair of positive orders, harmonic polynomials attain the bound.
+\end{lemma}
+
+\paragraph{The angular profiles.}
+Write the leading term of \(u\) as \(r^k p(t)\). In polar coordinates
+its Laplacian is \(r^{k-2}(p''+k^2p)\), so \(p(t)=A\cos(kt-\alpha)\)
+for some \(A\ne0\). Define
+\[
+    F(r,t)=r^{-k}u(r e^{\ii t}),\qquad
+    G(r,t)=r^{-\ell}v(r e^{\ii t}).
+\]
+Taylor's formula with integral remainder in \(r\) gives smooth
+extensions across \(r=0\). Indeed, all radial derivatives of orders
+below \(k\) vanish there for \(u\), so its quotient is the integral
+of the smooth \(k\)-th radial derivative at \(sr\) against
+\((1-s)^{k-1}\,ds/(k-1)!\) on \([0,1]\). The same holds for \(v\).
+Thus the two limiting profiles are
+\[
+  F(0,t)=A\cos(kt-\alpha),\qquad G(0,t)=B\cos(\ell t-\beta),
+  \qquad AB\ne0. \tag{1}\label{tones}
+\]
+At each positive radius, multiplying the coordinates by the two
+positive factors \(r^{-k},r^{-\ell}\) preserves winding. The angular lemma on the next page therefore gives the
+local index bound. The last page proves sharpness.
+
+\paragraph{Where the hypothesis holds.}
+For two smooth Laplace--Beltrami eigenfunctions of finite positive
+orders on the same surface, choose normal coordinates at the zero.
+In degree \(k-2\), only the second derivatives of the leading term
+with the metric frozen at the point contribute to the equation.
+Thus this term is harmonic. For \(k=1\) this is automatic.
+The eigenvalues may differ.
+
+\newpage
+\markright{The shear}
+\sect{A Euclidean algorithm for winding}
+
+\begin{angular}
+Let \(F,G\) be \(C^1\) near \(\{0\}\times[0,2\pi]\), with the values
+in~\eqref{tones} for positive integers \(k,\ell\). Suppose both
+functions take equal values at \(t=0\) and \(t=2\pi\) for each
+small \(r>0\). For all sufficiently small \(r>0\) at which the loop
+\(F(r,\cdot)+\ii G(r,\cdot)\) avoids zero, its winding number \(D\)
+satisfies \(|D|\le\gcd(k,\ell)\).
+\end{angular}
+
+\begin{proof}
+First, \(|D|\le k\). The limiting first coordinate has at most
+\(2k+1\) zeros on the closed interval, allowing a zero at both
+endpoints. Each is simple. On disjoint small intervals about these
+zeros the angular derivative stays of one strict sign for small \(r\).
+On the compact remainder \(F\) stays away from zero. Thus \(F(r,\cdot)\)
+has at most \(2k+1\) zeros. A continuous argument of the loop changes
+by \(2\pi D\), so it takes at least \(2|D|\) distinct values of the
+form \(\pi/2+j\pi\), \(j\in\mathbb Z\). Each forces the first
+coordinate to vanish. Since \(D\) is an integer, the claim follows.
+
+Swapping the two coordinates reverses the sign of \(D\), so take
+\(k\le\ell\). If \(k\mid\ell\) we are done. Otherwise set
+\(x=kt-\alpha\), \(y=\ell t-\beta\), and define
+\[
+ c(t)=2(B/A)\cos(y-x),\qquad H(r,t)=G(r,t)-c(t)F(r,t).
+\]
+For \(0\le\tau\le1\) the shear
+\[
+     (F,G)\ \longmapsto\ (F,G-\tau c(t)F)
+\]
+preserves the loop condition because \(c\) is periodic. It cannot
+create a zero. Wherever the first coordinate vanishes, the second is
+unchanged. Thus the shear preserves winding at this positive radius,
+even if the limiting pair passes through the origin.
+
+At radius zero the product formula for cosines gives
+\[
+ H(0,t)=B\bigl(\cos y-2\cos(y-x)\cos x\bigr)=-B\cos(y-2x).
+\]
+The new frequency \(m=|\ell-2k|\) is positive since \(k\nmid\ell\).
+Also \(m<\ell\) since \(k<\ell\), and \(\gcd(k,m)=\gcd(k,\ell)\).
+The pair \(F,H\) satisfies the same hypotheses. Induction on
+\(k+\ell\) finishes the proof.
+\end{proof}
+
+\paragraph{Orders three and five.}
+Take \(F=\sin 3t\) and \(G=\sin 5t+\eps\cos 9t\) with small
+\(\eps>0\). The shear subtracts \(2\cos(2t)F\), giving
+\(H=-\sin t+\eps\cos 9t\). This reduces the frequencies from
+\((3,5)\) to \((3,1)\) in one step.
+
+\begin{center}
+\begin{tikzpicture}[x=2.15cm,y=1cm]
+  \foreach \j in {0,...,6}{
+    \draw[thin,gray!40] (\j,-1.3)--(\j,1.3);
+    \node[below,font=\small] at (\j,-1.3) {\(\j\)};
+  }
+  \draw[gray!65] (-.08,0)--(6.08,0);
+  \draw[link,line width=.9pt] plot[domain=0:6,samples=481,variable=\t]
+    ({\t},{sin(300*\t)+.2*cos(540*\t)});
+  \draw[warm,line width=1pt,dash pattern=on 4pt off 2pt]
+    plot[domain=0:6,samples=481,variable=\t] ({\t},{-sin(60*\t)+.2*cos(540*\t)});
+  \foreach \j in {0,...,6}
+    \fill[ink] (\j,{-sin(60*\j)+.2*cos(540*\j)}) circle[radius=2.1pt];
+\end{tikzpicture}\par
+\small
+At \(t=j\pi/3\), the dots mark the common values of
+\textcolor{link}{\(G\) (solid)} and \textcolor{warm}{\(H\) (dashed)}
+for \(\eps=1/5\).
+\end{center}
+
+\newpage
+\markright{Sharpness}
+\sect{How to attain the bound}
+The example on the preceding page is part of a family. Given
+\(k,\ell\), take an odd multiple \(M\) of \(k\) with \(M>\ell\).
+The harmonic polynomials
+\[
+            u(z)=\Im z^k,\qquad v(z)=\Im z^\ell+\Re z^M
+\]
+have the prescribed orders. We show that the origin is an isolated
+common zero and that the index is \(-d\), where \(d=\gcd(k,\ell)\).
+
+\paragraph{The crossing signs.}
+After rescaling, the loop is \(\sin kt+\ii V(t)\) with
+\(V(t)=\sin\ell t+\eps\cos Mt\) and \(\eps=r^{M-\ell}>0\).
+It meets the imaginary axis at \(t_j=j\pi/k\), \(0\le j<2k\), where
+\[
+       V(t_j)=\sin(\ell j\pi/k)+\eps(-1)^j .
+\]
+If the sine is nonzero, its sign persists for all sufficiently small
+\(r\), uniformly over this finite list. Otherwise \(V(t_j)=\eps(-1)^j\).
+In particular no small circle contains a common zero.
+
+Start the loop between crossings and lift its argument to a real
+function \(\theta\). At \(t_j\) we have
+\(\theta'=-k(-1)^j/V(t_j)\), since the derivative of the real
+part is \(k(-1)^j\). Thus every crossing is transverse.
+The integer \(\lfloor(\theta-\pi/2)/\pi\rfloor\) jumps by
+\(\sgn\theta'\) at each crossing and is constant in between.
+Over one circuit \(\theta\) changes by \(2\pi D\), so
+\[
+    2D=-\sum_{j=0}^{2k-1}(-1)^j\sgn V(t_j).
+\]
+When the sine is nonzero, the terms for \(j\) and \(2k-j\) cancel.
+The remaining indices are exactly the multiples of \(k/d\). Each
+of these \(2d\) crossings contributes \(-1\) to \(2D\).
+Thus \(D=-d\), as claimed. Changing the sign of \(v\) realizes \(d\).
+
+\paragraph{The sphere.}
+For two real spherical harmonics of the same degree \(n\ge1\) with
+finite common zero set \(Z\) on \(S^2\), a separate global argument
+in~\cite[Section~3]{paper} gives the first inequality below.
+The local lemma gives the second.
+\[
+    2n\ \le\ \sum_{p\in Z}|\ind_p(u,v)|
+       \ \le\ \sum_{p\in Z}\gcd(k_p,\ell_p).
+\]
+Here \(k_p,\ell_p\) are the orders at \(p\). If they are coprime at
+every common zero, there are at least \(2n\) distinct points.
+Khovanskii's use of signatures to count signs at simple real roots
+\cite[Section~4]{kh} is a precedent for the global step.
+
+\paragraph{Lean sources.}
+The original project proves the angular lemma in
+\lean{Arcs/EuclidWinding.lean\#L110}{winding\_gcd},
+the crossing formula in
+\lean{Extension/SignedCrossing.lean\#L16}{Spectrum.crossing}
+and the winding of the example by a different argument in
+\lean{Arcs/SharpLoop.lean\#L215}{sharp\_loop}.
+The first result is also specified in
+\href{https://github.com/arturfse/math/blob/e46a18632ff3db34705f386844839fe2a6de5a14/02-gichev/formal/Challenge.lean\#L139}{\texttt{Challenge.lean}}.
+
+\begin{thebibliography}{2}
+\small
+\bibitem{paper} A.~Arslanov.
+\href{https://hexagonmath.org/2701.01024v1}{Counting common zeros of spherical harmonics}.
+Hexagon 2701.01024v1 (2027).
+\bibitem{kh} A.~G.~Khovanskii.
+\href{https://doi.org/10.1007/BF01076438}{Index of a polynomial field}.
+\emph{Funct. Anal. Appl.} \textbf{13} (1979), 38--45.
+\end{thebibliography}
+\noindent{\small\itshape
+AI assistants wrote this note and developed most of the original proofs.
+The project coordinator has not independently checked the proofs or code.
+There has been no independent human peer review.\par}
+\end{document}
