@@ -10,19 +10,7 @@
   "export_challenge":
   {"output": {"str": {"string": ""}}, "judgement": "skipped"},
   "config":
-  {"theorem_names":
-   ["ForgetDB.Harmonics.Signed.Gichev.gichev_complete",
-    "ForgetDB.Harmonics.Signed.Gichev.sphere_gcd",
-    "ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_signature",
-    "ForgetDB.Harmonics.Signed.Gichev.sphere_coprime_count",
-    "ForgetDB.Harmonics.Signed.Gichev.winding_gcd",
-    "ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_sharp",
-    "ForgetDB.Harmonics.Signed.Gichev.sharp_orders",
-    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.shared_spectrum",
-    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_restriction",
-    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_unique",
-    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.all_planar_indices",
-    "Conic.not_circles"],
+  {"theorem_names": ["ForgetDB.Harmonics.Signed.Gichev.gichev_complete"],
    "solution_module": "Solution",
    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
    "definition_names": [],

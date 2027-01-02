@@ -10,17 +10,16 @@
   "export_challenge":
   {"output": {"str": {"string": ""}}, "judgement": "skipped"},
   "config":
-  {"theorem_names":
-   ["ForgetDB.Harmonics.Signed.Gichev.Spectrum.shared_spectrum"],
-   "solution_module": "FullSolution",
+  {"theorem_names": ["SplitRoots.sphere_table"],
+   "solution_module": "Solution",
    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
    "definition_names": [],
-   "challenge_module": "WrongDivisor"},
+   "challenge_module": "WrongMinimum"},
   "compare_statements":
   {"output":
    {"str":
     {"string":
-     "Challenge and solution theorem statement do not match: 'ForgetDB.Harmonics.Signed.Gichev.Spectrum.shared_spectrum'"}},
+     "Const does not match between challenge and target 'SplitRoots.minimum'"}},
    "judgement": "failure"},
   "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
   "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},

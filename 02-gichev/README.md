@@ -1,55 +1,60 @@
 # Counting common zeros of spherical harmonics
 
-[Paper](paper.pdf) · [LaTeX](source/paper.tex) · [Lean statements](formal/verification/statements.txt) · [Verification guide](VERIFICATION.md)
+[Paper](paper.pdf) | [LaTeX](source/paper.tex) | [Statement index](STATEMENTS.md) | [Verification guide](VERIFICATION.md)
 
-Two spherical harmonics of degree $n$ on the ordinary sphere can meet at
-just the two poles. If all their intersections are transverse, there are
-at least $2n$ common zeros. What should each singular zero count for?
+Two real spherical harmonics of the same positive degree $n$ on the
+two-sphere can meet at just the two poles. If all their intersections
+are transverse, they meet at least $2n$ times. How much should a singular
+zero count?
 
-At a common zero let $k$ and $l$ be the two orders of vanishing. On a
-finite common zero set the sum of $\gcd(k,l)$ is at least $2n$. The
-local reason is a bound on winding number. If the orders are 12 and 18,
-for instance, the absolute local index is at most 6. The smaller order
-would assign 12 and Gichev's product would assign 216.
+Let $k$ and $l$ be the two orders of vanishing at a common zero. If the
+common zero set is finite, summing $\gcd(k,l)$ over its points gives at
+least $2n$. This is sharp. The key local observation is that the winding
+number around each zero has absolute value at most $\gcd(k,l)$. At orders
+12 and 18, for example, the bound is 6. The smaller order would assign
+weight 12 and Gichev's product would assign 216.
 
 ## Where to start
 
 * [A gcd bound for the local index of a planar map](notes/gcd-index.pdf)
-  is a three-page exposition of the local lemma in Section 2, with a
-  crossing count that proves sharpness for every pair of orders.
-  [LaTeX source](notes/gcd-index.tex).
+  gives a three-page account of the local lemma in Section 2 and proves
+  sharpness for every pair of orders. [LaTeX source](notes/gcd-index.tex).
 * [The complete statement](formal/Gichev/Final/FinalGichev.lean) treats
-  both the finite and infinite cases. It counts branches using tangent
+  both finite and infinite intersections. It counts branches using tangent
   lines to smooth arcs with nonzero velocity.
 * [The local argument](formal/Gichev/Arcs/EuclidWinding.lean) reduces
   two frequencies by a shear. [The spectrum](formal/Gichev/Three/PairRange.lean)
   describes which indices occur for harmonic germs.
 * [The table in Section 4](paper.pdf#page=14) separates the minimum
   over transverse systems from the minimum number of distinct points.
-* [The curve criterion](formal/Gichev/Extension/CircleIff.lean) locates
-  the first degree at which a common curve can escape every finite
-  union of circles. [An explicit quintic pair](formal/Gichev/Final/Conic.lean)
-  realizes that degree.
+* [The curve criterion](formal/Gichev/Extension/CircleIff.lean) shows
+  that degree five is the first degree in which two independent
+  harmonics can share a curve that no finite union of circles covers.
+  [An explicit quintic pair](formal/Gichev/Final/Conic.lean) gives an example.
 
 ## Checking the statements
 
-All [45 declarations in the 23 rows of Section 6](STATEMENTS.md) now
-have a separate Comparator check. The [extended report](formal/verification/comparator-full/FullChallenge.json)
-covers the same proof sources as the paper. Its four negative controls
-test a tangent condition, the divisor criterion, the degree threshold
-and the minimum on the sphere. See the [reproduction guide](VERIFICATION.md).
+The [Comparator configuration](formal/comparator.json) selects all
+[45 declarations in the 23 rows of Section 6](STATEMENTS.md). The
+[standalone specification](formal/Challenge.lean) imports only Mathlib.
+The [solution](formal/Solution.lean) imports the proofs separately.
+See the [local comparison report](formal/verification/comparator/Challenge.json)
+and the [instructions for reproducing the checks](VERIFICATION.md).
 
-The [original specification](formal/Challenge.lean) for Palomar still
-selects twelve declarations. The paper describes that earlier check.
-The extended check is local. The two global proofs share several lemmas.
+[Version 1 of the paper](https://hexagonmath.org/2701.01024v1) reports
+the original comparison of twelve declarations. The current configuration
+extends that check. The count of 45 includes intermediate results and
+two proofs of the same global bound. The proofs share several lemmas.
+A local report does not establish registration with Palomar.
 
 ## Credits and reuse
 
-The author selected the problem and coordinated the work. AI assistants
-produced most of the proofs, code and text. There has been no independent
-human peer review. The references in the paper describe earlier results
-and methods. They do not establish priority.
+The project coordinator selected the problem and has not independently
+verified the proofs or code. AI assistants developed most of the arguments
+and wrote the paper and Lean proofs. There has been no independent human
+peer review. The [project metadata](formal/formalization.yaml) gives the
+sources, credits and scope of each formal statement. Priority is unknown.
 
 [CC BY 4.0](../LICENSES/CC-BY-4.0.txt) covers the paper and documentation.
 [Apache 2.0](../LICENSE) covers the code. See the [repository license
-notice](../README.md#license) for scope.
+notice](../README.md#license) for details.

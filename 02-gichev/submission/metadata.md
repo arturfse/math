@@ -16,4 +16,6 @@ checks the log and compares the PDFs byte for byte.
 | Paper license | CC BY 4.0 |
 
 The [Lean project](../formal/) and the [supplementary calculation](../source/polynomial_check.py)
-are distributed separately under Apache 2.0. See Section 6 of the paper for the scope of verification.
+are distributed separately under Apache 2.0. Section 6 records
+the original comparison of twelve declarations. The [verification guide](../VERIFICATION.md)
+describes the subsequent comparison of all 45 declarations in that table.

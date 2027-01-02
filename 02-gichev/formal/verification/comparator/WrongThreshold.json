@@ -11,7 +11,7 @@
   {"output": {"str": {"string": ""}}, "judgement": "skipped"},
   "config":
   {"theorem_names": ["Conic.circles_iff"],
-   "solution_module": "FullSolution",
+   "solution_module": "Solution",
    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
    "definition_names": [],
    "challenge_module": "WrongThreshold"},

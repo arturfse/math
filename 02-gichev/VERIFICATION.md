@@ -1,141 +1,109 @@
 # Verifying the results
 
-Start with [Section 6](paper.pdf#page=22) and the [statement index](STATEMENTS.md).
-The index links the 45 entries in the 23 rows of the table to their proofs
-and to the corresponding output from Lean.
+The [statement index](STATEMENTS.md) maps the 23 rows of
+[Section 6](paper.pdf#page=22) to 45 Lean declarations. Each row links to
+the proof, the type printed by Lean and the corresponding lines of the
+[standalone specification](formal/Challenge.lean). The
+[metadata](formal/formalization.yaml) explains each claim in English.
 
-## Reproduce the proof checks
+## Inspect the saved comparison
 
-Use Lean and Mathlib v4.37.1. The [toolchain](formal/lean-toolchain)
-and [Lake manifest](formal/lake-manifest.json) pin the versions. From
-this directory, with Lean, Lake, Git, Bash and Python 3 installed, run
+From the directory containing this guide, use Python 3.10 or later.
 
 ```sh
 cd formal
-bash check.sh
 python3 comparator/check.py --check-saved
 ```
 
-The first run downloads missing dependencies. The shell script builds the
+This command reads the saved results. To run the checks yourself, use
+the following commands from `formal/` in a trusted checkout. The
+[toolchain](formal/lean-toolchain) and [Lake manifest](formal/lake-manifest.json)
+pin Lean and Mathlib to v4.37.1.
+
+## Check the proofs
+
+```sh
+bash check.sh
+```
+
+The [script](formal/check.sh) downloads missing dependencies, builds the
 library, audits axiom dependencies, checks which arguments the two proofs
 use, prints statements and replays the compiled declarations with
-`leanchecker`. Fresh logs go to `.lake/checks/`. The saved logs are
-[axioms](formal/verification/axioms.txt), [proof dependencies](formal/verification/routes.txt),
-[statements](formal/verification/statements.txt) and [kernel replay](formal/verification/replay.txt).
+`leanchecker`. It writes fresh logs to `.lake/checks/`. The saved logs
+cover [axioms](formal/verification/axioms.txt),
+[proof dependencies](formal/verification/routes.txt),
+[statements](formal/verification/statements.txt) and
+[kernel replay](formal/verification/replay.txt).
 
-The paper counts 304 proof modules. This checkout also audits two import
-roots, [Gichev](formal/Gichev.lean) and [Solution](formal/Solution.lean).
-The proof audit permits only `propext`, `Classical.choice` and `Quot.sound`.
-Compiler-generated declarations are included in the counts.
+The paper counts 304 proof modules. The audit also covers the import
+roots [Gichev](formal/Gichev.lean) and [Solution](formal/Solution.lean).
+It permits only `propext`, `Classical.choice` and `Quot.sound`.
+The counts include compiler-generated declarations.
 
-## Compare all 45 statements
-
-This supplement follows [the published version](https://hexagonmath.org/2701.01024v1).
-The original proof files and the twelve-target Palomar configuration remain
-unchanged. The expanded check selects every declaration listed in the
-[statement index](STATEMENTS.md) as a direct target, including both proofs
-of the global bound. Multiple declarations may concern the same theorem.
-
-From `formal/`, inspect the saved reports and the SHA-256 hashes of the local
-sources with Python 3.10 or later.
-
-```sh
-python3 comparator/check_full.py --check-saved
-```
-
-To rebuild and repeat the comparison, use a trusted checkout. The command
-uses the local Comparator without a sandbox and writes fresh reports under
-`.lake/comparison-full/`.
-
-```sh
-bash check.sh --cache-only
-python3 comparator/check_full.py --six
-```
-
-Omit `--six` for a shorter run with the default Lean checker. The full run
-checks the theorem statements, their referenced definitions and the
-permitted axioms. The six programs are Lean default, Lean paranoid,
-lean4lean, nanoda, con-leche and con-ron. The [report](formal/verification/comparator-full/FullChallenge.json)
-marks building and exporting as skipped inside Comparator because the
-[driver](formal/comparator/check_full.py) performs both steps first and
-passes the two exports to Comparator. The reference and proof exports
-have [separate hashes](formal/verification/comparator-full/exports.json).
-
-### What the check compares
-
-* [FullSolution](formal/FullSolution.lean) imports the original proofs.
-  The driver checks where Lean found each theorem and audits its axiom
-  dependencies. No reference module enters this import tree.
-* [FullChallenge](formal/FullChallenge.lean) imports a separate set of
-  [reference modules](formal/Reference) built on Mathlib. Each target has
-  an intentional `sorry` on this side only. Helper proofs used in the
-  definitions are included. No proof module enters the reference tree.
-  Both sets of module names are in the [origin log](formal/verification/comparator-full/origins.json).
-* The reference transcribes the existing Lean definitions and theorem
-  statements with their proofs removed. It was prepared from the same
-  sources as the solution. A shared error in the original interpretation
-  can survive this comparison. Read the mathematical hypotheses and the
-  definitions on both sides when evaluating the claims.
-
-The [45-target configuration](formal/comparator/full.json) is a local
-supplement. Its reference uses project modules, which the
-[Palomar challenge rules](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
-exclude. The [Palomar configuration](formal/comparator.json) uses the
-original standalone challenge. Neither a new registration nor a change
-to the paper is implied by these reports.
-
-### Deliberate errors
-
-Each control compiles a temporary copy of a reference module and asks
-Comparator to check the affected target against the same proof export.
-A build error or a failure at any other declaration fails the test.
-
-| Change to the reference | Expected mismatch | Report |
-| --- | --- | --- |
-| Allow only zero tangent velocity | `nodalLines` | [Rejected](formal/verification/comparator-full/ZeroVelocity.json) |
-| Replace divisibility by an inequality | `Spectrum.shared_spectrum` | [Rejected](formal/verification/comparator-full/WrongDivisor.json) |
-| Raise the circle threshold from 4 to 5 | `Conic.circles_iff` | [Rejected](formal/verification/comparator-full/WrongThreshold.json) |
-| Change the equal-degree minimum from 2n to 2n + 1 | `SplitRoots.minimum` | [Rejected](formal/verification/comparator-full/WrongMinimum.json) |
-
-## Reproduce the original twelve-target comparison
-
-The Python command above checks **saved reports**. To rerun the comparison
-on a trusted checkout, stay in `formal/` and run
+## Compare the 45 statements
 
 ```sh
 python3 comparator/check.py --six
 ```
 
-The script uses the local Comparator without a sandbox. Run it only on
-sources you trust. It exports [Solution](formal/Solution.lean) separately
-from [Challenge](formal/Challenge.lean). The latter contains twelve
-intentional proof placeholders and imports no proof module. The proof
-library never imports the challenge. [Audit](formal/Audit.lean) checks
-that separation.
+The [driver](formal/comparator/check.py) runs Comparator without a sandbox.
+It builds the modules, exports the two environments separately and passes
+the exports to Comparator. This is why the [local report](formal/verification/comparator/Challenge.json)
+marks the internal build and export stages as skipped. The
+[export hashes](formal/verification/comparator/exports.json) identify the
+inputs. Fresh reports go to `.lake/comparison/`.
 
-The [positive report](formal/verification/comparator/Challenge.json)
-records six kernel checks. Both negative controls must fail for the
-specified reason. [ZeroVelocity](formal/verification/comparator/ZeroVelocity.json)
-requires a zero tangent vector. [WrongDivisor](formal/verification/comparator/WrongDivisor.json)
-changes divisibility to an inequality. The script changes temporary
-copies and keeps fresh reports in `.lake/comparison/`.
+The main comparison uses six kernel checks with `--six` (Lean default,
+Lean paranoid, lean4lean, nanoda, con-leche and con-ron). Omit `--six`
+for a shorter run with the default Lean checker. The
+[configuration](formal/comparator.json) lists the targets and permitted
+axioms.
 
-## Scope
+The [Challenge](formal/Challenge.lean) imports only Mathlib and contains
+one intentional proof placeholder for each target. The
+[Solution](formal/Solution.lean) imports the proofs. The
+[proof audit](formal/Audit.lean) rejects an import of the Challenge on the
+proof side. Comparator checks the statements, their referenced definitions
+and the permitted axioms. The specification was prepared from the same
+Lean sources as the proofs. An error in translating an informal claim
+could therefore be present on both sides.
 
-Read the definitions in the challenge before interpreting a successful
-comparison. A regular arc supplies a line, so reversing the arc does
-not count a second branch. Finiteness is an alternative in
-`gichev_complete`. The two proofs of the gcd bound agree in type and
-share several lemmas. The [dependency log](formal/verification/routes.txt)
-lists shared declarations and the exclusions actually checked.
+### Deliberate errors
 
-The original twelve targets include the explicit quintic. The extended
-check also covers Theorems 3.8, 4.1 and 4.3, the degree threshold for
-curves and the other declarations in Section 6. The general perturbation
-argument after Theorem 3.8, the local-algebra argument for the minimum
-weight and the additive-weight remark after Theorem 4.1 remain on paper.
-The surface results use a supplied chart where one is required. Neither
-check establishes priority or replaces a human review of the statements.
+Each control changes a temporary copy of the Challenge and compares it
+with the same proof export. Each test requires a rejection at the
+expected declaration. A compilation error does not count as a rejection.
+
+| Change to the specification | Expected mismatch | Local report |
+| --- | --- | --- |
+| Require zero tangent velocity | `nodalLines` | [ZeroVelocity](formal/verification/comparator/ZeroVelocity.json) |
+| Replace divisibility by an inequality | `Spectrum.shared_spectrum` | [WrongDivisor](formal/verification/comparator/WrongDivisor.json) |
+| Raise the circle threshold from 4 to 5 | `Conic.circles_iff` | [WrongThreshold](formal/verification/comparator/WrongThreshold.json) |
+| Raise the equal-degree minimum from 2n to 2n + 1 | `SplitRoots.minimum` | [WrongMinimum](formal/verification/comparator/WrongMinimum.json) |
+
+## Scope and history
+
+The count of 45 includes auxiliary statements and both proofs of the
+global gcd estimate. The two proof terms have the same type and share
+lemmas. The [dependency log](formal/verification/routes.txt) records
+the exclusions checked. In `gichev_complete` the common zero set may
+be infinite. In the finite case, each unoriented tangent line contributes
+one branch, even when the same arc is traversed in both directions.
+
+The general perturbation argument after Theorem 3.8, the local-algebra
+steps of the alternative proof of Proposition 3.2 and the additive-weight
+remark in Section 4 remain on paper. The classification of harmonic
+germs on a surface assumes an oriented isothermal chart. The checks
+do not establish priority or replace human review.
+
+[Version 1](https://hexagonmath.org/2701.01024v1) reports the
+[original twelve-target comparison](https://github.com/arturfse/math/tree/e46a18632ff3db34705f386844839fe2a6de5a14/02-gichev/formal).
+The [first local check of all 45 declarations](https://github.com/arturfse/math/tree/63dbe326dbe9bdeb1eea8feaa72ba1300f51160f/02-gichev/formal)
+used several reference modules. The current configuration collects
+those targets in one file under the
+[Palomar Challenge rules](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md).
+These reports describe local checks. An earlier submission stays tied
+to its original commit.
 
 ## Reproduce the supplementary calculation
 
