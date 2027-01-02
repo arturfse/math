@@ -1,0 +1,32 @@
+name: Palomar preflight · Spin states
+
+on:
+  workflow_dispatch:
+    inputs:
+      relationship:
+        description: Your relationship to the pure anticoherent spin states formalization
+        required: true
+        type: choice
+        options:
+          - I am a responsible author or maintainer
+          - I have approval from a responsible author or maintainer
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: preflight004
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {
+          "project_path": "04-spin/formal",
+          "comparator_config_path": "04-spin/formal/comparator.json",
+          "authorization_relationship": ${{ toJSON(inputs.relationship) }}
+        }

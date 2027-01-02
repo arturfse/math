@@ -1,0 +1,770 @@
+% Manuscript and figures: CC BY 4.0. Standalone pdfLaTeX source. Run three passes with shell escape disabled.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt,a4paper]{article}
+\usepackage[inner=25mm,outer=25mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,xcolor,fancyhdr,tikz,array}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{20,57,79}
+\definecolor{link}{RGB}{12,82,104}
+\definecolor{warm}{RGB}{162,67,25}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={A lower bound on spin for pure anticoherent states},pdfauthor={},pdfsubject={Spin moments, spherical designs and equality cases}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Pure anticoherent states}
+\fancyhead[R]{\small\itshape Spin and order}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1.6pt}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}}{}#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\V}{\mathcal V}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A lower bound on spin for pure anticoherent states\par}
+\end{center}
+\begin{abstract}
+Let $j$ be a positive integer or half-integer and let $t\ge1$ be an
+integer. A pure spin-$j$ state whose first $t$ spin moments are
+independent of direction satisfies $2j\ge\lfloor(t+2)^2/4\rfloor$.
+Equality occurs exactly at orders $1,2,3,5$, with a single orbit of
+rays at each order. The bound coincides with the Delsarte–Goethals–Seidel bound for spherical designs on
+the two-sphere. The four extremal constellations are exactly the tight
+designs. Our proof uses a missing outcome, as in low-order tests
+described by Zixuan He, and Hahn polynomials to treat all orders.
+A second proof bounds the dimension of an anticoherent subspace. We give exact
+certificates for five additional exclusions, including a verification
+of the order-four threshold announced by He.
+The main bound, its equality cases and the maximum order five at
+spin eight are formalized in Lean.
+\end{abstract}
+
+\sect{Isotropic spin moments}
+
+Let $N=2j$ be a positive integer. In the spin-$j$ representation
+$\V_N$ with orthonormal basis $\ket{a}$, $0\le a\le N$, put
+\[
+ J_z\ket{a}=(a-N/2)\ket{a},\qquad
+ J_+\ket{a}=\sqrt{(a+1)(N-a)}\,\ket{a+1},
+\]
+with zero at the upper endpoint. Write $J_-=J_+^\dagger$,
+$J_x=(J_++J_-)/2$ and $J_y=(J_+-J_-)/(2\ii)$.
+For an integer $t\ge1$, a pure state represented by $\psi\ne0$
+is \emph{anticoherent to order $t$} if
+\begin{equation}\label{def}
+ \frac{\bra{\psi}(\mathbf n\cdot\mathbf J)^k\ket{\psi}}{\|\psi\|^2}
+ \quad\text{is independent of }\mathbf n\in S^2,\qquad 1\le k\le t .
+\end{equation}
+This is the directional definition of Zimba \cite[\S4]{z}, also used
+in \cite[after (13)]{bbm}. Purity matters. The maximally mixed spin
+state has isotropic moments of every order.
+
+\begin{theorem}\label{main}
+Every such pure state satisfies
+\[
+ N\ge D(t):=\left\lfloor\frac{(t+2)^2}{4}\right\rfloor
+ =\begin{cases}(s+1)^2 & t=2s,\\ (s+1)(s+2)& t=2s+1.\end{cases}
+\]
+Equality is attainable precisely for $(t,N)=(1,2),(2,4),(3,6),(5,12)$.
+In each case the state is unique up to rotation and a nonzero scalar.
+\end{theorem}
+
+Baguette, Bastin and Martin \cite{bbm} gave the bound $t\le N/2$
+from symmetric marginals. States exist at every order if $N$ can grow
+\cite{bdgm}. Bj\"ork et al.\ \cite{bj} studied extremal constellations,
+and Denis and Martin \cite[p.~12]{dm} reported numerical growth of the
+largest order near $\sqrt{2N}$. Our necessary condition is
+$t\le\sqrt{4N+1}-2$, since a square is zero or one modulo four.
+It does not determine the asymptotic growth rate.
+
+For a fixed $N$, compare the largest order attainable by a pure
+spin-$N/2$ state with the largest strength of an $N$-point spherical
+design on $S^2$. Count an empty range of positive orders as zero.
+Bj\"ork et al.\ \cite[\S\S5, 7]{stars} conjectured that
+the two maxima agree for every $N$. Goldberg et al.\ \cite{gold}
+discuss this conjecture, and Martin, Weigert and Giraud
+\cite[\S4.4.5]{mwg} give numerical evidence. See also Grassl's tables
+\cite{gr}. Sections~5 and 7 establish agreement at the four tight
+sizes and at $N=3,8,10,11,16$. The general case remains open here.
+
+The minimum spins through order five have been reported previously
+\cite{he,bm,jd}. Grassl \cite{gr} also lists the four extremal
+solutions as unique. Our proof gives a common bound for all orders
+and rules out equality at every order $t\ge6$. It uses a missing
+endpoint of a positive quadrature rule and an arithmetic restriction
+on the roots of a Hahn polynomial. Section~5 gives a second proof
+of the bound by dimension counting.
+
+\newpage
+\sect{A missing outcome and a finite grid}
+Normalize $\psi$ and write $P_a=|\bra{a}\psi\rangle|^2$ in any rotated
+spin basis. Averaging the operator $(\mathbf n\cdot\mathbf J)^k$ over
+directions gives a scalar by irreducibility. Its trace is $\tr J_z^k$,
+by rotation covariance. For $k\le t$ the expectation in \eqref{def}
+already equals its average. Changing from $a-N/2$ to $a$ gives
+\begin{equation}\label{unif}
+ \sum_{a=0}^N P_a g(a)=\frac{1}{N+1}\sum_{a=0}^N g(a)
+ \quad\text{for all polynomials }g\text{ of degree at most }t .
+\end{equation}
+
+There is a choice of basis with $P_0=0$. Indeed, identify the vector
+with its binary form
+\begin{equation}\label{form}
+ F(X,Y)=\sum_{a=0}^N \frac{\psi_a X^aY^{N-a}}{\sqrt{a!(N-a)!}} .
+\end{equation}
+The spin action by substitutions
+$(X,Y)\mapsto(\alpha X+\beta Y,-\bar\beta X+\bar\alpha Y)$,
+$|\alpha|^2+|\beta|^2=1$, is the symmetric power representation.
+For instance $X\partial_Y$ gives the displayed matrix of $J_+$.
+The new constant coefficient in $F(X,1)$ is $F(\beta,\bar\alpha)$.
+A nonzero homogeneous binary form of positive degree has a projective
+zero, possibly at infinity. Normalize this zero to obtain the desired
+rotation. For $N=1$ the mean of $a$ would now be both $1$ and $1/2$.
+Hence $N\ge2$.
+
+The grid moments already appear in \cite[(15)--(16), (53)]{bdgm}.
+Zixuan He's archived abstract \cite{he} combines a pole constraint
+with polynomials nonnegative on the remaining nodes. A single
+Majorana point at the pole suffices for the following specializations.
+Set $u=a-j$, $\ell=1-j$, $V=j(j+1)/3$. On $\ell\le u\le j$ the tests
+$(u-\ell)(j-u)$ and $(u-\ell)(u-\sqrt V)^2$ are nonnegative.
+Their uniform means are $-V-j\ell$ and $-2V(\ell+\sqrt V)$,
+respectively. Thus order two forces $j\ge2$ and order three forces
+$j-1\ge\sqrt V$, hence $j\ge3$. Both bounds also follow from \cite{bbm}.
+
+Without a multiplicity requirement, He announces $j_{\min}=6$ at both
+orders four and five, using a complementary projection for the
+lower bound. Only the abstract was available. With the known examples
+these thresholds give $N_{\min}=2,4,6,12,12$ for $t=1,\ldots,5$.
+Comparing with $D(t)=2,4,6,9,12$ gives equality at $1,2,3,5$
+within that range. The abstract makes no claim excluding higher
+orders of equality. Section~7 proves the order-four threshold.
+For the general bound we now use orthogonality at every order.
+
+Choose parameters so that $2m-1+\deg w=t$.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Order & $c$ & $M$ & $m$ & $w(x)$\\
+\midrule
+$2s+1$ & $1$ & $N$ & $s+1$ & $1$\\
+$2s$ & $2$ & $N-1$ & $s$ & $N-x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On $0,\ldots,M$ consider the difference operator
+\[
+ T_cf(x)=(x+1)(M-x)[f(x)-f(x+1)]+x(M+c-x)[f(x)-f(x-1)] .
+\]
+For each edge $(a,a+1)$ the two weighted coefficients agree,
+\[
+ w(a)(a+1)(M-a)=w(a+1)(a+1)(M+c-a-1).
+\]
+The boundary coefficients vanish. Pairing terms by edges therefore
+makes $T_c$ self-adjoint for the weighted sum on $0,\ldots,M$. Writing $\fall{x}{k}=x(x-1)\cdots(x-k+1)$ gives
+\[
+ T_c\fall{x}{k}=k(k+c)\fall{x}{k}-k^2(M-k+1)\fall{x}{k-1}\qquad(k\ge1).
+\]
+Since $T_c1=0$ and the diagonal entries are distinct, for $1\le d\le M$
+there is a Hahn eigenpolynomial $p$ of degree $d$ with eigenvalue $d(d+c)$.
+In particular $p$ is orthogonal to every polynomial of lower
+degree, since those eigenspaces span the lower-degree space. If
+$p(0)=0$, the equation at zero gives $p(1)=0$, and each successive
+equation forces the next value to vanish. This would give at least
+$M+1$ roots. We may therefore normalize at the endpoint and obtain
+\begin{equation}\label{edge}
+ p(0)=1,\qquad p(1)=1-\frac{d(d+c)}{M}.
+\end{equation}
+
+\newpage
+\sect{The bound and the obstruction to equality}
+
+Suppose $M<m(m+c)$ and take $d=\min(m,M)$. Then $d(d+c)>M$
+even if $m>M$. By \eqref{edge}, $p$ has a root $\xi$ in $(0,1)$.
+Set $q=p/(x-\xi)$. Orthogonality gives $\sum_{a=0}^N w(a)p(a)q(a)=0$,
+since the additional endpoint when $M=N-1$ has weight zero.
+Use \eqref{unif} for $wpq$ and $P_0=0$ to obtain
+\begin{equation}\label{gap}
+ 0=\sum_{a=1}^N P_a w(a)(a-\xi)q(a)^2 .
+\end{equation}
+Every summand is nonnegative, so $\sum P_aw(a)q(a)^2=0$.
+This contradicts \eqref{unif} for $wq^2$. Its uniform average is positive
+because $q$ is a nonzero polynomial of degree $d-1<M$ and $w>0$
+on $0,\ldots,M$. Consequently $M\ge m(m+c)$, precisely $N\ge D(t)$.
+
+At equality $M=m(m+c)$, take $d=m$. Now $p(1)=0$, and \eqref{gap}
+with $\xi=1$ restricts the support to the roots of $p$ and possibly
+$N$ if $c=2$. In particular $p$ cannot have a real nonintegral root
+$\eta$. Otherwise $w(x)[p(x)/(x-\eta)]^2$ would have positive uniform
+average and vanish throughout the support, again violating \eqref{unif}.
+
+\subsection*{A short recurrence test}
+We show that $p$ does have such a root beyond a short list of cases.
+Put $h_y=y!\,\fall{M}{y}\,p(y)$. The eigenvalue equation gives $h_0=1$,
+$h_1=0$ and, for $1\le y<M$,
+\begin{align*}
+ h_{y+1}={}&\big[(y+1)(M-y)+y(M+c-y)-M\big]h_y\\
+            &{}-y^2(M+c-y)(M-y+1)h_{y-1}.
+\end{align*}
+First take $c=1$, $M\ge20$, or $c=2$, $M\ge15$. Then $h_6<0<h_8$.
+For a direct sign check, start the recurrence at $M=20+u$ or $15+u$,
+respectively. The coefficients of $-h_6$ and $h_8$ in $u$ are all positive.
+To rule out a zero exactly at seven, the factorizations are
+\begin{align*}
+ c=1:\quad h_7 &=-12M^2(M-6)(M-2)A(M),\\
+ c=2:\quad h_7 &=-6M(M-3)(M+1)B(M),\\
+ A(M)&=17M^3-1474M^2+11160M-21600,\\
+ B(M)&=34M^4-3033M^3+31493M^2-105480M+100800 .
+\end{align*}
+Substitution of the residue classes shows that $A$ has no root modulo
+$13$ and $B$ none modulo $17$. Thus a root lies in $(6,7)$ or $(7,8)$.
+For $c=2$, $M=8$, the recurrence gives $p(5)=-3/7$ and $p(6)=5/14$.
+This excludes one more case. The remaining pairs $(c,m)$ are
+$(1,1),(2,1),(1,2),(1,3)$, corresponding to $t=1,2,3,5$.
+
+\subsection*{Consequences before classifying the rays}
+For a given $N$ the bound is equivalent to $(t+2)^2\le4N+1$,
+because squares modulo four are zero or one. If $N=2t$,
+the only possibilities are $t=1,2,3$. All occur, as shown next.
+For $N=2t+1$ one must also have $t\le3$, since $t=4$ would give
+the excluded equality $N=9$. For $N=16$ the candidate order six
+would also force equality. Below we verify that order five occurs.
+
+The file \code{exact/grid.py} checks the coefficient and residue
+tests for both values of $c$.
+
+\subsection*{What a single missing outcome can exclude}
+The adjacent factors in \cite{he} suggest short tests. At $N=9$ the
+polynomial $(a-1)(9-a)(a-5)(a-6)$ has uniform mean $-9/5$.
+At $N=16$ the degree-six extension
+$(a-1)(16-a)(a-6)(a-7)(a-12)(a-13)$ has mean $-256$.
+Each is nonnegative on the corresponding grid $1,\ldots,N$.
+
+For $N=10,11$, however, there are positive rules satisfying
+\eqref{unif} through degree four with $P_0=0$. Direct substitution
+verifies the following nodes and weights.
+\[
+\begin{array}{@{}cll@{}}
+N & \text{Nodes} & \text{Weights}\\ \midrule
+10 & 1,3,6,8,10 & (11,2,14,3,5)/35\\
+11 & 1,4,6,8,11 & (121,55,77,110,57)/420
+\end{array}
+\]
+These rules concern only one axis. Section~7 uses further constraints.
+
+\newpage
+\sect{The four extremal rays}
+For the surviving parameters the monic multiples of $p$ are
+$x-1$ for $t=1,2$, $(x-1)(x-5)$ for $t=3$ and
+$(x-1)(x-6)(x-11)$ for $t=5$. This follows by substitution in $T_cp=Mp$.
+Include the extra endpoint for $t=2$. Solving \eqref{unif} for degrees
+zero through one less than the number of candidate nodes gives the
+positive weights in the table. The Vandermonde matrix is invertible,
+so no node can be missing.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$t$ & $N$ & Support & Ratios of $P_a$ & Form $F$ up to scale and rotation\\
+\midrule
+$1$ & $2$ & $1$ & $1$ & $XY$\\
+$2$ & $4$ & $1,4$ & $2:1$ & $2\sqrt2\,XY^3+X^4$\\
+$3$ & $6$ & $1,5$ & $1:1$ & $XY^5-X^5Y$\\
+$5$ & $12$ & $1,6,11$ & $7:11:7$ & $XY^{11}+11X^6Y^6-X^{11}Y$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A global phase and a rotation around $z$ prescribe the phases at any two
+occupied levels. For $t=5$ one further constraint is needed.
+The fifth moment vanishes by reversal of direction. It vanishes for
+all complex directions by polynomial continuation, so in particular
+$\av{J_+^5}=0$. The two nonzero transitions $1\to6$ and $6\to11$
+between occupied levels have the same ladder factor. Hence
+\[
+ \bar\psi_6\psi_1+\bar\psi_{11}\psi_6=0 .
+\]
+Making $\psi_1,\psi_6$ positive leaves $\psi_{11}=-\psi_1$.
+Converting to \eqref{form} yields the last column.
+
+Conversely, the listed probabilities satisfy \eqref{unif} through the
+required degrees by direct substitution. For example, at $N=12$ the
+centered odd moments vanish and the second and fourth moments are
+$14$ and $350$. For a word of length $k$ in $J_z,J_+,J_-$ the diagonal
+is a polynomial in $a$ of degree at most $k$. Each closed ladder path
+crosses each edge equally often in both directions, pairing its square
+roots into quadratics. A path leaving the grid has a zero boundary
+factor. Thus the diagonal part of the expectation in \eqref{def}
+equals the normalized trace. The gaps between occupied levels exceed
+$t$ except at $t=5$, where the only off-diagonal terms are multiples
+of $\av{J_\pm^5}=0$. This proves sufficiency and Theorem~\ref{main}.
+
+\subsection*{Geometry of the roots}
+In stereographic coordinate $u=X/Y$ take height $(|u|^2-1)/(|u|^2+1)$.
+The first form has roots $0,\infty$. The second has $0$ and three points
+at radius $\sqrt2$, and the third has both poles and an equatorial square.
+In the last form the other ten roots have $u^5=(11\pm5\sqrt5)/2$.
+Their radii are $(1+\sqrt5)/2$ and its reciprocal. The two pentagons
+at heights $\pm1/\sqrt5$ differ by an azimuthal shift of $\pi/5$.
+Substituting the heights and angles gives neighboring inner products
+$-1/3,0,1/\sqrt5$ in the last three cases.
+These are an antipodal pair and the vertices of a regular tetrahedron,
+octahedron and icosahedron, respectively.
+
+Two further examples will be useful. Take positive amplitudes on
+$0,3$ with equal probabilities for $N=3$, and on $0,4,8$ with
+probabilities $(5,14,5)/24$ for $N=8$. The gaps exceed one and
+three, respectively. Centered odd moments vanish, and the second
+moment at $N=8$ is $20/3$. Thus the diagonal argument gives
+orders one and three. The forms in \eqref{form} are proportional
+to $X^3+Y^3$ and $X^8+14X^4Y^4+Y^8$. The first gives an equatorial
+triangle. The second gives a cube, since $u^4=-7\pm4\sqrt3$ gives
+heights $\pm1/\sqrt3$ and angles $\pi/4$ modulo $\pi/2$.
+
+\subsection*{Spin eight}
+The tight examples settle the pattern for $N=2t$ observed in \cite{dm}.
+At $j=8$ the maximum is five. For existence use the state of
+Grassl \cite{gr}. With $b=\sqrt3$, $d=\ii\sqrt{365}$ the coefficients
+of $X^aY^{16-a}$ in \eqref{form} vanish at odd $a$ and at even $a$
+are, in increasing order,
+\[
+ (23,A,B,C,D,-C,B,-A,23),\qquad
+ \begin{aligned}
+ A&=170b-14d,& B&=28bd-560,\\
+ C&=-1302b-14d,& D&=56bd-4110 .
+ \end{aligned}
+\]
+To check them, write $p=(x-\ii y)/2$, $q=\bar p$ and act on coefficients
+by $(Lf)_a=p(17-a)f_{a-1}+q(a+1)f_{a+1}+z(a-8)f_a$,
+taking absent terms as zero. In the inner product with weights
+$a!(16-a)!$, iterating $L$ yields normalized moments
+$0,24R,0,1032R^2,0$ for $R=z^2+4pq$, using only $b^2=3$,
+$d^2=-365$, $\bar b=b$ and $\bar d=-d$.
+
+\newpage
+\sect{Comparison with designs and a second proof}
+A spherical $t$-design on $S^2$ is a finite set whose equal-weight
+average integrates every polynomial of degree at most $t$ against
+uniform probability. Delsarte, Goethals and Seidel \cite[\S5]{dgs}
+proved the lower bound $D(t)$ on its size. A design attaining that
+bound is called tight. Even the equality cases agree with
+Theorem~\ref{main}. For $t=1$, the centroid condition gives exactly
+an antipodal pair at equality. The definition does not require the set
+to span $\R^3$. A spanning convention would remove that example.
+
+Here are details of the comparison. The tight-design restrictions of
+Bannai and Damerell \cite{bd}, as summarized in \cite[Theorem 2.16]{bb},
+leave $1,2,3,4,5,7$ in dimension three. The exceptional strength
+eleven requires dimension $24$. The inner-product conditions of
+\cite[\S5]{dgs} exclude the two extra candidates as follows.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item For $t=4$ the eight other points have inner products
+$(-1\pm\sqrt6)/5$ with a fixed point. Vanishing of the first moment
+would force equal multiplicities by irrationality, leaving $1-8/5\ne0$.
+\item For $t=7$ the twenty points are antipodal. Inner products other
+than $\pm1$ belong to $\{0,\pm\sqrt{3/7}\}$. The second moment forces
+$(20/3-2)\cdot7/3=98/9$ of these to be nonzero, an impossibility.
+\end{itemize}
+The regular simplex, cross polytope and icosahedron give the tight
+sets for $2,3,5$ \cite{dgs,bb}. Thus both maxima agree at
+$N=2,4,6,12$, since $D$ strictly increases. The stronger conjecture
+of Crann, Pereira and Kribs \cite[Conjecture~1]{cpk} about each
+individual constellation is false \cite{bt}. For instance,
+\cite[p.~3]{bj} gives a seven-point $2$-design whose spin state
+has a nonzero first moment.
+
+\begin{prop}\label{sub}
+If every nonzero vector in a $K$-dimensional subspace of $\V_N$ is
+anticoherent to order $t$ and $K\ge1$, then for integers $p,q\ge0$
+with $p+q=t$,
+\[
+ K(p+1)(q+1)\le N+p-q+1 .
+\]
+\end{prop}
+\begin{proof}
+For any spin polynomial $X$ of degree at most $t$, its compression to
+the subspace equals $\tr(X)/(N+1)$ times the identity. Indeed,
+directional powers span symmetrized words, commutators reduce the
+remaining words to lower degree, and polarization applies to the
+averaged identity of Section~2. By \eqref{unif}, $t<N$ since otherwise
+one could interpolate the indicator of the missing outcome.
+
+In the binary forms model use $Y=\sum y_{\mu\nu}x^\mu\partial^\nu$
+with two-component multi-indices $|\mu|=p$, $|\nu|=q$. These maps
+$\V_N\to\V_{N+p-q}$ are independent in their coefficients. Applying
+$Y$ to $(z\cdot x)^N$ cancels a common nonzero factor, leaving
+$\sum y_{\mu\nu}x^\mu z^\nu$. Multiplication is adjoint to differentiation
+in \eqref{form}. Normal ordering makes $Y^\dagger Y'$ a polynomial of
+degree at most $t$ in $x_i\partial_j$, hence in the spin matrices.
+For an orthonormal basis $\psi_i$ of the subspace,
+$\|\sum_iY_i\psi_i\|^2=\sum_i\tr(Y_i^\dagger Y_i)/(N+1)$.
+This gives an injection and the dimension inequality.
+\end{proof}
+
+For $p=0$, Proposition~\ref{sub} recovers the subspace bound in
+\cite[(52)]{scm}. For $K=1$, $p=\lfloor(t-1)/2\rfloor$ yields
+$N\ge D(t)$ directly. The dimension argument for a single ray uses
+only the averaging and missing outcome from Section~2.
+For $t=2s$, an earlier argument already gives $N\ge(s+1)^2-1$.
+Indeed, spin polynomials of degree at most $s$ span tensor ranks
+$0,\ldots,s$, of total dimension $(s+1)^2$, by the highest vectors
+$J_+^k$. For any two such operators the Gram form on the ray is
+$\langle X\psi,Y\psi\rangle=\tr(X^\dagger Y)/(N+1)$ for unit $\psi$.
+This is the zero-kernel volume argument of
+\cite[Theorem 2.2.2, Definition 2.2.5]{ok}. Ordinary error detection
+on a line is automatic. It is the trace identity through degree $2s$
+that makes this argument work. Choosing $p=s-1$ above improves the
+result by one. For $s\ge2$ the exclusion of equality adds one more
+unit to this lower bound on $N$. The length estimates of \cite{zc}
+require logical dimension at least two.
+
+\subsection*{Relation to linear programming}
+Linear programming for spin codes goes back to Bumgardner
+\cite[Ch.~4]{bum}. See Okada \cite[\S\S3.2--3.4]{ok} for the
+self-dual inequalities. In Section~6 we use multipole powers and two copies
+of a single ray, imposing zero powers through order $t$. The
+contribution is an explicit swap calculation and three rational
+certificates. Table~3.1 of \cite{ok} bounds code dimensions without
+these extra zeros. For $N=17,21,26$ Grassl \cite{gr} lists orders $4,4,6$.
+Section~6 gives respective upper bounds $5,6,7$, leaving gaps.
+
+Here is the normalization in \cite[\S\S3.2--3.3]{ok}. For a ray,
+$A_k=B_k=(N+1)a_k$ in the notation below. Its shadow at $k=N-r$
+is $(N+1)w_r$. Indeed, let $U$ be the spin flip matrix of Section~7.
+Vectorization $T\mapsto\sum_i T\ket{i}\otimes U\ket{i}$ is an
+isometric intertwiner from operators to two spins. Summing squared
+overlaps with $\psi\otimes\psi$ over a rank-$k$ orthonormal tensor
+basis gives $\sum_T|\langle\psi,TU\bar\psi\rangle|^2=w_r$, since
+$U^{\mathsf T}=(-1)^N U$. This is the shadow sum divided by
+$N+1$ since $T^\dagger$ runs over another such basis.
+
+\newpage
+\sect{Three exclusions beyond the bound}
+\begin{prop}\label{lp}
+No pure state has $(N,t)=(17,6),(21,7)$ or $(26,8)$.
+\end{prop}
+\begin{proof}
+We derive a finite test with rational entries. Let $\rho$ be the
+rank-one projector of the normalized state on
+$\V_N=\Sym^N(\C^2)$. Write $\rho_m$ for its marginal on $m$ factors
+and $s_m=\tr(\rho_m^2)$, with $s_0=1$.
+For a unit Bloch vector $n$ put $Q(n)=(I+n\cdot\sigma)/2$, using
+the Pauli matrices. With $\mu$ the uniform probability on $S^2$,
+write
+\[
+ \rho=\int h(n)Q(n)^{\otimes N}\dd\mu(n),\qquad h=\sum_{k=0}^N h_k ,
+\]
+where $h_k$ is a real spherical harmonic of degree $k$. The function
+$h$ may change sign. To justify this representation, replace $N$ by
+$m$ in the integral on the right. The squared Hilbert--Schmidt norm
+is a double integral with kernel $((1+n\cdot n')/2)^m$.
+By the Funk--Hecke formula and Rodrigues' formula for Legendre
+polynomials, the eigenvalues on degree $k$ are
+\[
+ c(m,k)=\tfrac12\int_{-1}^1\left(\tfrac{1+x}{2}\right)^m P_k(x)\dd x
+ =\frac{(m!)^2}{(m-k)!(m+k+1)!}\quad(k\le m),
+\]
+and zero for $k>m$, by integration by parts. At $m=N$ they are positive,
+so the map is injective and both real dimensions are $(N+1)^2$.
+Partial trace preserves the representation with exponent $m$. Therefore
+\begin{equation}\label{tri}
+ s_m=\sum_{k=0}^m c(m,k)\|h_k\|_{L^2(\mu)}^2,\qquad h_0=1 .
+\end{equation}
+By \cite[(14)]{bbm}, anticoherence gives $s_t=1/(t+1)=c(t,0)$.
+Thus $a_k=c(N,k)\|h_k\|^2$ are nonnegative and $a_1=\cdots=a_t=0$.
+Equivariance identifies $a_k$ with the squared Hilbert--Schmidt norm
+of the rank-$k$ component of $\rho$.
+
+Now compress the swap of the first $m$ qubits between two copies
+to $\V_N\otimes\V_N$. Its expectation on $\psi\otimes\psi$ is $s_m$
+by contraction of indices. It commutes with the diagonal $\SU(2)$
+action, so it acts by a scalar $\lambda_{mr}$ on each spin $N-r$,
+$0\le r\le N$. These summands occur once by Clebsch--Gordan.
+Interchanging the two copies has sign $(-1)^r$ on that summand,
+as is seen on the highest weight vector
+$(X_1Y_2-X_2Y_1)^r X_1^{N-r}X_2^{N-r}$.
+Hence $s_m=\sum_{r\ {\rm even}}\lambda_{mr}w_r$, where $w_r$ are
+squared projection norms of $\psi\otimes\psi$ summing to one.
+
+The trace $T_m(r)$ at total magnetic weight $N-r$ sums the eigenvalues
+with indices $0$ through $r$, so
+$\lambda_{mr}=T_m(r)-T_m(r-1)$, with $T_m(-1)=0$. An orthonormal
+basis at that weight consists of pairs of normalized symmetric states
+with $i$ and $r-i$ downward spins. In the first $m$ places the chance
+of $k$ downward spins is
+\[
+ H_m(i,k)=\frac{\binom{m}{k}\binom{N-m}{i-k}}{\binom Ni},\qquad
+ T_m(r)=\sum_{i=0}^r\sum_{k=0}^m H_m(i,k)H_m(r-i,k).
+\]
+Indeed the swapped basis strings contribute to a diagonal entry exactly
+when the two counts agree. Out-of-range binomial coefficients are zero.
+
+Invert \eqref{tri} one column at a time,
+\[
+ u_{mr}=\frac{\lambda_{mr}-\sum_{k<m}c(m,k)u_{kr}}{c(m,m)},\qquad
+ a_k=\sum_{r\ {\rm even}}c(N,k)u_{kr}w_r.
+\]
+The following integer vectors $b$ have $b_0=0$ and all unlisted
+entries zero. Put $L_r=\sum_{k=1}^N b_k c(N,k)u_{kr}$.
+\begin{center}
+\footnotesize\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}c l l r@{}}
+\toprule
+$N$ & $(b_1,\ldots,b_t)$ & Further $(k,b_k)$ & $\max_{r\ {\rm even}}L_r$\\
+\midrule
+$17$ & $(168,26,56,-124,-97,-180)$ &
+$(9,90),(15,13)$ & $-187660919/232676280$\\
+$21$ & $(419,321,-36,-112,-252,-453,-272)$ &
+$(10,48),(11,142),(17,63)$ & $-94/161$\\
+$26$ & $(910,882,267,-405,-480,-657,-723,-652)$ &
+$(13,298),(18,134)$ & $-97457/237510$\\
+& & $(19,260),(24,39)$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column follows by rational substitution for
+$r=0,2,\ldots,2\lfloor N/2\rfloor$ using the displayed recurrences.
+The supplied script repeats all 34 evaluations. Since $b_k\ge0$ for
+$k>t$, we have $0\le\sum b_k a_k=\sum_r L_r w_r<0$, a contradiction.
+\end{proof}
+
+\newpage
+\sect{The order-four threshold}
+Baguette and Martin \cite[Fig.~6]{bm} found the threshold numerically.
+Denis \cite[p.~19]{jd} states it, and Martin, Weigert and Giraud
+\cite[\S4.4.4]{mwg} state the exclusion at $j=5$ for $t\ge4$.
+Zixuan He \cite{he} announced a proof. We use the complement idea
+in He's archived abstract and give our own derivation.
+The underlying manuscript was unavailable.
+
+\begin{prop}\label{four}
+The least positive spin admitting order four is $j=6$.
+\end{prop}
+\begin{proof}
+Theorem~\ref{main} leaves $N=10,11$ to exclude, and $N=12$
+attains order five. Take a putative fourth-order state, $d=N+1$,
+$c=j(j+1)$ and $C(X)=\sum_{i=1}^3 J_iXJ_i$.
+Let $T$ range over a Hilbert--Schmidt orthonormal basis
+of the nine-dimensional space of spin polynomials of degree at most two.
+The vectors $\sqrt d\,T\psi$ are orthonormal by the
+trace identity in Section~5. Thus $B=I-F(\rho)$ is a projection,
+where $F(X)=d\sum_T TXT^\dagger$.
+
+On tensor rank $k$, $C$ has eigenvalue $x_k=c-k(k+1)/2$ since
+$\sum_i[J_i,[J_i,X]]=2cX-2C(X)=k(k+1)X$. The eigenvalue of $F$ there is
+\[
+ e_k=1+\frac{3x_k}{c}+
+ 5\frac{x_k^2-x_k/2-c^2/3}{2c^2/3-c/2}.
+\]
+To see this, decompose $J_iJ_j$ into a symmetric traceless part
+$Q_{ij}$, an antisymmetric part $[J_i,J_j]/2$, and the scalar
+$\delta_{ij}cI/3$. In $C^2(X)=\sum_{ij}J_iJ_jXJ_jJ_i$ the cross
+terms vanish by symmetry and trace. The commutators give $C(X)/2$,
+so $\sum Q_{ij}XQ_{ij}=C^2(X)-C(X)/2-c^2X/3$. The $J_i$ and $Q_{ij}$ give invariant frames on
+irreducible ranks one and two. Each frame operator is scalar there
+by Schur's lemma. Normalizing the two maps on $I$ to $3I,5I$
+gives the formula, since the contribution of the $2k+1$ basis elements
+of rank $k$ to $F(I)$ is scalar with trace $d(2k+1)$.
+
+Put $\Theta(X)=UX^{\mathsf T}U^\dagger$ with
+$U\ket{a}=(-1)^a\ket{N-a}$. This positive map intertwines rotations
+and acts on rank $k$ by $(-1)^k$ as seen on $J_+^k$.
+Write $g_0=d-9$, $g_k=e_k$ for $k>0$. The squared component norms
+of $B$ are $g_k^2a_k$ since the scalar part of $\rho$ is $I/d$.
+Set $\ell=1$ for $N=10$ and $\ell=0$ for $N=11$.
+Both $\Theta(B)$ and $C^\ell(B)$ are positive semidefinite. Thus
+\[
+ 0\le\tr\big(\Theta(B) C^\ell(B)\big)
+ =\sum_{k=0}^N(-1)^k x_k^\ell g_k^2a_k
+ =\begin{cases}
+ -4414/845-(7172/169)w_{10},& N=10,\\
+ -618/1183-(3672/1001)w_{10},& N=11.
+ \end{cases}
+\]
+For the last equality insert the six columns for $r=0,2,\ldots,10$
+from Section~6. Subtract $\sum_{k=1}^4 b_k a_k=0$ with
+\[
+ \begin{array}{c|rrrr}
+ N & b_1 & b_2 & b_3 & b_4 \\\hline
+ 10 & -661694/325 & 34826/25 & -17413/25 & 60049/195 \\
+ 11 & -77760/1001 & 388800/7007 & -233280/7007 & 207360/7007
+ \end{array}
+\]
+The first five entries now agree. Use $\sum w_r=1$ and retain the
+difference at $r=10$. The right side is strictly negative in both cases.
+The script in \code{exact/threshold.py} also checks $e_k$ on
+$J_+^k$ directly using the monomial basis of \eqref{form}.
+\end{proof}
+
+\noindent\textbf{Comparison at five more sizes.}
+The equilateral triangle of Section~4 has centroid zero. The cube
+has vanishing odd moments by inversion and second moment matrix
+$I/3$ by sign and coordinate symmetries. Thus the designs and the
+spin states attain orders one at $N=3$ and three at $N=8$.
+Both bounds give $D(2)=4>3$ and $D(4)=9>8$, proving optimality.
+
+
+Singh and Singh \cite[Theorem~1.1]{ss} exclude four-designs below
+twelve points on $S^2$. Both maxima are three at $N=10,11$.
+For designs use two pentagons at heights $\pm1/\sqrt3$ for ten,
+or two triangles at $\pm\sqrt{11/18}$ offset by $\pi/3$ and an
+equatorial pentagon for eleven. The lone possible azimuthal mode
+three cancels and the heights have moments $0,1/3,0$. For spin use
+probabilities $(1,3,1)/5$ at $0,5,10$, or the amplitudes
+$(\sqrt{17},\ii\sqrt{55},\ii\sqrt{55},\sqrt{17})/12$ at $0,3,8,11$
+\cite{gr}. The first three grid moments agree and the two
+$J_+^3$ terms in the latter state cancel.
+
+At $N=16$ both maxima are five by Section~4 and the exclusion of
+tight six-designs. For a five-design of type $4+12$ \cite{hs}, use
+cyclic coordinate permutations and even sign flips on
+$(1,1,1)/\sqrt3$ and on a point with $xyz<0$ whose squared coordinates
+are the three roots of $u^3-u^2+7u/45-1/243$.
+Signs alternate at $0,1/10,1/2,1$. After the sign flips only monomials with
+exponents of the same parity remain. Through degree five, cyclic
+averaging and $x^2+y^2+z^2=1$ reduce these to constants, $xyz$
+and $x^4+y^4+z^4$. The last two have means $0,3/5$ by the root
+relations, as required.
+
+\newpage
+\sect{Formal verification and scope}
+Lean and Mathlib 4.37.1 encode \eqref{def} in matrices with the numerator
+alone, an equivalent test for nonzero vectors. Lean derives
+\eqref{unif} by finite differences. Comparator accepted eight targets
+against a separate specification and rejected both deliberate
+changes, a higher bound and an altered equality order. The macOS
+checks used local exports without sandboxing. The only permitted
+axioms are propositional extensionality, classical choice and quotient
+soundness. No general construction at size $O(t^2)$ is proved.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{.63\linewidth}p{.325\linewidth}@{}}
+\toprule
+Claim or identification & Verification\\
+\midrule
+Bound, equality orders, necessary rotated forms & Lean and Comparator\\
+Spin commutators, order bound, $N=2t,2t+1$, spin eight & Lean and Comparator\\
+Uniform moments, grid argument, extremal examples & Lean, internal lemmas\\
+One-axis tests and weights at the end of Section~3 & Paper\\
+Geometry, design comparisons and subspace bound & Paper and references\\
+Propositions~\ref{lp} and \ref{four} & Paper and exact arithmetic\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Reproduction.}
+The separate verification package contains the Lean project, statements,
+logs and exact checks. From the project root run
+\mbox{\code{bash check.sh -{}-reports}} to inspect the saved reports
+and \mbox{\code{python3 -B exact/run.py}} for the rational calculations.
+The script also verifies the five certificates and both transforms in \cite{ok}. See the accompanying README for a fresh build.
+
+\paragraph{Methodology and contact.}
+AI assistants developed the proofs, wrote the manuscript and Lean code,
+and ran the checks. The coordinator selected the problem and has not
+verified the proofs. There has been no independent human review.
+
+\smallskip
+\noindent\emph{Project coordination and correspondence:} Artur Arslanov
+(\href{https://github.com/arturfse}{\texttt{github.com/arturfse}})
+
+\begin{thebibliography}{23}\footnotesize
+\setlength{\itemsep}{0pt}\setlength{\parsep}{1.2pt}\setlength{\parskip}{1.2pt}
+\bibitem{z} J. Zimba.
+\emph{Anticoherent spin states via the Majorana representation}.
+Electron. J. Theor. Phys. \textbf{3}(10) (2006), 143--156.
+\bibitem{bbm} D. Baguette, T. Bastin and J. Martin.
+\emph{Multiqubit symmetric states with maximally mixed one-qubit reductions}.
+\doi{10.1103/PhysRevA.90.032314}{Phys. Rev. A \textbf{90} (2014), 032314}.
+\bibitem{bdgm} D. Baguette et al.
+\emph{Anticoherence of spin states with point-group symmetries}.
+\doi{10.1103/PhysRevA.92.052333}{Phys. Rev. A \textbf{92} (2015), 052333}.
+\bibitem{bj} G. Bj\"ork et al.
+\emph{Extremal quantum states and their Majorana constellations}.
+\doi{10.1103/PhysRevA.92.031801}{Phys. Rev. A \textbf{92} (2015), 031801(R)}. \arx{1503.03446v3}.
+\bibitem{dm} J. Denis and J. Martin.
+\emph{Extreme depolarization for any spin}.
+\doi{10.1103/PhysRevResearch.4.013178}{Phys. Rev. Research \textbf{4} (2022), 013178}. \arx{2106.11680v2}.
+\bibitem{dgs} P. Delsarte, J.-M. Goethals and J. J. Seidel.
+\emph{Spherical codes and designs}.
+\doi{10.1007/BF03187604}{Geom. Dedicata \textbf{6} (1977), 363--388}.
+\bibitem{bd} E. Bannai and R. M. Damerell.
+\emph{Tight spherical designs, I, II}.
+\doi{10.2969/jmsj/03110199}{J. Math. Soc. Japan \textbf{31} (1979), 199--207} and
+\doi{10.1112/jlms/s2-21.1.13}{J. London Math. Soc. (2) \textbf{21} (1980), 13--30}.
+\bibitem{bb} E. Bannai and E. Bannai.
+\emph{A survey on spherical designs and algebraic combinatorics on spheres}.
+\doi{10.1016/j.ejc.2008.11.007}{Eur. J. Combin. \textbf{30} (2009), 1392--1425}.
+\bibitem{bt} E. Bannai and M. Tagami.
+\emph{A note on anticoherent spin states}.
+\doi{10.1088/1751-8113/44/34/342002}{J. Phys. A \textbf{44} (2011), 342002}.
+\bibitem{scm} E. Serrano-Ens\'astiga, C. Chryssomalakos and J. Martin.
+\emph{Quantum metrology of rotations with mixed spin states}.
+\doi{10.1103/PhysRevA.111.022435}{Phys. Rev. A \textbf{111} (2025), 022435}.
+\bibitem{zc} Y.-X. Zhang and J.-L. Chen.
+\emph{Optimal lengths of permutation-invariant quantum codes}. \arx{2612.00683}.
+\bibitem{gr} M. Grassl.
+\href{http://polarization.markus-grassl.de/work.html}{\emph{Multi-photon states with minimal polarization}} and
+\href{http://polarization.markus-grassl.de/\#psi16}{\emph{Extremal polarization states}}.
+\bibitem{stars} G. Bj\"ork et al.
+\emph{Stars of the quantum Universe: extremal constellations on the Poincar\'e sphere}.
+\doi{10.1088/0031-8949/90/10/108008}{Phys. Scr. \textbf{90} (2015), 108008}.
+\bibitem{gold} A. Z. Goldberg et al.
+\emph{Extremal quantum states}.
+\doi{10.1116/5.0025819}{AVS Quantum Sci. \textbf{2} (2020), 044701}.
+\bibitem{mwg} J. Martin, S. Weigert and O. Giraud.
+\emph{Optimal detection of rotations about unknown axes by coherent and anticoherent states}.
+\doi{10.22331/q-2020-06-22-285}{Quantum \textbf{4} (2020), 285}. \arx{1909.08355}.
+\bibitem{cpk} J. Crann, R. Pereira and D. W. Kribs.
+\emph{Spherical designs and anticoherent spin states}.
+\doi{10.1088/1751-8113/43/25/255307}{J. Phys. A \textbf{43} (2010), 255307}.
+\bibitem{he} Z. He.
+\emph{Exact spin thresholds for pure anticoherence with and without repeated Majorana points}.
+\href{https://api.datacite.org/dois/10.5281/zenodo.25119300}{DataCite abstract, 12 December 2026}.
+\href{https://zenodo.org/records/25119301}{Zenodo record removed}.
+\bibitem{bum} C. J. Bumgardner.
+\emph{Codes in $W^*$-metric spaces: theory and examples}. \arx{1205.4517}.
+\bibitem{ok} R. S. Okada.
+\emph{A quantum analog of Delsarte's linear programming bounds}. \arx{2502.14165}.
+\bibitem{ss} S. Singh and V. Singh.
+\emph{Finite-defect rigidity and the minimum spherical 4-design on the two-sphere}. \arx{2609.31689v1}.
+\bibitem{hs} R. H. Hardin and N. J. A. Sloane.
+\emph{McLaren's improved snub cube and other new spherical designs in three dimensions}.
+\doi{10.1007/BF02711518}{Discrete Comput. Geom. \textbf{15} (1996), 429--441}.
+\bibitem{bm} D. Baguette and J. Martin.
+\emph{Anticoherence measures for pure spin states}.
+\doi{10.1103/PhysRevA.96.032304}{Phys. Rev. A \textbf{96} (2017), 032304}.
+\bibitem{jd} J. Denis.
+\href{https://orbi.uliege.be/handle/2268/336540}{\emph{Bridging concepts of quantumness: phase-space, entanglement and anticoherence in spin systems}}.
+Doctoral thesis, University of Li\`ege (2025).
+\end{thebibliography}
+\end{document}

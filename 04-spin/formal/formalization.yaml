@@ -1,0 +1,380 @@
+version: v0.4
+project:
+  name: A lower bound on spin for pure anticoherent states
+  description: >-
+    For positive spin j and an integer t ≥ 1, direction-independent moments of orders
+    1 through t of a nonzero pure state imply 2j ≥ ⌊(t + 2)²/4⌋. Equality is possible
+    exactly at orders 1, 2, 3 and 5. In each case all equality vectors have the same
+    explicit polynomial form up to a nonzero scale and an SU(2) substitution. The maximum
+    order at spin eight is five.
+  authors:
+    - Artur Arslanov
+  responsible_maintainers:
+    - Artur Arslanov
+  license: Apache-2.0
+classification:
+  arxiv:
+    - quant-ph
+    - math-ph
+    - math.CO
+  msc2020:
+    - 81R05
+    - 81P45
+    - 33C45
+    - 05B30
+sources:
+  - title: A lower bound on spin for pure anticoherent states
+    type: paper
+    location: 04-spin/paper.pdf at the submitted commit, Theorem 1.1 and Sections 2–4
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The paper and proof library were developed together. The SHA-256 digest of the
+      PDF is 6a2d4dac6fd1373e61f157c74a0f5c84de8887fd2a39748bded290c63cd9a6ee.
+  - title: Anticoherent spin states via the Majorana representation
+    type: paper
+    authors:
+      - J. Zimba
+    relationship: background
+    location: Electron. J. Theor. Phys. 3(10) (2006), 143–156, Section 4
+    note: The directional moment definition.
+  - title: Multiqubit symmetric states with maximally mixed one-qubit reductions
+    type: paper
+    authors:
+      - D. Baguette
+      - T. Bastin
+      - J. Martin
+    id: https://doi.org/10.1103/PhysRevA.90.032314
+    relationship: background
+    location: Following equation (13)
+    note: The same moment definition and a previous linear bound.
+  - title: Anticoherence of spin states with point-group symmetries
+    type: paper
+    id: https://doi.org/10.1103/PhysRevA.92.052333
+    authors:
+      - D. Baguette
+      - F. Damanet
+      - O. Giraud
+      - J. Martin
+    relationship: background
+  - title: Extremal quantum states and their Majorana constellations
+    type: paper
+    id: https://doi.org/10.1103/PhysRevA.92.031801
+    authors:
+      - G. Björk
+      - A. B. Klimov
+      - P. de la Hoz
+      - M. Grassl
+      - G. Leuchs
+      - L. L. Sánchez-Soto
+    relationship: background
+  - title: Extreme depolarization for any spin
+    type: paper
+    authors:
+      - J. Denis
+      - J. Martin
+    id: https://doi.org/10.1103/PhysRevResearch.4.013178
+    relationship: background
+  - title: Spherical codes and designs
+    type: paper
+    authors:
+      - P. Delsarte
+      - J.-M. Goethals
+      - J. J. Seidel
+    id: https://doi.org/10.1007/BF03187604
+    relationship: background
+    note: >-
+      The numerical bound agrees with the classical spherical design bound. The two
+      classes of objects are distinct.
+  - title: Tight spherical designs, I, II
+    type: paper
+    authors:
+      - E. Bannai
+      - R. M. Damerell
+    id: https://doi.org/10.2969/jmsj/03110199
+    relationship: background
+    location: Part II, DOI 10.1112/jlms/s2-21.1.13
+  - title: A survey on spherical designs and algebraic combinatorics on spheres
+    type: paper
+    authors:
+      - Eiichi Bannai
+      - Etsuko Bannai
+    id: https://doi.org/10.1016/j.ejc.2008.11.007
+    relationship: background
+  - title: A note on anticoherent spin states
+    type: paper
+    authors:
+      - E. Bannai
+      - M. Tagami
+    id: https://doi.org/10.1088/1751-8113/44/34/342002
+    relationship: background
+  - title: Quantum metrology of rotations with mixed spin states
+    type: paper
+    authors:
+      - E. Serrano-Ensástiga
+      - C. Chryssomalakos
+      - J. Martin
+    id: https://doi.org/10.1103/PhysRevA.111.022435
+    relationship: background
+  - title: Optimal lengths of permutation-invariant quantum codes
+    type: paper
+    authors:
+      - Y.-X. Zhang
+      - J.-L. Chen
+    id: https://arxiv.org/abs/2612.00683
+    relationship: background
+  - title: Extremal polarization states
+    type: other
+    authors:
+      - M. Grassl
+    relationship: formalizes
+    id: http://polarization.markus-grassl.de/#psi16
+    note: Source of the order-five spin-eight witness. The upper bound follows from
+      the equality classification. See also http://polarization.markus-grassl.de/work.html.
+  - title: 'Stars of the quantum Universe: extremal constellations on the Poincaré sphere'
+    type: paper
+    id: https://doi.org/10.1088/0031-8949/90/10/108008
+    authors:
+      - Gunnar Björk
+      - Markus Grassl
+      - Pablo de la Hoz
+      - Gerd Leuchs
+      - Luis L Sánchez-Soto
+    relationship: background
+    location: Sections 5 and 7
+  - title: Extremal quantum states
+    type: paper
+    id: https://doi.org/10.1116/5.0025819
+    authors:
+      - Aaron Z. Goldberg
+      - Andrei B. Klimov
+      - Markus Grassl
+      - Gerd Leuchs
+      - Luis L. Sánchez-Soto
+    relationship: background
+  - title: Optimal detection of rotations about unknown axes by coherent and anticoherent
+      states
+    type: paper
+    authors:
+      - J. Martin
+      - S. Weigert
+      - O. Giraud
+    id: https://doi.org/10.22331/q-2020-06-22-285
+    relationship: background
+  - title: Spherical designs and anticoherent spin states
+    type: paper
+    authors:
+      - J. Crann
+      - R. Pereira
+      - D. W. Kribs
+    id: https://doi.org/10.1088/1751-8113/43/25/255307
+    relationship: background
+  - title: Exact spin thresholds for pure anticoherence with and without repeated Majorana
+      points
+    type: other
+    authors:
+      - Z. He
+    relationship: background
+    id: https://api.datacite.org/dois/10.5281/zenodo.25119300
+    location: DataCite abstract dated 12 December 2026
+    note: >-
+      The abstract describes a missing endpoint method and announces low-order thresholds.
+      The removed manuscript was unavailable. Section 7 gives separate paper-level certificates.
+  - title: 'Codes in W^*-metric spaces: theory and examples'
+    type: paper
+    authors:
+      - C. J. Bumgardner
+    id: https://arxiv.org/abs/1205.4517
+    relationship: background
+  - title: A quantum analog of Delsarte's linear programming bounds
+    type: paper
+    authors:
+      - R. S. Okada
+    id: https://arxiv.org/abs/2502.14165
+    relationship: background
+    note: >-
+      Section 5 compares the dimension bound with Theorem 2.2.2. Exact arithmetic in
+      Sections 6 and 7 is separate from Lean.
+  - title: Finite-defect rigidity and the minimum spherical 4-design on the two-sphere
+    type: paper
+    authors:
+      - S. Singh
+      - V. Singh
+    id: https://arxiv.org/abs/2609.31689v1
+    relationship: background
+    note: Cited for the design side of the comparison at N = 10 and 11. Its proof is
+      not verified here.
+  - title: McLaren's improved snub cube and other new spherical designs in three dimensions
+    type: paper
+    authors:
+      - R. H. Hardin
+      - N. J. A. Sloane
+    id: https://doi.org/10.1007/BF02711518
+    relationship: background
+  - title: Anticoherence measures for pure spin states
+    type: paper
+    authors:
+      - D. Baguette
+      - J. Martin
+    id: https://doi.org/10.1103/PhysRevA.96.032304
+    relationship: background
+  - title: 'Bridging concepts of quantumness: phase-space, entanglement and anticoherence
+      in spin systems'
+    type: other
+    authors:
+      - J. Denis
+    relationship: background
+    id: https://orbi.uliege.be/handle/2268/336540
+    location: Doctoral thesis, University of Liège (2025)
+status:
+  scope: >-
+    Eight targets cover the bound, equality orders, necessary rotated forms, angular
+    momentum identities, consequences for integer and half-integer spin and the maximum
+    order at spin eight. The grid argument and explicit examples are internal Lean results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: spin_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: spin_bound_attained_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: spin_tight_state
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: spin_order_half
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: spin_relations
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: spin_order_limit
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: spin_floor
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: spin_eight_max
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex and Anthropic Claude
+      tool_setup: Local Lean and Mathlib v4.37.1, Lean kernel replay, Comparator and
+        exact Python calculations.
+      prompting_notes: >-
+        Claude Opus 5.6 (Anthropic) developed the bound, equality classification and
+        original Lean proofs, identified the spin-eight maximum from Grassl’s witness
+        and supplied three candidate exclusions. OpenAI Codex formalized the spin-eight
+        case, developed the additional paper arguments and five exact certificates,
+        wrote the paper and ran the checks.
+  notes: >-
+    The project coordinator selected the problem and coordinated the work. The separate
+    exact arithmetic scripts are not inputs to the Lean proofs.
+review:
+  status: agent-reviewed
+  notes: >-
+    The coordinator has not checked the mathematical proofs or Lean development. There
+    has been no independent human peer review.
+fidelity:
+  divergences: >-
+    The matrix test omits the constant positive squared norm in the denominator. The
+    equality result gives polynomial forms under SU(2) substitutions. Geometric identification
+    of their roots, comparisons with designs, the subspace argument and five extra exclusions
+    are outside Lean. Separate exact arithmetic supports the exclusions. The all-size
+    conjecture of Björk and coauthors remains open here.
+alignment:
+  statements:
+    - source: Theorem 1.1
+      lean: spin_bound
+      module: Solution
+      status: proved
+      note: >-
+        For N ≥ 1 and t ≥ 1 a nonzero pure state with direction-independent moments
+        of orders 1 through t requires N ≥ ⌊(t + 2)²/4⌋.
+    - source: Theorem 1.1
+      lean: spin_bound_attained_iff
+      module: Solution
+      status: proved
+      note: At the lower bound such a state exists exactly for t = 1, 2, 3 or 5.
+    - source: Theorem 1.1, Section 4
+      lean: spin_tight_state
+      module: Solution
+      status: proved
+      note: >-
+        Every equality vector has the corresponding explicit homogeneous polynomial
+        form up to nonzero scale and an SU(2) substitution.
+    - source: Section 3
+      lean: spin_order_half
+      module: Solution
+      status: proved
+      note: When N = 2t and t ≥ 1, order t is possible precisely for t = 1, 2 or 3.
+    - source: Sections 1–2
+      lean: spin_relations
+      module: Solution
+      status: proved
+      note: The specified diagonal and raising matrices satisfy [Jz, J₊] = J₊ and [J₊,
+        J₋] = 2Jz.
+    - source: Sections 1 and 3
+      lean: spin_order_limit
+      module: Solution
+      status: proved
+      note: Under the hypotheses of the main bound, t ≤ √(4N + 1) − 2.
+    - source: Section 3
+      lean: spin_floor
+      module: Solution
+      status: proved
+      note: For N = 2t + 1 and t ≥ 1, existence of an order-t state implies t ≤ 3.
+    - source: Section 4
+      lean: spin_eight_max
+      module: Solution
+      status: proved
+      note: >-
+        At N = 16 a state with isotropic moments up to order t exists exactly when t
+        ≤ 5, including the vacuous order zero.

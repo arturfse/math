@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "spin_bound",
+    "spin_bound_attained_iff",
+    "spin_tight_state",
+    "spin_order_half",
+    "spin_relations",
+    "spin_order_limit",
+    "spin_floor",
+    "spin_eight_max"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

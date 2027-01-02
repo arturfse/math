@@ -1,0 +1,166 @@
+EulerSphere.conjecture_false : ¬EulerSphere.Conjecture
+'EulerSphere.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.special_rearrangement : ∀ (α : ℝ),
+  EulerSphere.Rearrangement (EulerSphere.wave α (EulerSphere.Coeffs.smul α EulerSphere.special))
+    (EulerSphere.wave α (EulerSphere.Coeffs.smul (-α) EulerSphere.special))
+'EulerSphere.special_rearrangement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EulerSphere.special_not_congruent : ∀ {α : ℝ},
+  α ≠ 0 →
+    ∀ (L : EulerSphere.Space ≃ₗᵢ[ℝ] EulerSphere.Space),
+      ¬∀ (x : ↑EulerSphere.Sphere),
+          EulerSphere.wave α (EulerSphere.Coeffs.smul (-α) EulerSphere.special) x =
+            EulerSphere.wave α (EulerSphere.Coeffs.smul α EulerSphere.special) (EulerSphere.move L x)
+'EulerSphere.special_not_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.special_rearrangement_pure : EulerSphere.Rearrangement (EulerSphere.wave 1 EulerSphere.special)
+  (EulerSphere.wave 0 { a := 0, b := 0, c := 0, d := 2, e := 0 })
+'EulerSphere.special_rearrangement_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EulerSphere.classification : ∀ {α : ℝ},
+  α ≠ 0 →
+    ∀ (Y Z : EulerSphere.Coeffs),
+      EulerSphere.Rearrangement (EulerSphere.wave α Y) (EulerSphere.wave α Z) ↔
+        EulerSphere.PolarCongruent (EulerSphere.wave α Y) (EulerSphere.wave α Z) ∨
+          ∃ t,
+            (t = α ∨ t = -α) ∧
+              EulerSphere.PolarCongruent (EulerSphere.wave α (EulerSphere.Coeffs.smul t EulerSphere.special))
+                  (EulerSphere.wave α Y) ∧
+                EulerSphere.PolarCongruent (EulerSphere.wave α (EulerSphere.Coeffs.smul (-t) EulerSphere.special))
+                  (EulerSphere.wave α Z)
+'EulerSphere.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EulerSphere.conjecture_holds_otherwise : ∀ {α : ℝ},
+  α ≠ 0 →
+    ∀ (Y : EulerSphere.Coeffs),
+      ¬EulerSphere.PolarCongruent (EulerSphere.wave α (EulerSphere.Coeffs.smul α EulerSphere.special))
+            (EulerSphere.wave α Y) →
+        ¬EulerSphere.PolarCongruent (EulerSphere.wave α (EulerSphere.Coeffs.smul (-α) EulerSphere.special))
+              (EulerSphere.wave α Y) →
+          ∀ (Z : EulerSphere.Coeffs),
+            EulerSphere.Rearrangement (EulerSphere.wave α Y) (EulerSphere.wave α Z) ↔
+              EulerSphere.PolarCongruent (EulerSphere.wave α Y) (EulerSphere.wave α Z)
+'EulerSphere.conjecture_holds_otherwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EulerSphere.nine_moments_suffice : ∀ {α : ℝ},
+  α ≠ 0 →
+    ∀ (Y Z : EulerSphere.Coeffs),
+      (∀ n ∈ Finset.Icc 2 9,
+          ∫ (u : ↑EulerSphere.Sphere), EulerSphere.wave α Y u ^ n ∂EulerSphere.area =
+            ∫ (u : ↑EulerSphere.Sphere), EulerSphere.wave α Z u ^ n ∂EulerSphere.area) →
+        EulerSphere.PolarCongruent (EulerSphere.wave α Y) (EulerSphere.wave α Z) ∨
+          ∃ t,
+            (t = α ∨ t = -α) ∧
+              EulerSphere.PolarCongruent (EulerSphere.wave α (EulerSphere.Coeffs.smul t EulerSphere.special))
+                  (EulerSphere.wave α Y) ∧
+                EulerSphere.PolarCongruent (EulerSphere.wave α (EulerSphere.Coeffs.smul (-t) EulerSphere.special))
+                  (EulerSphere.wave α Z)
+'EulerSphere.nine_moments_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EulerSphere.exceptional_fibre : ∀ {α : ℝ},
+  α ≠ 0 →
+    ∀ (Z : EulerSphere.Coeffs),
+      EulerSphere.Rearrangement (EulerSphere.wave α (EulerSphere.Coeffs.smul α EulerSphere.special))
+          (EulerSphere.wave α Z) ↔
+        EulerSphere.PolarCongruent (EulerSphere.wave α (EulerSphere.Coeffs.smul α EulerSphere.special))
+            (EulerSphere.wave α Z) ∨
+          EulerSphere.PolarCongruent (EulerSphere.wave α (EulerSphere.Coeffs.smul (-α) EulerSphere.special))
+            (EulerSphere.wave α Z)
+'EulerSphere.exceptional_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EulerSphere.exceptional_orbits_disjoint : ∀ {α : ℝ},
+  α ≠ 0 →
+    ∀ (Z : EulerSphere.Coeffs),
+      ¬(EulerSphere.PolarCongruent (EulerSphere.wave α (EulerSphere.Coeffs.smul α EulerSphere.special))
+            (EulerSphere.wave α Z) ∧
+          EulerSphere.PolarCongruent (EulerSphere.wave α (EulerSphere.Coeffs.smul (-α) EulerSphere.special))
+            (EulerSphere.wave α Z))
+'EulerSphere.exceptional_orbits_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.eight_moments_do_not_suffice : (∀ n ≤ 8,
+    ∫ (u : ↑EulerSphere.Sphere), EulerSphere.wave 1 EulerSphere.sharpY u ^ n ∂EulerSphere.area =
+      ∫ (u : ↑EulerSphere.Sphere), EulerSphere.wave 1 EulerSphere.sharpZ u ^ n ∂EulerSphere.area) ∧
+  ∫ (u : ↑EulerSphere.Sphere), EulerSphere.wave 1 EulerSphere.sharpY u ^ 9 ∂EulerSphere.area ≠
+    ∫ (u : ↑EulerSphere.Sphere), EulerSphere.wave 1 EulerSphere.sharpZ u ^ 9 ∂EulerSphere.area
+'EulerSphere.eight_moments_do_not_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.Steady.scalar_identity : ∀ (ω s : ℝ),
+  EulerSphere.Steady.vort ω (EulerSphere.Steady.stream ω s) = -6 * EulerSphere.Steady.stream ω s
+'EulerSphere.Steady.scalar_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.Steady.stationary : ∀ (ω s : ℝ),
+  EulerSphere.Steady.transport (EulerSphere.Steady.stream ω s)
+      (EulerSphere.Steady.vort ω (EulerSphere.Steady.stream ω s)) =
+    0
+'EulerSphere.Steady.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.Steady.stream_value : ∀ (ω s : ℝ) (x : ↑EulerSphere.Sphere),
+  EulerSphere.value (EulerSphere.Steady.stream ω s) x =
+    -ω / 2 * ((↑x).ofLp 2 + s * EulerSphere.harmonic EulerSphere.special x)
+'EulerSphere.Steady.stream_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.Steady.vort_value : ∀ (ω s : ℝ),
+  EulerSphere.value (EulerSphere.Steady.vort ω (EulerSphere.Steady.stream ω s)) =
+    EulerSphere.wave (3 * ω) (EulerSphere.Coeffs.smul (s * (3 * ω)) EulerSphere.special)
+'EulerSphere.Steady.vort_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.Steady.antipodal_velocity : ∀ (ω : ℝ) (x : ↑EulerSphere.Sphere) (i : Fin 3),
+  EulerSphere.value (EulerSphere.Steady.velocity (EulerSphere.Steady.stream ω (-1)) i) x =
+    -EulerSphere.value (EulerSphere.Steady.velocity (EulerSphere.Steady.stream ω 1) i)
+        (EulerSphere.move EulerSphere.antipode x)
+'EulerSphere.Steady.antipodal_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.Steady.energy_eq : ∀ (ω : ℝ),
+  EulerSphere.Steady.energy (EulerSphere.Steady.stream ω 1) =
+    EulerSphere.Steady.energy (EulerSphere.Steady.stream ω (-1))
+'EulerSphere.Steady.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.Steady.modes_eq : ∀ (ω : ℝ) (i : Fin 3),
+  EulerSphere.Steady.mode (EulerSphere.Steady.vort ω (EulerSphere.Steady.stream ω 1)) i =
+    EulerSphere.Steady.mode (EulerSphere.Steady.vort ω (EulerSphere.Steady.stream ω (-1))) i
+'EulerSphere.Steady.modes_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.Steady.identical_laws : ∀ (ω : ℝ),
+  MeasureTheory.Measure.map (EulerSphere.value (EulerSphere.Steady.vort ω (EulerSphere.Steady.stream ω 1)))
+      EulerSphere.area =
+    MeasureTheory.Measure.map (EulerSphere.value (EulerSphere.Steady.vort ω (EulerSphere.Steady.stream ω (-1))))
+      EulerSphere.area
+'EulerSphere.Steady.identical_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.Steady.casimirs : ∀ (ω : ℝ) (Φ : ℝ → ℝ),
+  Measurable Φ →
+    ∫ (x : ↑EulerSphere.Sphere),
+        Φ (EulerSphere.value (EulerSphere.Steady.vort ω (EulerSphere.Steady.stream ω 1)) x) ∂EulerSphere.area =
+      ∫ (x : ↑EulerSphere.Sphere),
+        Φ (EulerSphere.value (EulerSphere.Steady.vort ω (EulerSphere.Steady.stream ω (-1))) x) ∂EulerSphere.area
+'EulerSphere.Steady.casimirs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EulerSphere.Steady.scalar_separation : ∀ {ω : ℝ},
+  ω ≠ 0 →
+    ∀ (L : EulerSphere.Space ≃ₗᵢ[ℝ] EulerSphere.Space),
+      (¬∀ (x : ↑EulerSphere.Sphere),
+            EulerSphere.value (EulerSphere.Steady.vort ω (EulerSphere.Steady.stream ω (-1))) x =
+              EulerSphere.value (EulerSphere.Steady.vort ω (EulerSphere.Steady.stream ω 1)) (EulerSphere.move L x)) ∧
+        ¬∀ (x : ↑EulerSphere.Sphere),
+            EulerSphere.value (EulerSphere.Steady.stream ω (-1)) x =
+              EulerSphere.value (EulerSphere.Steady.stream ω 1) (EulerSphere.move L x)
+'EulerSphere.Steady.scalar_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.signed_involution : ∀ (f : ↑EulerSphere.Sphere → ℝ), EulerSphere.equatorial (EulerSphere.equatorial f) = f
+'EulerSphere.signed_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.signed_wave : ∀ (α : ℝ) (Y : EulerSphere.Coeffs),
+  EulerSphere.equatorial (EulerSphere.wave α Y) =
+    EulerSphere.wave α { a := -Y.a, b := Y.b, c := Y.c, d := -Y.d, e := -Y.e }
+'EulerSphere.signed_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.signed_special : ∀ (α t : ℝ),
+  EulerSphere.equatorial (EulerSphere.wave α (EulerSphere.Coeffs.smul t EulerSphere.special)) =
+    EulerSphere.wave α (EulerSphere.Coeffs.smul (-t) EulerSphere.special)
+'EulerSphere.signed_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.signed_law : ∀ (f : ↑EulerSphere.Sphere → ℝ),
+  Continuous f → (EulerSphere.Rearrangement f (EulerSphere.equatorial f) ↔ EulerSphere.Rearrangement f fun x => -f x)
+'EulerSphere.signed_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EulerSphere.signed_classification : ∀ {α : ℝ},
+  α ≠ 0 →
+    ∀ (Y Z : EulerSphere.Coeffs),
+      EulerSphere.Rearrangement (EulerSphere.wave α Y) (EulerSphere.wave α Z) ↔
+        EulerSphere.PolarCongruent (EulerSphere.wave α Y) (EulerSphere.wave α Z) ∨
+          (EulerSphere.Rearrangement (EulerSphere.wave α Y) fun x => -EulerSphere.wave α Y x) ∧
+            EulerSphere.PolarCongruent (EulerSphere.equatorial (EulerSphere.wave α Y)) (EulerSphere.wave α Z)
+'EulerSphere.signed_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.mirror_obstruction : ¬EulerSphere.Rearrangement
+    (EulerSphere.wave 1 { a := 1, b := 0, c := 0, d := 0, e := 0 })
+    (EulerSphere.equatorial (EulerSphere.wave 1 { a := 1, b := 0, c := 0, d := 0, e := 0 }))
+'EulerSphere.mirror_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.Steady.mirror_scalars : ∀ (ω s : ℝ),
+  EulerSphere.equatorial (EulerSphere.value (EulerSphere.Steady.stream ω s)) =
+      EulerSphere.value (EulerSphere.Steady.stream ω (-s)) ∧
+    EulerSphere.equatorial (EulerSphere.value (EulerSphere.Steady.vort ω (EulerSphere.Steady.stream ω s))) =
+      EulerSphere.value (EulerSphere.Steady.vort ω (EulerSphere.Steady.stream ω (-s)))
+'EulerSphere.Steady.mirror_scalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerSphere.Steady.mirror_velocity : ∀ (ω s : ℝ) (x : ↑EulerSphere.Sphere) (i : Fin 3),
+  EulerSphere.value (EulerSphere.Steady.velocity (EulerSphere.Steady.stream ω (-s)) i) x =
+    (if i = 2 then -1 else 1) *
+      EulerSphere.value (EulerSphere.Steady.velocity (EulerSphere.Steady.stream ω s) i)
+        (EulerSphere.move (EulerSphere.flip 2) x)
+'EulerSphere.Steady.mirror_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]

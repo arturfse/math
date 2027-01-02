@@ -1,0 +1,526 @@
+version: v0.4
+project:
+  name: Equatorial reflection and rearrangements of degree-two Rossby–Haurwitz waves
+  description: >-
+    On the unit sphere consider absolute vorticities αz + Y with the same nonzero α
+    and a real degree-two spherical harmonic Y. The area distribution determines a polar
+    orbit except for one pair of orbits. Signed reflection across the equator exchanges
+    their representatives. This resolves the rearrangement question of Cao, Wang and
+    Zuo. The first nine moments suffice and the first eight do not. Polynomial identities
+    give a corresponding pair of stationary profiles.
+  authors:
+    - Artur Arslanov
+  responsible_maintainers:
+    - Artur Arslanov
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.AP
+    - math-ph
+  msc2020:
+    - 76U65
+    - 76B47
+    - 33C55
+sources:
+  - title: Equatorial reflection and rearrangements of degree-two Rossby–Haurwitz waves
+    type: paper
+    location: 03-rossby/paper.pdf at the submitted commit, Theorems 1.1 and 2.1 and
+      Section 6
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The paper and proof library were developed together. The SHA-256 digest of the
+      PDF is f10a474022c5c3acdc099cf8e7790a1783deea63033904ce38d7e7b527dc9851.
+  - title: Lie symmetries and exact solutions of the barotropic vorticity equation
+    type: paper
+    authors:
+      - A. Bihlo
+      - R. O. Popovych
+    id: https://doi.org/10.1063/1.3269919
+    relationship: background
+    location: Section 3.2
+  - title: Complete point symmetry group of the barotropic vorticity equation on a rotating
+      sphere
+    type: paper
+    authors:
+      - E. Dos Santos Cardoso-Bihlo
+      - R. O. Popovych
+    id: https://doi.org/10.1007/s10665-012-9589-2
+    relationship: background
+    location: Theorem 1
+  - title: Stability of degree-2 Rossby–Haurwitz waves
+    type: paper
+    authors:
+      - D. Cao
+      - G. Wang
+      - B. Zuo
+    id: https://arxiv.org/abs/2305.03279v4
+    relationship: background
+    location: Equations (2.13)–(2.16) and (6.1), Remark 6.3
+    note: >-
+      Source of the question and its conventions. The result here leaves the stability
+      theorem intact. Journal version DOI 10.1007/s00205-026-02266-5.
+  - title: Stratospheric planetary flows from the perspective of the Euler equation
+      on a rotating sphere
+    type: paper
+    authors:
+      - A. Constantin
+      - P. Germain
+    id: https://doi.org/10.1007/s00205-022-01791-3
+    relationship: background
+  - title: Quantitative stability of the Rossby–Haurwitz waves of degree two for the
+      Euler equation on S^2
+    type: paper
+    authors:
+      - M. G. Delgadino
+      - L. Melzi
+    id: https://arxiv.org/abs/2509.16156
+    relationship: background
+  - title: On Arnold-type stability theorems for the Euler equation on a sphere
+    type: paper
+    authors:
+      - D. Cao
+      - G. Wang
+    id: https://arxiv.org/abs/2407.06752v2
+    relationship: background
+related_formalizations:
+  - id: Gichev-GCD, Angular/Rotation.lean and Angular/Generator.lean
+    relationship: adapts
+    note: >-
+      The integration lemmas of EulerSphere/Mean.lean adapt the rotation and generator
+      arguments of this earlier Lean library. There is no import from another project.
+status:
+  scope: >-
+    The comparison covers 28 statements on distributions, polar orbits, moments, signed
+    equatorial reflection and stationary polynomial identities. The underlying moment
+    recurrence and elimination arguments are internal Lean results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: EulerSphere.conjecture_false
+      file: EulerSphere/Counterexample.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.special_rearrangement
+      file: EulerSphere/Counterexample.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.special_not_congruent
+      file: EulerSphere/Counterexample.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.special_rearrangement_pure
+      file: EulerSphere/Pure.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.classification
+      file: EulerSphere/Classification.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.conjecture_holds_otherwise
+      file: EulerSphere/Classification.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.nine_moments_suffice
+      file: EulerSphere/Classification.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.exceptional_fibre
+      file: EulerSphere/Sharp.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.exceptional_orbits_disjoint
+      file: EulerSphere/Sharp.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.eight_moments_do_not_suffice
+      file: EulerSphere/Sharp.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.Steady.scalar_identity
+      file: EulerSphere/Steady.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.Steady.stationary
+      file: EulerSphere/Steady.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.Steady.stream_value
+      file: EulerSphere/Steady.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.Steady.vort_value
+      file: EulerSphere/Steady.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.Steady.antipodal_velocity
+      file: EulerSphere/Steady.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.Steady.energy_eq
+      file: EulerSphere/Steady.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.Steady.modes_eq
+      file: EulerSphere/Steady.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.Steady.identical_laws
+      file: EulerSphere/Steady.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.Steady.casimirs
+      file: EulerSphere/Steady.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.Steady.scalar_separation
+      file: EulerSphere/Steady.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.signed_involution
+      file: EulerSphere/Mirror.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.signed_wave
+      file: EulerSphere/Mirror.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.signed_special
+      file: EulerSphere/Mirror.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.signed_law
+      file: EulerSphere/Mirror.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.signed_classification
+      file: EulerSphere/Mirror.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.mirror_obstruction
+      file: EulerSphere/Mirror.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.Steady.mirror_scalars
+      file: EulerSphere/Mirror.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: EulerSphere.Steady.mirror_velocity
+      file: EulerSphere/Mirror.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex and Anthropic Claude
+      tool_setup: Local Lean and Mathlib v4.37.1, Lean kernel replay, Comparator and
+        exact Python calculations.
+      prompting_notes: >-
+        Claude Opus 5.6 (Anthropic) found the exceptional pair and the classification
+        with its sharp moment cutoff and supplied the original proofs and Lean files.
+        Claude Opus 5.5 pointed out the equatorial reflection in a later AI review.
+        OpenAI Codex derived and formalized the signed classification, added the stationary
+        and mirror identities, wrote the paper and ran the checks.
+  notes: >-
+    The project coordinator selected the problem and coordinated the work. The separate
+    exact arithmetic scripts are not inputs to the Lean proofs.
+review:
+  status: agent-reviewed
+  notes: >-
+    The coordinator has not checked the mathematical proofs or Lean development. There
+    has been no independent human peer review.
+fidelity:
+  divergences: >-
+    The harmonic model uses five real coefficients. Rearrangement compares areas of
+    strict superlevel sets, and polar congruence uses unsigned composition by orthogonal
+    maps fixing the north pole. Signed reflection is separate. The order-eight example
+    is compared at α = 1. Scaling it to other nonzero α, identifying the polynomial
+    operators with their geometric counterparts and the time-dependent interpretation
+    remain on paper. No stability assertion is challenged.
+alignment:
+  statements:
+    - source: Sections 1–2
+      lean: EulerSphere.conjecture_false
+      module: EulerSphere.Counterexample
+      status: proved
+      note: The conjecture of Cao, Wang and Zuo, Remark 6.3 in arXiv:2305.03279v4, is
+        false.
+    - source: Sections 2–3
+      lean: EulerSphere.special_rearrangement
+      module: EulerSphere.Counterexample
+      status: proved
+      note: For every real α the profiles α(z + W) and α(z − W) have equal area distributions.
+    - source: Theorem 2.1
+      lean: EulerSphere.special_not_congruent
+      module: EulerSphere.Counterexample
+      status: proved
+      note: >-
+        For nonzero α no unsigned orthogonal substitution, even one moving the poles,
+        takes one representative to the other.
+    - source: Section 3
+      lean: EulerSphere.special_rearrangement_pure
+      module: EulerSphere.Pure
+      status: proved
+      note: The function z + W and the pure harmonic 2(x₁² − x₂²) have the same area
+        distribution.
+    - source: Theorem 2.1
+      lean: EulerSphere.classification
+      module: EulerSphere.Classification
+      status: proved
+      note: >-
+        For fixed nonzero α two waves have equal laws precisely in the same polar orbit
+        or in opposite exceptional orbits.
+    - source: Theorem 2.1
+      lean: EulerSphere.conjecture_holds_otherwise
+      module: EulerSphere.Classification
+      status: proved
+      note: >-
+        Away from both exceptional orbits, equimeasurability in the affine family is
+        equivalent to polar congruence.
+    - source: Theorem 2.1, Sections 4–5
+      lean: EulerSphere.nine_moments_suffice
+      module: EulerSphere.Classification
+      status: proved
+      note: >-
+        For fixed nonzero α agreement of area moments of orders 2 through 9 implies
+        the alternatives in the classification.
+    - source: Theorem 2.1
+      lean: EulerSphere.exceptional_fibre
+      module: EulerSphere.Sharp
+      status: proved
+      note: >-
+        Each wave with the law of α(z + W) belongs to one of the two exceptional polar
+        orbits, and conversely.
+    - source: Theorem 2.1
+      lean: EulerSphere.exceptional_orbits_disjoint
+      module: EulerSphere.Sharp
+      status: proved
+      note: The two exceptional polar orbits for nonzero α have no common element.
+    - source: Theorem 2.1, Section 5
+      lean: EulerSphere.eight_moments_do_not_suffice
+      module: EulerSphere.Sharp
+      status: proved
+      note: At α = 1 two explicit waves agree through order eight and differ at order
+        nine.
+    - source: Section 6
+      lean: EulerSphere.Steady.scalar_identity
+      module: EulerSphere.Steady
+      status: proved
+      note: >-
+        For every real ω and s the polynomial absolute vorticity of the displayed streamfunction
+        is −6 times the streamfunction.
+    - source: Section 6
+      lean: EulerSphere.Steady.stationary
+      module: EulerSphere.Steady
+      status: proved
+      note: The polynomial transport of absolute vorticity vanishes for all ω and s.
+    - source: Section 6
+      lean: EulerSphere.Steady.stream_value
+      module: EulerSphere.Steady
+      status: proved
+      note: On the unit sphere the streamfunction is −ω(z + sW)/2.
+    - source: Section 6
+      lean: EulerSphere.Steady.vort_value
+      module: EulerSphere.Steady
+      status: proved
+      note: On the unit sphere the absolute vorticity is 3ω(z + sW).
+    - source: Section 6
+      lean: EulerSphere.Steady.antipodal_velocity
+      module: EulerSphere.Steady
+      status: proved
+      note: >-
+        For s = ±1 the two velocity fields are related by central inversion and the
+        corresponding vector transformation.
+    - source: Section 6
+      lean: EulerSphere.Steady.energy_eq
+      module: EulerSphere.Steady
+      status: proved
+      note: The stationary pair has equal kinetic energies.
+    - source: Section 6
+      lean: EulerSphere.Steady.modes_eq
+      module: EulerSphere.Steady
+      status: proved
+      note: The three degree-one spherical moments of the two absolute vorticities agree.
+    - source: Section 6
+      lean: EulerSphere.Steady.identical_laws
+      module: EulerSphere.Steady
+      status: proved
+      note: The pushforwards of area by the two absolute vorticities coincide.
+    - source: Section 6
+      lean: EulerSphere.Steady.casimirs
+      module: EulerSphere.Steady
+      status: proved
+      note: >-
+        The integrals of every measurable real function of the two absolute vorticities
+        agree, with Lean’s Bochner integral convention.
+    - source: Section 6
+      lean: EulerSphere.Steady.scalar_separation
+      module: EulerSphere.Steady
+      status: proved
+      note: >-
+        For nonzero ω neither the streamfunctions nor the two absolute vorticities are
+        related by unsigned orthogonal composition.
+    - source: Section 1
+      lean: EulerSphere.signed_involution
+      module: EulerSphere.Mirror
+      status: proved
+      note: Signed reflection S applied twice fixes every scalar function.
+    - source: Section 1
+      lean: EulerSphere.signed_wave
+      module: EulerSphere.Mirror
+      status: proved
+      note: The signed reflection fixes α and transforms (a,b,c,d,e) to (−a,b,c,−d,−e).
+    - source: Sections 1–2
+      lean: EulerSphere.signed_special
+      module: EulerSphere.Mirror
+      status: proved
+      note: The signed reflection interchanges αz + tW and αz − tW for all real α and
+        t.
+    - source: Theorem 1.1
+      lean: EulerSphere.signed_law
+      module: EulerSphere.Mirror
+      status: proved
+      note: >-
+        For a continuous function, signed reflection preserves the area distribution
+        exactly when the distribution is symmetric about zero.
+    - source: Theorem 1.1
+      lean: EulerSphere.signed_classification
+      module: EulerSphere.Mirror
+      status: proved
+      note: >-
+        For fixed nonzero α the rearrangements in the affine family form the polar orbit
+        and, precisely for a symmetric law, also its signed mirror orbit. The two orbits
+        may coincide.
+    - source: Section 1
+      lean: EulerSphere.mirror_obstruction
+      module: EulerSphere.Mirror
+      status: proved
+      note: The wave z + 3z² − 1 has a different law from its signed mirror.
+    - source: Section 6
+      lean: EulerSphere.Steady.mirror_scalars
+      module: EulerSphere.Mirror
+      status: proved
+      note: For every ω and s the signed equatorial reflection takes both scalar fields
+        for s to those for −s.
+    - source: Section 6
+      lean: EulerSphere.Steady.mirror_velocity
+      module: EulerSphere.Mirror
+      status: proved
+      note: For every ω and s, v₋ₛ(x) = R vₛ(Rx) componentwise, where R reverses the
+        third coordinate.

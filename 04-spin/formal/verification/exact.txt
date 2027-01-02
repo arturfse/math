@@ -1,0 +1,52 @@
+c = 1 threshold = 20 signs and factorization at 7 verified modulo 13
+c = 2 threshold = 15 signs and factorization at 7 verified modulo 17
+N=17 t=6 r=0  value=-88621459/75277620
+N=17 t=6 r=2  value=-1394476013/1279719540
+N=17 t=6 r=4  value=-220736549/232676280
+N=17 t=6 r=6  value=-187660919/232676280
+N=17 t=6 r=8  value=-3450587/4011660
+N=17 t=6 r=10  value=-5441689/5794620
+N=17 t=6 r=12  value=-9126651/8498776
+N=17 t=6 r=14  value=-2865/2584
+N=17 t=6 r=16  value=-168880/969
+Maximum = -187660919/232676280
+N=21 t=7 r=0  value=-5911292131/6564120420
+N=21 t=7 r=2  value=-45179975993/45948842940
+N=21 t=7 r=4  value=-1292856153/1392389180
+N=21 t=7 r=6  value=-2239208113/2035030340
+N=21 t=7 r=8  value=-221776957/259289580
+N=21 t=7 r=10  value=-40896597887/447180580
+N=21 t=7 r=12  value=-972337603/935013940
+N=21 t=7 r=14  value=-2092083553/1848483780
+N=21 t=7 r=16  value=-516073153/446185740
+N=21 t=7 r=18  value=-823709/672980
+N=21 t=7 r=20  value=-94/161
+Maximum = -94/161
+N=26 t=8 r=0  value=-21685411566839/23615168235624
+N=26 t=8 r=2  value=-162920354076985/153498593531556
+N=26 t=8 r=4  value=-101131525558571/90293290312680
+N=26 t=8 r=6  value=-134505317182/124029244935
+N=26 t=8 r=8  value=-2033925629653/1699464547620
+N=26 t=8 r=10  value=-540771830163337/11046519559530
+N=26 t=8 r=12  value=-11631055885/14679760212
+N=26 t=8 r=14  value=-260799568/240990435
+N=26 t=8 r=16  value=-102509701069/95239419912
+N=26 t=8 r=18  value=-160458478927/109396630980
+N=26 t=8 r=20  value=-97316989/96768360
+N=26 t=8 r=22  value=-63223988/84672315
+N=26 t=8 r=24  value=-97457/237510
+N=26 t=8 r=26  value=-6217/9
+Maximum = -97457/237510
+All 34 strict inequalities and every Racah coefficient agree.
+N=10: nine tensor norms, spin flip, Casimir and projection scalings agree.
+N=10: subtract sum b_k a_k with b_1,...,b_4 = -661694/325 34826/25 -17413/25 60049/195
+N=10: -4414/845 + (-7172/169) w_10 < 0, all six columns checked.
+N=11: nine tensor norms, spin flip, Casimir and projection scalings agree.
+N=11: subtract sum b_k a_k with b_1,...,b_4 = -77760/1001 388800/7007 -233280/7007 207360/7007
+N=11: -618/1183 + (-3672/1001) w_10 < 0, all six columns checked.
+Small-spin diagonal moments, ladder factors and the 16-point design checks agree.
+N=10: all columns agree with both Okada transforms.
+N=11: all columns agree with both Okada transforms.
+N=17: all columns agree with both Okada transforms.
+N=21: all columns agree with both Okada transforms.
+N=26: all columns agree with both Okada transforms.

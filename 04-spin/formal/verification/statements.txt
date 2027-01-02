@@ -1,0 +1,134 @@
+spin_bound : ∀ (N t : ℕ),
+  1 ≤ N →
+    1 ≤ t →
+      ∀ (Jx Jy Jz Jp : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ),
+        (Jz = Matrix.diagonal fun a => ↑↑a - ↑N / 2) →
+          (Jp = Matrix.of fun a b => if ↑a = ↑b + 1 then ↑√(↑↑a * (↑N - ↑↑b)) else 0) →
+            Jx = (1 / 2) • (Jp + Jp.conjTranspose) →
+              Jy = (-Complex.I / 2) • (Jp - Jp.conjTranspose) →
+                ∀ (ψ : Fin (N + 1) → ℂ),
+                  ψ ≠ 0 →
+                    (∀ k ∈ Finset.Icc 1 t,
+                        ∃ c,
+                          ∀ (x y z : ℝ),
+                            x ^ 2 + y ^ 2 + z ^ 2 = 1 → star ψ ⬝ᵥ ((↑x • Jx + ↑y • Jy + ↑z • Jz) ^ k).mulVec ψ = c) →
+                      (t + 2) ^ 2 / 4 ≤ N
+'spin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+spin_bound_attained_iff : ∀ (t : ℕ),
+  1 ≤ t →
+    ∀ (N : ℕ),
+      N = (t + 2) ^ 2 / 4 →
+        ∀ (Jx Jy Jz Jp : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ),
+          (Jz = Matrix.diagonal fun a => ↑↑a - ↑N / 2) →
+            (Jp = Matrix.of fun a b => if ↑a = ↑b + 1 then ↑√(↑↑a * (↑N - ↑↑b)) else 0) →
+              Jx = (1 / 2) • (Jp + Jp.conjTranspose) →
+                Jy = (-Complex.I / 2) • (Jp - Jp.conjTranspose) →
+                  ((∃ ψ,
+                      ψ ≠ 0 ∧
+                        ∀ k ∈ Finset.Icc 1 t,
+                          ∃ c,
+                            ∀ (x y z : ℝ),
+                              x ^ 2 + y ^ 2 + z ^ 2 = 1 → star ψ ⬝ᵥ ((↑x • Jx + ↑y • Jy + ↑z • Jz) ^ k).mulVec ψ = c) ↔
+                    t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 5)
+'spin_bound_attained_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+spin_tight_state : ∀ (t : ℕ),
+  1 ≤ t →
+    ∀ (N : ℕ),
+      N = (t + 2) ^ 2 / 4 →
+        ∀ (Jx Jy Jz Jp : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ),
+          (Jz = Matrix.diagonal fun a => ↑↑a - ↑N / 2) →
+            (Jp = Matrix.of fun a b => if ↑a = ↑b + 1 then ↑√(↑↑a * (↑N - ↑↑b)) else 0) →
+              Jx = (1 / 2) • (Jp + Jp.conjTranspose) →
+                Jy = (-Complex.I / 2) • (Jp - Jp.conjTranspose) →
+                  ∀ (ψ : Fin (N + 1) → ℂ),
+                    ψ ≠ 0 →
+                      (∀ k ∈ Finset.Icc 1 t,
+                          ∃ c,
+                            ∀ (x y z : ℝ),
+                              x ^ 2 + y ^ 2 + z ^ 2 = 1 → star ψ ⬝ᵥ ((↑x • Jx + ↑y • Jy + ↑z • Jz) ^ k).mulVec ψ = c) →
+                        ∃ c α β,
+                          c ≠ 0 ∧
+                            α * star α + β * star β = 1 ∧
+                              ∃ u w,
+                                u = Polynomial.C α * Polynomial.X + Polynomial.C β ∧
+                                  w = Polynomial.C (star α) - Polynomial.C (star β) * Polynomial.X ∧
+                                    ∀ (i : Fin (N + 1)),
+                                      ψ i =
+                                        c * ↑√↑((↑i).factorial * (N - ↑i).factorial) *
+                                          (if t = 1 then u * w
+                                              else
+                                                if t = 2 then Polynomial.C (2 * ↑√2) * u * w ^ 3 + u ^ 4
+                                                else
+                                                  if t = 3 then u * w ^ 5 - u ^ 5 * w
+                                                  else u * w ^ 11 + 11 * u ^ 6 * w ^ 6 - u ^ 11 * w).coeff
+                                            ↑i
+'spin_tight_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+spin_order_half : ∀ (t : ℕ),
+  1 ≤ t →
+    ∀ (N : ℕ),
+      N = 2 * t →
+        ∀ (Jx Jy Jz Jp : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ),
+          (Jz = Matrix.diagonal fun a => ↑↑a - ↑N / 2) →
+            (Jp = Matrix.of fun a b => if ↑a = ↑b + 1 then ↑√(↑↑a * (↑N - ↑↑b)) else 0) →
+              Jx = (1 / 2) • (Jp + Jp.conjTranspose) →
+                Jy = (-Complex.I / 2) • (Jp - Jp.conjTranspose) →
+                  ((∃ ψ,
+                      ψ ≠ 0 ∧
+                        ∀ k ∈ Finset.Icc 1 t,
+                          ∃ c,
+                            ∀ (x y z : ℝ),
+                              x ^ 2 + y ^ 2 + z ^ 2 = 1 → star ψ ⬝ᵥ ((↑x • Jx + ↑y • Jy + ↑z • Jz) ^ k).mulVec ψ = c) ↔
+                    t = 1 ∨ t = 2 ∨ t = 3)
+'spin_order_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+spin_relations : ∀ (N : ℕ) (Jz Jp : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ),
+  (Jz = Matrix.diagonal fun a => ↑↑a - ↑N / 2) →
+    (Jp = Matrix.of fun a b => if ↑a = ↑b + 1 then ↑√(↑↑a * (↑N - ↑↑b)) else 0) →
+      Jz * Jp - Jp * Jz = Jp ∧ Jp * Jp.conjTranspose - Jp.conjTranspose * Jp = 2 • Jz
+'spin_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+spin_order_limit : ∀ (N t : ℕ),
+  1 ≤ N →
+    1 ≤ t →
+      ∀ (Jx Jy Jz Jp : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ),
+        (Jz = Matrix.diagonal fun a => ↑↑a - ↑N / 2) →
+          (Jp = Matrix.of fun a b => if ↑a = ↑b + 1 then ↑√(↑↑a * (↑N - ↑↑b)) else 0) →
+            Jx = (1 / 2) • (Jp + Jp.conjTranspose) →
+              Jy = (-Complex.I / 2) • (Jp - Jp.conjTranspose) →
+                ∀ (ψ : Fin (N + 1) → ℂ),
+                  ψ ≠ 0 →
+                    (∀ k ∈ Finset.Icc 1 t,
+                        ∃ c,
+                          ∀ (x y z : ℝ),
+                            x ^ 2 + y ^ 2 + z ^ 2 = 1 → star ψ ⬝ᵥ ((↑x • Jx + ↑y • Jy + ↑z • Jz) ^ k).mulVec ψ = c) →
+                      ↑t ≤ √(4 * ↑N + 1) - 2
+'spin_order_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+spin_floor : ∀ (N t : ℕ),
+  N = 2 * t + 1 →
+    1 ≤ t →
+      ∀ (Jx Jy Jz Jp : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ),
+        (Jz = Matrix.diagonal fun a => ↑↑a - ↑N / 2) →
+          (Jp = Matrix.of fun a b => if ↑a = ↑b + 1 then ↑√(↑↑a * (↑N - ↑↑b)) else 0) →
+            Jx = (1 / 2) • (Jp + Jp.conjTranspose) →
+              Jy = (-Complex.I / 2) • (Jp - Jp.conjTranspose) →
+                ∀ (ψ : Fin (N + 1) → ℂ),
+                  ψ ≠ 0 →
+                    (∀ k ∈ Finset.Icc 1 t,
+                        ∃ c,
+                          ∀ (x y z : ℝ),
+                            x ^ 2 + y ^ 2 + z ^ 2 = 1 → star ψ ⬝ᵥ ((↑x • Jx + ↑y • Jy + ↑z • Jz) ^ k).mulVec ψ = c) →
+                      t ≤ 3
+'spin_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+spin_eight_max : ∀ (N t : ℕ),
+  N = 16 →
+    ∀ (Jx Jy Jz Jp : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ),
+      (Jz = Matrix.diagonal fun a => ↑↑a - ↑N / 2) →
+        (Jp = Matrix.of fun a b => if ↑a = ↑b + 1 then ↑√(↑↑a * (↑N - ↑↑b)) else 0) →
+          Jx = (1 / 2) • (Jp + Jp.conjTranspose) →
+            Jy = (-Complex.I / 2) • (Jp - Jp.conjTranspose) →
+              ((∃ ψ,
+                  ψ ≠ 0 ∧
+                    ∀ k ∈ Finset.Icc 1 t,
+                      ∃ c,
+                        ∀ (x y z : ℝ),
+                          x ^ 2 + y ^ 2 + z ^ 2 = 1 → star ψ ⬝ᵥ ((↑x • Jx + ↑y • Jy + ↑z • Jz) ^ k).mulVec ψ = c) ↔
+                t ≤ 5)
+'spin_eight_max' depends on axioms: [propext, Classical.choice, Quot.sound]

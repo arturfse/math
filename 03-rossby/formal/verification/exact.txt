@@ -1,0 +1,22 @@
+2 False
+3 True
+  H1 = -9/2*z^3 - 15/2*z^2 - 3*z*c + 1/2*z - 5*c - 9/2
+  K1 = -3/2*z^2 - 1*c + 3/2
+  H0 = -3/2*z - 3/2
+  K0 = -1/2
+  check: True True True
+1 None
+2 {'H1': '8*z', 'K1': '-4*c', 'K0': '-1'}
+M3: 0
+M5: 32/231*p*d - 16/21*d    <- factor (p-11/2)*d
+M7 at p=11/2: -256/429*s*d + 256/429*d    <- factor (s-1)*d
+M6 at p=11/2,s=1: 128/1001*q*d - 160/231*r*d - 2048/3003*d^2
+M8 at p=11/2,s=1: 19456/21879*q*d - 256/39*r*d - 40960/7293*d^2
+M6: d*(128/1001 K + -2048/3003 T) ok: True
+M8: d*(19456/21879 K + -40960/7293 T) ok: True
+M9 on q=-21r/4, p=11/2, s=1: 32768/46189*r^3 - 32768/46189*r
+M11 same line: 786432/96577*r^3 - 786432/96577*r
+M9 = 1792/138567*p^3*q + 448/2431*p^3*r + 384/2431*p^2*q + 96/143*p^2*r + 1024/2431*p*q*s + 256/143*p*r*s + 4096/1247103*q^3 + 1024/7293*q^2*r + 256/429*q*r^2 + 64/143*r^3 + 64/143*p*q + 144/143*p*r + 512/429*q*s + 384/143*r*s + 224/429*q + 8/11*r
+True
+All moment differences and closed even moments through degree 18 agree exactly.
+Signed reflection verified through order nine. Zonal third moments are 44/35 and -44/35.

@@ -1,0 +1,525 @@
+% Manuscript and figures: CC BY 4.0. Standalone pdfLaTeX source. Run three passes with shell escape disabled.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=25mm,outer=25mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,xcolor,fancyhdr,tikz,array}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{20,57,79}
+\definecolor{link}{RGB}{12,82,104}
+\definecolor{warm}{RGB}{162,67,25}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Equatorial reflection and rearrangements of degree-two Rossby–Haurwitz waves},pdfauthor={},pdfsubject={Orbital classification from absolute vorticity distributions}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Degree-two Rossby--Haurwitz waves}
+\fancyhead[R]{\small\itshape Rearrangement classes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1.6pt}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}}{}#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\divs}{\operatorname{div}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Equatorial reflection and rearrangements\\[3pt] of degree-two Rossby--Haurwitz waves\par}
+\end{center}
+\begin{abstract}
+For each nonzero $\alpha$, the rearrangement conjecture in Remark 6.3
+of Cao, Wang and Zuo fails for exactly one pair of polar orbits of
+degree-two Rossby–Haurwitz waves. Their representatives are mirror
+images of each other. Reflection $R$ across the equator acts on
+absolute vorticity by $Sf=-f\circ R$. The conjecture allows only
+unsigned composition by orthogonal maps fixing both poles. For a fixed linear
+term $\alpha z$, these maps and $S$ relate every pair of states with
+the same distribution. The signed step preserves a distribution
+exactly when it is symmetric about zero. Moments through order nine
+suffice for the classification, and order eight does not.
+\end{abstract}
+
+\sect{The missing reflection}
+
+Let $x=(x_1,x_2,z)\in S^2$ and let $\EE_2$ denote the real spherical
+harmonics of degree two. For fixed $\alpha\ne0$ consider the absolute
+vorticities $f\in\mathcal A_\alpha=\alpha z+\EE_2$.
+The known equatorial symmetry of the rotating Euler equation
+\cite[\S3.2]{bp}, \cite[Theorem 1]{cp} acts as
+\begin{equation}\label{signed}
+ Rx=(x_1,x_2,-z),\qquad (Sf)(x)=-f(Rx).
+\end{equation}
+The sign matters. The mirror image has the reflected velocity field
+and the sign-reversed reflected vorticity. The polar orbit
+in \cite[(2.13)--(2.16)]{cwz} is defined by ordinary composition,
+\[
+ \HH_f=\{f\circ L:L\in\OO(3),\ Le_3=e_3\}.
+\]
+The allowed $L$ include meridional reflections and fix both poles.
+With $\sigma$ denoting surface area, write
+\[
+ \RR_f=\{g:\sigma\{g>u\}=\sigma\{f>u\}\text{ for every }u\in\R\}
+\]
+for the measurable rearrangements of $f$. Cao, Wang and Zuo
+\cite[Remark 6.3]{cwz} conjecture $\RR_f\cap\mathcal A_\alpha=\HH_f$
+for $f=\alpha z+Y$ with $Y\ne0$. The exact replacement is as follows.
+
+\begin{theorem}[Signed classification]\label{signedthm}
+For every $f\in\mathcal A_\alpha$ with $\alpha\ne0$,
+\begin{equation}\label{eqsigned}
+ \RR_f\cap\mathcal A_\alpha=
+ \begin{cases}
+  \HH_f\cup\HH_{Sf} & -f\in\RR_f,\\
+  \HH_f & -f\notin\RR_f.
+ \end{cases}
+\end{equation}
+\end{theorem}
+Set
+\begin{equation}\label{W}
+ W=\tfrac12(3z^2-1)+\sqrt2\,(x_1^2-x_2^2),\qquad F_\pm=z\pm W .
+\end{equation}
+For each nonzero $\alpha$ the original equality fails for exactly
+one pair of orbits, those of $\alpha F_+$ and $\alpha F_-$. They
+are mirror images of each other. Theorem~\ref{main} gives the details.
+
+Without symmetry of the distribution, the enlarged orbit is too
+large. For example $f=z+3z^2-1$ has third moment $44/35$ under
+$\dd z/2$. The third moment of $Sf$ is $-44/35$.
+
+\newpage
+\sect{Exactly when a second orbit occurs}
+
+In latitude and longitude $(\theta,\varphi)$ we have $z=\sin\theta$.
+The polar action takes $\varphi$ to $\pm\varphi+\beta$ while preserving
+$\theta$. It commutes with $S$ since every $L$ fixing $e_3$ leaves
+$e_3^\perp$ invariant. Moreover $S(Sf)=f$ and $S$ preserves $\mathcal A_\alpha$.
+Indeed, writing the harmonic $Y$ in the coordinates of \cite[(6.1)]{cwz},
+\[
+ Y=a(3z^2-1)+2bx_1z+2cx_2z+d(x_1^2-x_2^2)+2ex_1x_2 ,
+\]
+the signed reflection fixes the term $\alpha z$ and acts on the
+remaining coefficients by
+\[
+ (a,b,c,d,e)\longmapsto(-a,b,c,-d,-e).
+\]
+In particular the enlarged orbit of $f$ is exactly $\HH_f\cup\HH_{Sf}$.
+For the pair in \eqref{W}, $W\circ R=W$, so $F_-=SF_+$ exactly. A half-turn $Q$ around
+the polar axis also fixes $W$, and $QR=-I$. Consequently
+\begin{equation}\label{twoways}
+ F_-(x)=-F_+(Rx)=-F_+(-x).
+\end{equation}
+The first identity requires no compensating rotation. Either identity
+relates the two laws by a sign. Their equality requires a further fact,
+the symmetry of the law of $F_+$, proved in Section~3. The known
+symmetry of the equation explains how to pass between the two
+profiles. The remaining issue is to exclude all other pairs of
+distinct polar orbits with the same law.
+
+\begin{theorem}\label{main}
+Fix $\alpha\ne0$ and $f\in\mathcal A_\alpha$. With $U_\pm=\HH_{\alpha F_\pm}$,
+\[
+ \RR_f\cap\mathcal A_\alpha=
+ \begin{cases}
+ U_+\mathbin{\dot\cup}U_- & f\in U_+\cup U_-,\\
+ \HH_f & \text{otherwise}.
+ \end{cases}
+\]
+No element of $\OO(3)$ takes $F_+$ to $F_-$ by unsigned composition.
+For two states in this affine space equality of the moments of orders
+$2,\ldots,9$ is equivalent to equality of distributions. Equality through
+order eight is insufficient.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{signedthm} from Theorem~\ref{main}]
+The involution $S$ exchanges $U_+$ and $U_-$ by \eqref{twoways} and
+commutation with polar maps. Every rearrangement in the affine family
+therefore belongs to $\HH_f\cup\HH_{Sf}$. Since $R$ preserves area,
+$Sf$ has the law of $-f$. The whole second orbit qualifies precisely
+when this law equals that of $f$. This proves \eqref{eqsigned}.
+\end{proof}
+
+\noindent\textbf{Relation to stability.}
+The counterexample concerns the stronger conjecture in
+\cite[Remark 6.3]{cwz}. The orbital stability theorem
+\cite[Theorem 2.1]{cwz} is unaffected.
+Constantin and Germain \cite{cg} identified degree-two waves as a limiting
+case for rigidity and stability. Cao, Wang and Zuo \cite[Proposition 6.2]{cwz}
+use moments of orders two through seven to obtain isolation. The two
+orbits here are disjoint compact sets, hence remain separated in each
+$L^p$ metric. This is consistent with that isolation and the quantitative
+local estimates of Delgadino and Melzi \cite{dm}. It gives no trajectory
+joining the representatives. For $\alpha=0$ the full orthogonal orbit
+is described in \cite[\S7]{cwz}. The structure of
+$(\zeta+\EE_2)\cap\RR_\zeta$ for general $\zeta$, raised in
+\cite[Remark 2.4]{cw}, remains outside our argument.
+
+\newpage
+\sect{A distribution shared by two orbits}
+For the classification we divide by $\alpha$. Equality of the pushforwards
+of $\sigma$ is preserved in both directions even when $\alpha<0$.
+Write $\av{h}=(4\pi)^{-1}\int h\dd\sigma$, $c=\sqrt2(x_1^2-x_2^2)$
+and $F=F_+$. All gradients and divergences in this section are intrinsic.
+\begin{lemma}\label{rec}
+For $m\ge2$,
+\begin{equation}\label{eqrec}
+ (4m^2-1)\av{F^m}=16(m-1)^2\av{F^{m-2}}.
+\end{equation}
+The same identity holds for $G=2(x_1^2-x_2^2)$.
+\end{lemma}
+\begin{proof}
+Projecting ambient gradients to the tangent plane gives
+\[
+ |\nabla z|^2=1-z^2,\quad \nabla z\cdot\nabla c=-2zc,\quad
+ |\nabla c|^2=8(1-z^2)-4c^2.
+\]
+Also $\Delta z=-2z$ and $\Delta c=-6c$. Define $V_i=H_i\nabla z+K_i\nabla c$ by
+\begin{align*}
+ H_1&=-\tfrac92 z^3-\tfrac{15}2 z^2-3zc+\tfrac12z-5c-\tfrac92,
+ & K_1&=\tfrac32(1-z^2)-c,\\
+ H_0&=-\tfrac32(1+z), & K_0&=-\tfrac12 .
+\end{align*}
+The chain rule now gives three polynomial identities,
+\begin{equation}\label{cert}
+ \begin{aligned}
+ \nabla F\cdot V_1&=4F(F^2-4),\\
+ \divs V_1+\nabla F\cdot V_0&=12F^2-16,\qquad
+ \divs V_0=3F.
+ \end{aligned}
+\end{equation}
+For example, the last expression expands to
+$-\tfrac32(1-z^2)+3z(1+z)+3c$.
+Taking the divergence of $F^{m-1}V_0+(m-1)F^{m-2}V_1$ yields
+\[
+ 3F^m+(m-1)F^{m-2}(12F^2-16)
+       +4(m-1)(m-2)F^{m-2}(F^2-4).
+\]
+Its integral vanishes, proving \eqref{eqrec}. For $G=2d$, $d=x_1^2-x_2^2$,
+use $V_1=8z\nabla z-4d\nabla d$ and $V_0=-\nabla d$.
+Substitution gives \eqref{cert} with $F$ replaced by $G$.
+\end{proof}
+
+All three functions $F_+,F_-,G$ have mean zero. The recurrence forces all
+odd moments of $F_+$ and $G$ to vanish and gives identical even moments.
+By \eqref{twoways}, these conclusions hold for $F_-$ as well.
+All three laws have a common compact containing their supports, so polynomial
+approximation of continuous functions gives equality of the laws.
+
+As a check, iteration yields the common even moments
+\[
+ \av{F^{2k}}=\frac{16^k((2k)!)^2\binom{2k}{k}}{(4k+1)!}\qquad(k\ge0).
+\]
+The ratio of consecutive terms is $16(2k-1)^2/(16k^2-1)$.
+
+The level $2$ separates the orbits. Indeed,
+\[
+ 2-F_+=(1-z)\big[(\tfrac52-\sqrt2)+(\tfrac32-\sqrt2)z\big]+2\sqrt2\,x_2^2 .
+\]
+The bracket is at least one, so only the north pole attains $2$.
+In contrast, $F_-$ takes that value at both
+$(0,\pm\sqrt{12\sqrt2-16},3-2\sqrt2)$.
+An orthogonal map cannot identify two distinct points.
+Thus the original unsigned conjecture fails.
+
+\newpage
+\sect{Computing the moments in four variables}
+Write $f=z+x^{\mathsf T}Ax$, where $A$ is symmetric and trace free.
+In the coordinates of \cite[(6.1)]{cwz} the matrix and four invariants are
+\begin{equation}\label{mat}
+ A=\begin{pmatrix}-a+d&e&b\\e&-a-d&c\\b&c&2a\end{pmatrix},
+ \quad
+ \begin{aligned}
+ p&=\tr A^2,& q&=\tr A^3,\\
+ r&=e_3^{\mathsf T}Ae_3,&s&=e_3^{\mathsf T}A^2e_3.
+ \end{aligned}
+\end{equation}
+Here $c$ is once again a coefficient. Put
+$D(u)=1-pu^2/2-qu^3/3$ and $B(u)=1+ru+(s-p/2)u^2$.
+We record a compact coefficient formula to make the elimination reproducible.
+
+\begin{lemma}\label{mom}
+For $m\ge0$, the normalized moment $M_m=\av{f^m}$ is
+\begin{equation}\label{coef}
+ M_m=2^m m!\sum_{j=0}^{\lfloor m/2\rfloor}
+ \frac{[u^{m-2j}]\, B(u)^j D(u)^{-j-1/2}}
+      {8^j j!\,(2m-2j+1)!!}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a standard Gaussian $Z$ in $\R^3$, completing the square gives, near the origin,
+\[
+ \mathbb E\exp\{u Z^{\mathsf T}AZ/2+v Z_3\}
+   =D(u)^{-1/2}\exp\!\left(\frac{v^2 B(u)}{2D(u)}\right).
+\]
+Indeed $\det(I-uA)=D(u)$, by the trace condition, and the $(3,3)$
+cofactor is $B(u)$. The direction $Z/|Z|$ is uniform and independent
+of the radius, whose moment of order $2h$ equals $(2h+1)!!$.
+In the binomial expansion of $f^m$, choose $2j$ linear factors.
+The resulting term has degree $2m-2j$ in $x$.
+Extract $[u^{m-2j}v^{2j}]$ in the Gaussian identity, multiply by
+$2^{m-2j}(m-2j)!(2j)!\binom m{2j}$, and divide by the radial moment.
+Odd numbers of linear factors integrate to zero by parity. This gives
+\eqref{coef}.
+\end{proof}
+
+In particular the first three informative moments are
+\begin{align}
+ M_2&=\tfrac13+\tfrac{2}{15}p,
+ &M_3&=\tfrac25r+\tfrac8{105}q,\label{first}\\
+ M_4&=\tfrac15+\tfrac4{35}p+\tfrac4{105}p^2+\tfrac{16}{35}s.
+ \nonumber
+\end{align}
+Only differences of the higher moments will be needed. One way to
+evaluate \eqref{coef} by hand is to replace $D^{-j-1/2}$ by
+\[
+ \sum_{k=0}^{\lfloor(m-2j)/2\rfloor}
+ \frac{(j+1/2)^{\overline k}}{k!}
+ \left(\tfrac p2u^2+\tfrac q3u^3\right)^k ,
+\]
+where $a^{\overline k}=a(a+1)\cdots(a+k-1)$ and the empty product is one.
+For example, to compute $M_3$ the
+$j=0$ term uses $[u^3]D^{-1/2}=q/6$, while the $j=1$ term uses
+$[u]BD^{-3/2}=r$. The formal proof independently computes the moments
+by integrating monomials after diagonalizing $A$.
+
+\newpage
+\sect{Elimination and the sharp cutoff}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let the primed state have the same moments through order nine.
+Equation \eqref{first} fixes $p'=p$, $s'=s$ and
+$q'-q=-21\delta/4$, where $\delta=r'-r$. If $\delta=0$, all four
+invariants agree. Otherwise write $\Delta_m=M'_m-M_m$.
+Successive substitution in \eqref{coef} gives
+\[
+ \Delta_5=\tfrac{32}{231}(p-11/2)\delta,\qquad
+ \left.\Delta_7\right|_{p=11/2}=-\tfrac{256}{429}(s-1)\delta .
+\]
+Thus $p=11/2$ and $s=1$. At these values, putting
+$K=q+21r/4$ and $T=r+r'$, we get
+\begin{align*}
+ \Delta_6/\delta&=\tfrac{128}{1001}K-\tfrac{2048}{3003}T,\\
+ \Delta_8/\delta&=\tfrac{19456}{21879}K-\tfrac{40960}{7293}T.
+\end{align*}
+The two rows impose $K=(16/3)T$ and $K=(120/19)T$, hence $K=T=0$.
+In particular $r'=-r\ne0$. Finally
+\begin{equation}\label{ninth}
+ M_9=\tfrac{32768}{46189}r(r^2-1),\qquad M'_9=-M_9,
+\end{equation}
+so $r=\pm1$.
+
+To pass to orbits, set $\gamma=b+\ii c$, $\eta=d+\ii e$ and
+$u=|\gamma|^2$, $v=|\eta|^2$, $w=\Re(\bar\eta\gamma^2)$.
+Multiplying out \eqref{mat} gives
+\[
+ r=2a,\quad s=4a^2+u,\quad p=6a^2+2u+2v,\quad
+ q=6a^3+3au+3w-6av .
+\]
+Thus the four invariants determine $a,u,v,w$, the orbit parameters
+of \cite[Lemma A.2]{cwz}. A rotation acts with weights one and two on
+$\gamma,\eta$ and reflection conjugates both. If $\gamma\ne0$, rotate
+it to be positive real. Then $|\eta|$ and $\Re\eta$ are known. The two
+choices for its imaginary part differ by reflection. When $\gamma=0$,
+rotate $\eta$ to be nonnegative real. This proves congruence when
+the invariants agree.
+
+In the other case $u=s-r^2=0$, $a=\pm1/2$, and $v=2$.
+The two representatives are precisely $F_+$ and $F_-$. Their laws
+agree by Lemma~\ref{rec}, while orthogonal substitutions preserve area.
+Each polar orbit stays in the affine space. These observations also
+prove the converse and the asserted disjoint union. The pointwise conclusion
+agrees with the formulation in $L^p$ for $1<p<\infty$ in \cite{cwz}.
+Every state considered here is continuous, and every nonempty open
+patch of the sphere has positive area. Hence almost-everywhere equality
+of two such states implies pointwise equality.
+
+For sharpness at $\alpha=1$ take the two coefficient tuples
+\[
+ (a,b,c,d,e)=(\pm\tfrac14,\tfrac{\sqrt3}2,0,\mp\tfrac14,\tfrac{\sqrt7}2).
+\]
+They have $p=11/2$, $s=1$, $r=\pm1/2$, $q=-21r/4$.
+All the preceding differences through order eight vanish. Formula
+\eqref{ninth} separates the laws. Multiplication by $\alpha$ preserves
+this example for any nonzero $\alpha$.
+\end{proof}
+
+
+\noindent\textbf{Which other laws are symmetric?}
+For $\alpha=1$ the matrix of $Sf$ is $-RAR$. This keeps $p,s$
+and reverses $q,r$. Outside the exceptional orbits the law is symmetric
+exactly when $q=r=0$. Indeed, if the law is symmetric, $Sf$ belongs to
+$\HH_f$ by Theorem~\ref{main}, so the two signed invariants vanish.
+Conversely their vanishing makes all four invariants agree, which
+implies polar congruence. For other nonzero $\alpha$ apply the same
+test to $f/\alpha$. Thus a symmetric law alone does not force two orbits.
+
+\newpage
+\sect{Reflection of the velocity field across the equator}
+
+The rotating Euler equation in vorticity form
+\cite[\S\S2.2--2.4]{cwz} uses a zero-mean stream function $P$,
+velocity $v=x\times\nabla P$ and absolute vorticity
+$\zeta=\Delta P+2\omega z$. Reflection across the equator acts by
+\begin{equation}\label{flow}
+ P^*(x)=-P(Rx),\qquad \zeta^*(x)=-\zeta(Rx),\qquad v^*(x)=R\,v(Rx).
+\end{equation}
+Indeed, the spherical Laplacian commutes with $R$ and $z\circ R=-z$.
+For any orthogonal $L$, $(Lu)\times(Lv)=(\det L)L(u\times v)$, giving
+the third identity. Thus $\partial_t\zeta^*+v^*\cdot\nabla\zeta^*$
+is the negative of the original transport expression composed with
+$R$. This is the symmetry $(t,\lambda,\mu,\psi)\mapsto(t,\lambda,-\mu,-\psi)$
+of \cite{bp,cp} with $\mu=z$. It preserves the rotation rate.
+
+\begin{cor}\label{steady}
+For $\omega\ne0$ take $P_\pm=-(\omega/2)F_\pm$. These steady flows
+are related by \eqref{flow}. They have equal kinetic energies, identical
+degree-one projections of absolute vorticity, and equal
+$\int\Phi(\zeta)\dd\sigma$ for every Borel $\Phi$ for which the
+integrals exist. Their scalar vorticities and stream functions lie
+in different $\OO(3)$-orbits under unsigned composition.
+\end{cor}
+\begin{proof}
+Since $\Delta z=-2z$ and $\Delta W=-6W$, we obtain
+$\zeta_\pm=3\omega F_\pm=-6P_\pm$, so $v_\pm\cdot\nabla\zeta_\pm=0$.
+Equation \eqref{twoways} gives $P_-=SP_+$ and
+$v_-(x)=R\,v_+(Rx)=-v_+(-x)$. Hence the integrals of $|v|^2/2$
+agree. Both degree-one projections are $3\omega z$. The scalar claims
+follow from Theorem~\ref{main}.
+\end{proof}
+No $L$ fixing $e_3$ pushes one velocity to the other. The pushed
+stream function is $(\det L)P_+\circ L^{-1}$ by the cross-product
+rule and zero mean. For $\det L=1$ the scalar obstruction applies,
+and for $\det L=-1$ the linear term would have the wrong sign.
+For arbitrary $\alpha\ne0$ the two profiles travel at speed
+$\alpha/3-\omega$ \cite[(2.27)]{cwz}. Their common azimuthal rotation
+commutes with $R$, so the mirror relation persists at each time.
+
+\begin{center}
+\begin{tikzpicture}[x=2.76cm,y=0.93cm, line join=round]
+\foreach \sg/\dx/\lab/\col in {1/0/{F_+}/ink,-1/2.65/{F_-}/warm}{
+\begin{scope}[shift={(\dx,0)}]
+\draw[gray!45] (-1,-2) rectangle (1,2);
+\fill[\col!10] plot[domain=-1:1,samples=60] (\x,{\x+\sg*(1.5*(\x)^2-.5)+sqrt(2)*(1-(\x)^2)})
+ -- plot[domain=1:-1,samples=60] (\x,{\x+\sg*(1.5*(\x)^2-.5)-sqrt(2)*(1-(\x)^2)}) -- cycle;
+\draw[gray!55] (-1,0) -- (1,0) (0,-2)--(0,2);
+\foreach \v in {-1,1}{\draw[\col,thick] plot[domain=-1:1,samples=65] (\x,{\x+\sg*(1.5*(\x)^2-.5)+\v*sqrt(2)*(1-(\x)^2)});}
+\foreach \t in {-1,0,1}\node[below,font=\footnotesize] at (\t,-2) {$\t$};
+\foreach \t in {-2,2}\node[left,font=\footnotesize] at (-1,\t) {$\t$};
+\node[above,font=\small,text=\col] at (0,2) {$\lab$};
+\node[below right,font=\small] at (1,-2) {$z$};
+\end{scope}}
+\fill[ink] (1,2) circle(1.7pt);
+\fill[warm] ({2.65+3-2*sqrt(2)},2) circle(1.7pt);
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+{\small\noindent\textbf{Figure 1.} The intervals of values at height $z$ transform by
+$(z,F)\mapsto(-z,-F)$. The level $2$ occurs at a pole for $F_+$, and
+at $z=3-2\sqrt2$ at two longitudes for $F_-$. The recurrence establishes
+equality of the area distributions.\par}
+
+With $D_{ij}=x_j\partial_i-x_i\partial_j$, expansion gives
+\[
+ \sum_{i<j}D_{ij}^2=|x|^2\Delta_{\R^3}-(x\cdot\nabla)^2-x\cdot\nabla,\qquad
+ \sum_{i<j}(D_{ij}P)^2=|x\times\nabla P|^2.
+\]
+The first operator is the spherical Laplacian by polar coordinates.
+Lean checks the stationary equation in this polynomial model. The integration
+lemmas adapt material from the coordinator's Gichev-GCD library.
+
+\newpage
+\sect{Scope and formal verification}
+\small
+The Lean 4.37.1 project uses Mathlib v4.37.1. The five coefficients in
+\eqref{mat} encode the harmonics of \cite[(6.1)]{cwz}. One predicate
+uses linear isometries fixing $e_3$, another compares spherical areas
+of strict superlevel sets at every real threshold. The signed reflection
+in \eqref{signed} is a separate operation.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}p{.63\linewidth}p{.325\linewidth}@{}}
+\toprule
+Claim or identification & Verification \\
+\midrule
+Exceptional pair, comparison with $G$, noncongruence & Lean and Comparator \\
+Classification, disjointness and cutoff nine & Lean and Comparator \\
+Signed classification, law criterion, obstruction and reflected scalar and velocity identities & Lean and Comparator \\
+Sharpness through order eight at $\alpha=1$ & Lean and Comparator \\
+Scaling the sharpness example to $\alpha\ne0$ & Paper \\
+Recurrence and moments through order nine & Lean, internal lemmas \\
+Closed moments, \eqref{coef} and the test $q=r=0$ & Paper \\
+Stationary polynomial identities, energy, first modes,
+laws, Casimirs and antipodal velocity & Lean and Comparator \\
+Geometric interpretation of the operators, general pushforward rule and time-dependent symmetry & Paper \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The audit allows only propositional extensionality, classical choice
+and quotient soundness. Comparator checks 28 statements against a separate
+Mathlib specification. It rejects a shifted level, a pole swap and the
+removal of the minus sign from \eqref{signed}. The checks used local
+exports on macOS without sandboxing.
+
+\subsection*{Reproduction}
+The separate verification package contains the Lean project, statements,
+logs and exact checks. From the project root run
+\mbox{\code{bash check.sh -{}-reports}} to inspect the saved reports
+and \mbox{\code{python3 -B exact/run.py}} for the rational calculations.
+ See the accompanying README for a fresh build.
+
+\paragraph{Methodology and contact.}
+AI assistants developed the proofs, wrote the manuscript and Lean code,
+and ran the checks. The coordinator selected the problem and has not
+verified the proofs. There has been no independent human review.
+
+\smallskip
+\noindent\emph{Project coordination and correspondence:} Artur Arslanov
+(\href{https://github.com/arturfse}{\texttt{github.com/arturfse}})
+
+\begin{thebibliography}{6}\footnotesize
+\setlength{\itemsep}{1pt}
+\bibitem{bp} A. Bihlo and R. O. Popovych.
+\emph{Lie symmetries and exact solutions of the barotropic vorticity equation}.
+\doi{10.1063/1.3269919}{J. Math. Phys. \textbf{50} (2009), 123102}. \arx{0902.4099v3}.
+\bibitem{cp} E. Dos Santos Cardoso-Bihlo and R. O. Popovych.
+\emph{Complete point symmetry group of the barotropic vorticity equation on a rotating sphere}.
+\doi{10.1007/s10665-012-9589-2}{J. Engrg. Math. \textbf{82} (2013), 31--38}. \arx{1206.6919v4}.
+\bibitem{cwz} D. Cao, G. Wang and B. Zuo.
+\emph{Stability of degree-2 Rossby--Haurwitz waves}.
+\doi{10.1007/s00205-026-02266-5}{Arch. Ration. Mech. Anal. \textbf{251} (2027), Art. 2}.
+Online 9 December 2026. All numbering refers to \arx{2305.03279v4}.
+\bibitem{cg} A. Constantin and P. Germain.
+\emph{Stratospheric planetary flows from the perspective of the Euler equation on a rotating sphere}.
+\doi{10.1007/s00205-022-01791-3}{Arch. Ration. Mech. Anal. \textbf{245} (2022), 587--644}.
+\bibitem{dm} M. G. Delgadino and L. Melzi.
+\emph{Quantitative stability of the Rossby--Haurwitz waves of degree two for the Euler equation on $S^2$}.
+\arx{2509.16156}.
+\bibitem{cw} D. Cao and G. Wang.
+\emph{On Arnold-type stability theorems for the Euler equation on a sphere}.
+\arx{2407.06752v2}.
+\end{thebibliography}
+\end{document}

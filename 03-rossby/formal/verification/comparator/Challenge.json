@@ -1,0 +1,77 @@
+{"version": "0.1.0",
+ "sandboxed": false,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "kernel_reports":
+  {"nanoda":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "lean4lean":
+   {"output":
+    {"proc":
+     {"stdout":
+      "[anonymous]:thmDecl EulerSphere.signs_8: lean4lean took 2535\n[anonymous]:thmDecl EulerSphere.signs_7: lean4lean took 1078\n[anonymous]:thmDecl EulerSphere.signs_9: lean4lean took 3546\nchecked 46910 declarations\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 46913 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-leche":
+   {"output":
+    {"proc":
+     {"stdout": "con-leche: accepted 46913 declarations (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 0.7s (index 0.0s), check 12.5s\ncon-leche: stats: check pool: 12.597s wall, 11 workers, 46913 records, busy 63.410s (45.7%); tail 7.929s after the last start, 11 busy then, 12.103s worker-time in it (13.8%)\n"}},
+    "judgement": "success"},
+   "Lean paranoid":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "export_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "config":
+  {"theorem_names":
+   ["EulerSphere.conjecture_false",
+    "EulerSphere.special_rearrangement",
+    "EulerSphere.special_not_congruent",
+    "EulerSphere.special_rearrangement_pure",
+    "EulerSphere.classification",
+    "EulerSphere.conjecture_holds_otherwise",
+    "EulerSphere.nine_moments_suffice",
+    "EulerSphere.exceptional_fibre",
+    "EulerSphere.exceptional_orbits_disjoint",
+    "EulerSphere.eight_moments_do_not_suffice",
+    "EulerSphere.Steady.scalar_identity",
+    "EulerSphere.Steady.stationary",
+    "EulerSphere.Steady.stream_value",
+    "EulerSphere.Steady.vort_value",
+    "EulerSphere.Steady.antipodal_velocity",
+    "EulerSphere.Steady.energy_eq",
+    "EulerSphere.Steady.modes_eq",
+    "EulerSphere.Steady.identical_laws",
+    "EulerSphere.Steady.casimirs",
+    "EulerSphere.Steady.scalar_separation",
+    "EulerSphere.signed_involution",
+    "EulerSphere.signed_wave",
+    "EulerSphere.signed_special",
+    "EulerSphere.signed_law",
+    "EulerSphere.signed_classification",
+    "EulerSphere.mirror_obstruction",
+    "EulerSphere.Steady.mirror_scalars",
+    "EulerSphere.Steady.mirror_velocity"],
+   "solution_module": "Solution",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "definition_names": [],
+   "challenge_module": "Challenge"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "accepted"}

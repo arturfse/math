@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EulerSphere.conjecture_false",
+    "EulerSphere.special_rearrangement",
+    "EulerSphere.special_not_congruent",
+    "EulerSphere.special_rearrangement_pure",
+    "EulerSphere.classification",
+    "EulerSphere.conjecture_holds_otherwise",
+    "EulerSphere.nine_moments_suffice",
+    "EulerSphere.exceptional_fibre",
+    "EulerSphere.exceptional_orbits_disjoint",
+    "EulerSphere.eight_moments_do_not_suffice",
+    "EulerSphere.Steady.scalar_identity",
+    "EulerSphere.Steady.stationary",
+    "EulerSphere.Steady.stream_value",
+    "EulerSphere.Steady.vort_value",
+    "EulerSphere.Steady.antipodal_velocity",
+    "EulerSphere.Steady.energy_eq",
+    "EulerSphere.Steady.modes_eq",
+    "EulerSphere.Steady.identical_laws",
+    "EulerSphere.Steady.casimirs",
+    "EulerSphere.Steady.scalar_separation",
+    "EulerSphere.signed_involution",
+    "EulerSphere.signed_wave",
+    "EulerSphere.signed_special",
+    "EulerSphere.signed_law",
+    "EulerSphere.signed_classification",
+    "EulerSphere.mirror_obstruction",
+    "EulerSphere.Steady.mirror_scalars",
+    "EulerSphere.Steady.mirror_velocity"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
