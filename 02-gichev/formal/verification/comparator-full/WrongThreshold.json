@@ -1,0 +1,28 @@
+{"version": "0.1.0",
+ "sandboxed": false,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "kernel_reports":
+  {"Lean default": {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+  "export_solution":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "export_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "config":
+  {"theorem_names": ["Conic.circles_iff"],
+   "solution_module": "FullSolution",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "definition_names": [],
+   "challenge_module": "WrongThreshold"},
+  "compare_statements":
+  {"output":
+   {"str":
+    {"string":
+     "Challenge and solution theorem statement do not match: 'Conic.circles_iff'"}},
+   "judgement": "failure"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "failure"}

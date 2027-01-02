@@ -1,0 +1,91 @@
+{"version": "0.1.0",
+ "sandboxed": false,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "kernel_reports":
+  {"nanoda":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "lean4lean":
+   {"output":
+    {"proc": {"stdout": "checked 62417 declarations\n", "stderr": ""}},
+    "judgement": "success"},
+   "con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 62420 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-leche":
+   {"output":
+    {"proc":
+     {"stdout": "con-leche: accepted 62420 declarations (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 0.9s (index 0.0s), check 6.1s\ncon-leche: stats: check pool: 6.129s wall, 11 workers, 62420 records, busy 67.157s (99.6%); tail 0.022s after the last start, 11 busy then, 0.054s worker-time in it (21.6%)\n"}},
+    "judgement": "success"},
+   "Lean paranoid":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "export_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "config":
+  {"theorem_names":
+   ["ForgetDB.Harmonics.Signed.Gichev.gichev_complete",
+    "ForgetDB.Harmonics.Signed.Gichev.sphere_gcd",
+    "ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_signature",
+    "ForgetDB.Harmonics.Signed.Gichev.sphere_coprime_count",
+    "ForgetDB.Harmonics.Signed.Gichev.winding_gcd",
+    "ForgetDB.Harmonics.Signed.Gichev.sphere_gcd_sharp",
+    "ForgetDB.Harmonics.Signed.Gichev.sharp_orders",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.shared_spectrum",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_restriction",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.separate_unique",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.all_planar_indices",
+    "Conic.not_circles",
+    "ForgetDB.Harmonics.Signed.Gichev.line_count",
+    "ForgetDB.Harmonics.Signed.Gichev.branches_order",
+    "ForgetDB.Harmonics.Signed.Gichev.sphere_minimum",
+    "ForgetDB.Harmonics.Signed.Gichev.signed_bound",
+    "ForgetDB.Harmonics.Signed.Gichev.ELK.elk_formula",
+    "ForgetDB.Harmonics.Signed.Gichev.ELK.moment_signature",
+    "ForgetDB.Harmonics.Signed.Gichev.two_zeros_iff",
+    "sphere_two_distinct",
+    "SplitRoots.sphere_table",
+    "Extremal.sphere_min",
+    "OddZero.odd_zero",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.crossing",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.Prescribe.all_intermediate",
+    "ForgetDB.Harmonics.Signed.Gichev.equality_signs",
+    "Conic.circles_iff",
+    "Conic.quintic_isolated",
+    "Conic.Five.necessary",
+    "Conic.Five.basis",
+    "Conic.Five.distinct",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.separated_sign",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.AngularMode.mode_spectrum",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.elliptic_jet_index",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.eigen_index",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_shared",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_separated",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.Surface.Chart.surface_polynomials",
+    "ForgetDB.Harmonics.Signed.Gichev.Projective.projective_gcd",
+    "ForgetDB.Harmonics.Signed.Gichev.Projective.one_iff",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.gcd_six_example",
+    "ForgetDB.Harmonics.Signed.Gichev.Spectrum.EllipticExample.two_indices",
+    "SplitRoots.Joint.full_list",
+    "SplitRoots.Joint.sphere_table_complex",
+    "Extremal.Cx.sphere_min_complex"],
+   "solution_module": "FullSolution",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "definition_names": [],
+   "challenge_module": "FullChallenge"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "accepted"}

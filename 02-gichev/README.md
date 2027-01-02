@@ -31,9 +31,17 @@ would assign 12 and Gichev's product would assign 216.
   union of circles. [An explicit quintic pair](formal/Gichev/Final/Conic.lean)
   realizes that degree.
 
-Section 6 records the scope of the Lean checks. The two global arguments
-share parts of the proof. Only twelve declarations have a separate
-[Comparator specification](formal/Challenge.lean).
+## Checking the statements
+
+All [45 declarations in the 23 rows of Section 6](STATEMENTS.md) now
+have a separate Comparator check. The [extended report](formal/verification/comparator-full/FullChallenge.json)
+covers the same proof sources as the paper. Its four negative controls
+test a tangent condition, the divisor criterion, the degree threshold
+and the minimum on the sphere. See the [reproduction guide](VERIFICATION.md).
+
+The [original specification](formal/Challenge.lean) for Palomar still
+selects twelve declarations. The paper describes that earlier check.
+The extended check is local. The two global proofs share several lemmas.
 
 ## Credits and reuse
 

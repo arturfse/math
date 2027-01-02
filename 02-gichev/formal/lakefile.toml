@@ -22,3 +22,12 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Audit"
+
+[[lean_lib]]
+name = "FullSolution"
+
+[[lean_lib]]
+name = "Reference"
+
+[[lean_lib]]
+name = "FullChallenge"
