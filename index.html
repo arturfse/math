@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Four theorems</title>
+<meta name="description" content="Interactive figures for four theorems: the susceptibility peak of the critical random graph, Gichev's conjecture on spherical harmonics, a sharp spin bound for pure anticoherent states, and the role of equatorial reflection in the Cao–Wang–Zuo conjecture.">
+<meta property="og:title" content="Four theorems">
+<meta property="og:description" content="Interactive figures for four theorems: the susceptibility peak of the critical random graph, Gichev's conjecture on spherical harmonics, a sharp spin bound for pure anticoherent states, and the role of equatorial reflection in the Cao–Wang–Zuo conjecture.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+<noscript><style>#home{display:none!important}.home .all,.panel{display:block!important}</style></noscript>
+</head>
+<body class="home">
+<main>
+<h1 class="sr">Four theorems</h1>
+<nav id="home" aria-label="Choose a theorem">
+ <a href="#susceptibility"><canvas aria-hidden="true"></canvas><b>Susceptibility peak</b><small>Random graphs</small></a>
+ <a href="#gichev"><canvas aria-hidden="true"></canvas><b>Gichev's conjecture</b><small>Spherical harmonics</small></a>
+ <a href="#anticoherent"><canvas aria-hidden="true"></canvas><b>Anticoherent spin states</b><small>Quantum mechanics</small></a>
+ <a href="#cao-wang-zuo"><canvas aria-hidden="true"></canvas><b><span class="nb">Cao–Wang–Zuo</span> conjecture</b><small>Fluid dynamics</small></a>
+</nav>
+<div class="discs" id="discs" aria-hidden="true">
+ <i id="halo"></i>
+ <canvas id="h1"></canvas>
+ <canvas id="h2"></canvas>
+ <canvas id="h3"></canvas>
+ <canvas id="h4"></canvas>
+</div>
+<div class="tabs" id="tabs" role="tablist" aria-label="Theorems">
+ <i id="mark" aria-hidden="true"></i>
+ <a role="tab" id="tab-susceptibility" href="#susceptibility" aria-controls="panel-susceptibility">Susceptibility peak</a>
+ <a role="tab" id="tab-gichev" href="#gichev" aria-controls="panel-gichev">Gichev's conjecture</a>
+ <a role="tab" id="tab-anticoherent" href="#anticoherent" aria-controls="panel-anticoherent">Anticoherent spin states</a>
+ <a role="tab" id="tab-cao-wang-zuo" href="#cao-wang-zuo" aria-controls="panel-cao-wang-zuo"><span><span class="nb">Cao–Wang–Zuo</span> conjecture</span></a>
+</div>
+
+<section class="panel" id="panel-susceptibility" role="tabpanel" aria-labelledby="tab-susceptibility" hidden>
+ <h2 class="sr">Susceptibility peak</h2>
+ <div class="claim">
+ <p>In the critical window of $G(n,p)$, let $f(\lambda)$ be the limiting rescaled susceptibility. Its relative growth rate $g=f'/f$ increases strictly to a single peak and decreases strictly afterwards.</p>
+ <p>$$\lambda_* = 1.008817680289224\ldots$$</p>
+ <nav class="papers" aria-label="Random graph resources"><a href="https://github.com/arturfse/math/blob/main/01-susceptibility-peak/paper.pdf">Paper (PDF)</a> <a href="https://github.com/arturfse/math/tree/main/01-susceptibility-peak/formal">Lean proofs</a> <a href="https://github.com/arturfse/math/blob/main/01-susceptibility-peak/VERIFICATION.md">Verification guide</a> <a href="https://hexagonmath.org/2701.00567v1">Hexagon</a></nav>
+ </div>
+ <div class="text intro">
+ <p>In $G(n,p)$ each pair of vertices is connected by an edge independently with probability $p$. Near $p=1/n$, small clusters start to merge. The slider changes $\lambda$ in $p=1/n+\lambda n^{-4/3}$, so a small change in $p$ can join two large clusters.</p>
+ <p>For a fixed vertex $v$, let $C(v)$ be its cluster. The susceptibility is the expected size of $C(v)$. Janson and Warnke proved that $n^{-1/3}\mathbb{E}|C(v)|$ tends to $f(\lambda)$ for each fixed $\lambda$. The graph shows one sample. The curves describe averages over random graphs.</p>
+ </div>
+ <figure>
+  <div class="net">
+   <canvas id="net" role="img" aria-label="A random graph with 1,000 vertices, largest cluster in red"></canvas>
+   <div>
+    <div class="stat num"><span><b id="nl"></b>edges</span><span><b id="nc"></b>vertices in the largest cluster</span><span><b id="ns"></b>mean cluster size of a vertex</span></div>
+    <svg id="grow" role="img" aria-label="Growth rate g against lambda. The red limiting curve has one maximum near lambda 1. The grey curve for 1,000 vertices is lower and peaks earlier."></svg>
+    <input id="lam" type="range" min="-3" max="3" step="0.02" value="1" aria-label="Lambda"><p class="sub hint">Drag to change ${\lambda}$, or <button class="go in" id="regrow">play</button></p>
+    <svg id="tip" role="img" aria-label="The red curve near its maximum at the chosen magnification. At full magnification the maximum lies at 1.0088, to the right of 1."></svg>
+    <input id="zoom" type="range" min="0" max="1" step="0.002" value="1" aria-label="Magnification"><p class="sub hint" style="margin-bottom:0">Drag to magnify the peak</p>
+   </div>
+  </div>
+  <figcaption class="fold">One sample with 1,000 vertices. The largest cluster is red. Raising $\lambda$ adds edges without removing any. The third number averages cluster size over the vertices of this sample. <span class="rest">Thicker branches support more vertices. The upper chart compares the limiting rate $g$ in red with the rate for $n=1000$ in grey. Both curves interpolate computed values. The lower chart magnifies the tiny gain over $g(1)$.</span><button class="more" data-fold aria-expanded="false"></button></figcaption>
+ </figure>
+ <div class="duo">
+  <div class="text">
+  <p>When does a small increase in edge probability give the biggest percentage increase in susceptibility? Nachmias and Peres suggested using this point to define a critical probability. Janson and Warnke asked if the limiting curve has a unique peak. Their numerical evidence placed it just to the right of $1$.</p>
+  <p>The peak is remarkably flat. It exceeds $g(1)$ by about $0.0000155044$, just one part in 73,000 of its height. The zoom control shows the gap. The proof gives the sign of $g'$ on both sides and shows that $g''(\lambda_*)<0$.</p>
+  <p>Analytic estimates settle both tails, $|\lambda|\ge3$. On $[-3,3]$ a degree-384 polynomial approximates a rescaled integral with explicit error bounds. Integer arithmetic then isolates the only zero of $g'$.</p>
+  </div>
+  <dl class="ledger">
+   <div><dt>Known before</dt><dd>The function $f$, its integral formula and the convergence (Janson and Warnke). They asked whether the maximum is unique and conjectured ${\lambda_* > 1}$.</dd></div>
+   <div><dt>Result</dt><dd>A unique peak above $\lambda=1$ and a certified interval of width $10^{-27}$ for its location.</dd></div>
+   <div><dt>In Lean</dt><dd>Theorem 1.1 from the integral formula, including the location interval and the sign of $g''$ at the peak.</dd></div>
+   <div><dt>Other checks</dt><dd>The random graph limit and its integral representation come from earlier work. Two programs bound the height $g(\lambda_*)$.</dd></div>
+   <div><dt>Not covered</dt><dd>How large $n$ has to be for the limit to be accurate.</dd></div>
+   <div><dt>Review</dt><dd>AI assistants wrote the proofs. No independent human peer review.</dd></div>
+  </dl>
+ </div>
+ <div class="refs"><h2>Sources</h2><ul class="src">
+  <li><a href="https://hexagonmath.org/2701.00567v1">Strict unimodality of the logarithmic derivative of susceptibility in the critical random graph</a>, Hexagon preprint, 2027, with <a href="https://github.com/arturfse/math/tree/main/01-susceptibility-peak">proofs and code</a></li>
+  <li>S. Janson and L. Warnke, <a href="https://arxiv.org/abs/1611.08549">On the critical probability in percolation</a>, Theorem 1.3 and the question that follows. <a href="https://doi.org/10.1214/17-EJP52">Journal version</a>, 2018.</li>
+ </ul></div>
+</section>
+
+<section class="panel" id="panel-gichev" role="tabpanel" aria-labelledby="tab-gichev" hidden>
+ <h2 class="sr">Gichev's conjecture</h2>
+ <div class="claim">
+ <p>Take two real spherical harmonics of the same degree $n\ge1$ on $S^2$ with finitely many common zeros. If their orders of vanishing at $p$ are $k_p$ and $\ell_p$, then</p>
+ <p>$$\sum_{p}\gcd(k_p,\ell_p)\;\ge\;2n .$$</p>
+ <p>Equality occurs in every degree. Gichev’s original weight was $k_p\ell_p$.</p>
+ <nav class="papers" aria-label="Spherical harmonics resources"><a href="https://github.com/arturfse/math/blob/main/02-gichev/paper.pdf">Paper (PDF)</a> <a href="https://github.com/arturfse/math/tree/main/02-gichev/formal">Lean proofs</a> <a href="https://github.com/arturfse/math/blob/main/02-gichev/VERIFICATION.md">Verification guide</a> <a href="https://hexagonmath.org/2701.01024v1">Hexagon</a></nav>
+ </div>
+ <div class="lead">
+  <div class="text">
+  <p>Spherical harmonics describe patterns of vibration on a sphere. Try changing the degree. In the simulation, grains of sand move away from the vibrating regions and settle along the nodal lines, where the harmonic vanishes.</p>
+  <p>Gichev raised the counting problem in 2004. For transverse intersections, where the lines cross at a nonzero angle, the least possible number of common zeros is $2n$. Singular intersections change the answer.</p>
+  <p>Count each smooth branch through a point once. For a spherical harmonic this gives its order of vanishing. The real and imaginary parts of $(x+iy)^n$ meet only at the poles. Each has $n$ branches through each pole. The gcd counts each pole $n$ times, giving exactly $2n$.</p>
+  </div>
+  <figure>
+   <canvas id="sand" class="turn" role="img" aria-label="Grains of sand on a sphere gathering along the nodal lines of a random harmonic"></canvas>
+   <div class="ctl" style="margin-top:12px"><label for="deg">Degree $n$ = <span id="degn" class="num">6</span></label><input id="deg" type="range" min="1" max="12" step="1" value="6"></div>
+   <div class="row"><button class="go" id="other">New harmonic</button><button class="go" id="scatter">Scatter again</button></div>
+   <figcaption style="margin-top:8px">Simulation with <span id="grains">14,000</span> grains on a random harmonic. Grains on the far side are pale.</figcaption>
+  </figure>
+ </div>
+ <figure>
+  <div class="pick" id="pick" role="group" aria-label="Choose a pair"></div>
+  <div class="three" id="three"></div>
+  <figcaption class="fold">Three pairs of degree 6. Each harmonic is tinted and ruled with contour lines where it is positive, and its nodal lines are drawn thick. Dots mark the common zeros, with area proportional to the gcd. <span class="rest">The first two attain the minimum total weight of 12. The last plot marks 44 numerically located intersections. Common zeros come in antipodal pairs, so half of them are on the far side. Drag a sphere to turn it.</span><button class="more" data-fold aria-expanded="false"></button></figcaption>
+ </figure>
+ <div class="duo">
+  <div class="text">
+  <p>The greatest common divisor (gcd) is never larger than the product, so Gichev's conjecture follows from the theorem. Where 3 lines cross 5, his weight is 15 and the gcd is 1. If ${k_p}$ and ${\ell_p}$ are coprime at every common zero, there are at least $2n$ distinct zeros.</p>
+  <p>The gcd enters through a winding number. Follow the values ${(u, v)}$ of the two functions along a small circle around a common zero. They trace a closed loop that avoids the origin. A global argument shows that the winding numbers of these loops have absolute values adding up to at least $2n$. The local part of the proof bounds each of them by ${\gcd(k_p,\ell_p)}$.</p>
+  </div>
+  <dl class="ledger">
+   <div><dt>Known before</dt><dd>Gichev proved the zonal case. The product and minimum weights also follow from classical signature and cubature methods, as explained in Section 3 of the paper.</dd></div>
+   <div><dt>Result</dt><dd>The sharp gcd bound and the local index classification. Exactly two zeros occur only for a basis of the span of $\Re(x+iy)^n$ and $\Im(x+iy)^n$ after a change of orthonormal coordinates.</dd></div>
+   <div><dt>In Lean</dt><dd>Two proofs of the global estimate share a local argument. Lean also checks the minima on spheres, the local index results and the threshold for noncircular curves. Comparator covers 12 selected statements.</dd></div>
+   <div><dt>Scope</dt><dd>The local surface results use coordinates. Existence of an isothermal chart is a classical input. Section 6 identifies the arguments given only on paper.</dd></div>
+   <div><dt>Review</dt><dd>AI assistants wrote the proofs. No independent human peer review.</dd></div>
+  </dl>
+ </div>
+ <figure>
+  <div class="loop">
+   <div><svg id="star" viewBox="-116 -116 232 232" role="img" aria-label="Three red and five black nodal lines crossing at one point, with a circle around it"></svg></div>
+   <div class="stack"><canvas id="wind" aria-hidden="true"></canvas><svg id="lis" viewBox="-116 -116 232 232" role="img" aria-label="Closed loop traced by the two values along the circle, shaded by winding number"></svg></div>
+   <div>
+    <div class="ctl"><label for="walk">Angle</label><input id="walk" type="range" min="0" max="360" step="1" value="32"><label for="shear">Subtract</label><input id="shear" type="range" min="0" max="1" step="0.01" value="0"></div>
+    <p class="sub" id="lisnote" style="margin:14px 0 0"></p>
+    <button class="go" id="again">Play</button>
+   </div>
+  </div>
+  <figcaption class="fold">The picture starts with $u=\operatorname{Im} z^3$ and $v=\operatorname{Im} z^5 + 0.23\operatorname{Re} z^9$. On the unit circle the second plot traces the pair of values. Shading records the winding number around each point. <span class="rest">The second slider subtracts $2s\cos(2t)\,u$ from $v$, where $t$ is the angle and $s$ runs from 0 to 1. The six marked values at $u=0$ stay fixed.</span><button class="more" data-fold aria-expanded="false"></button></figcaption>
+ </figure>
+ <div class="text">
+ <p>At the end of the slider, subtracting $2\cos(2t)\sin(3t)$ turns $\sin(5t)$ into $-\sin t$. The small ninth harmonic remains. The second coordinate now crosses zero twice. The loop never passes through the origin, so its winding number stays at $-1$. In general the same operation on the leading terms reduces the larger frequency $\ell$ to $|\ell-2k|$ when $k$ does not divide $\ell$. Repeating this reduction gives the gcd bound.</p>
+ <p>For two real harmonic functions on a surface, fix the leading forms at an isolated common zero in an oriented isothermal chart. If the forms vanish on a common ray, every signed divisor of the gcd can occur as the local index, as can zero. Without a common ray they determine a single index. Its absolute value is zero or the gcd.</p>
+ <p>For unequal positive degrees on $S^2$, the minimum is two if both degrees are odd and zero otherwise. The same parity rule applies to $s$ harmonics of a common positive degree on $S^s$ for $s\ge3$. In these cases the minima can be attained with transverse intersections.</p>
+ <p>What if the common zero set is infinite? Through degree four, two independent harmonics of equal degree on $S^2$ share only circles and possibly a finite set of points. In every degree from five on, some pairs share a curve that no finite union of circles covers.</p>
+ </div>
+ <div class="refs"><h2>Sources</h2><ul class="src">
+  <li><a href="https://hexagonmath.org/2701.01024v1">Counting common zeros of spherical harmonics</a>, Hexagon preprint, 2027.</li>
+  <li>V. M. Gichev, <a href="https://arxiv.org/abs/math/0511688">A note on common zeroes of Laplace–Beltrami eigenfunctions</a>, published in 2004, posted on arXiv in 2005.</li>
+  <li>V. M. Gichev, <a href="https://arxiv.org/abs/0705.2547">Some remarks on spherical harmonics</a>, 2008, pp. 9–10 of the preprint.</li>
+  <li>D. Eisenbud, H. I. Levine, <a href="https://doi.org/10.2307/1971156">An algebraic formula for the degree of a C<sup>∞</sup> map germ</a>, 1977</li>
+  <li>A. G. Khovanskii, <a href="https://www.math.toronto.edu/askold/1979-Faa-1-english.pdf">Index of a polynomial field</a>, 1979</li>
+  <li>M. Hirao, T. Okuda and M. Sawa, <a href="https://doi.org/10.2969/jmsj/06820711">Some remarks on cubature formulas with linear operators</a>, 2016.</li>
+  <li>D. Akhiezer and B. Kazarnovskii, <a href="https://arxiv.org/abs/1605.07397">On common zeros of eigenfunctions of the Laplace operator</a>, 2017, Section 5.</li>
+  <li>V. M. Gichev, <a href="https://doi.org/10.1134/S1055134422020031">Completely reducible factors of harmonic polynomials of three variables</a>, 2021, English translation 2022.</li>
+  <li>J. E. Greilhuber, <a href="https://arxiv.org/abs/2407.07039">Quadratic cones on which few harmonic functions vanish</a>, 2024.</li>
+ </ul></div>
+</section>
+
+<section class="panel" id="panel-anticoherent" role="tabpanel" aria-labelledby="tab-anticoherent" hidden>
+ <h2 class="sr">Anticoherent spin states</h2>
+ <div class="claim">
+ <p>Let $j$ be a positive integer or half-integer and $t\ge1$ an integer. If a pure spin-$j$ state is anticoherent of order $t$, then</p>
+ <p>$$2j\;\ge\;\left\lfloor\frac{(t+2)^2}{4}\right\rfloor .$$</p>
+ <p>Equality is possible exactly for $t=1,2,3,5$. In each case the state is unique up to rotation and an overall phase.</p>
+ <nav class="papers" aria-label="Anticoherent spin states resources"><a href="https://github.com/arturfse/math/blob/main/04-spin/paper.pdf">Paper (PDF)</a> <a href="https://github.com/arturfse/math/tree/main/04-spin/formal">Lean proofs</a> <a href="https://github.com/arturfse/math/blob/main/04-spin/VERIFICATION.md">Verification guide</a></nav>
+ </div>
+ <div class="text intro">
+ <p>Ettore Majorana described a pure spin-$j$ state by $2j$ points on a sphere, often called stars. When all stars coincide, the spin behaves like a compass needle. Its direction becomes less definite as the stars spread out.</p>
+ <p>A measurement along an axis has ${2j+1}$ possible outcomes, ${m = -j, \ldots, j}$. A pure state is anticoherent of order $t$ if the averages of ${m, m^2, \ldots, m^t}$ are the same for every axis. Such states are studied as sensors for rotations about an unknown axis.</p>
+ </div>
+ <figure>
+  <div class="row" id="solids" role="group" aria-label="Choose a state"></div>
+  <div class="spin">
+   <canvas id="ball" tabindex="0" role="img" aria-label="Sphere with the stars of the chosen state and a movable axis of measurement. Arrow keys turn the axis."></canvas>
+   <div>
+    <p class="lab two"><span>Probability of each outcome $m$</span><span class="sub"><svg viewBox="0 0 26 8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="#565c67" stroke-width="1.5" stroke-dasharray="6 4"/></svg>uniform</span></p>
+    <svg id="hist" role="img" aria-label="Probabilities of the outcomes m for the chosen axis"></svg>
+    <p class="lab avg">Averages compared with uniform</p>
+    <svg id="mom" role="img" aria-label="Deviation of the averages of powers of m from their uniform values"></svg>
+    <div class="row"><button class="go" id="sweep">Rotate the axis</button><button class="go" id="aim">Point at a star</button><span class="sub" id="spnote"></span></div>
+   </div>
+  </div>
+  <figcaption class="fold">Drag the arrow to change the measurement axis. Point it at a star of the icosahedron. Only three of the thirteen outcomes have positive probability, yet all moments through order five agree with those of the uniform distribution. <span class="rest">Stars on the far side appear pale. Dark blue indicates a higher probability of measuring $m=j$ along that direction. Below, each dot shows a moment’s deviation from the uniform value, divided by the corresponding power of $j$. The bars estimate the range from 700 sampled axes.</span><button class="more" data-fold aria-expanded="false"></button></figcaption>
+ </figure>
+ <div class="duo">
+  <div class="text">
+  <p>Write $N=2j$ for the number of stars. At equality the four constellations are an antipodal pair, a regular tetrahedron, an octahedron and an icosahedron. They have $2,4,6$ and $12$ stars, respectively. What prevents a smaller constellation from working?</p>
+  <p>Point the axis at a star. The outcome $m=-j$ now has probability zero. The first $t$ moments are independent of direction, so they still equal those of the uniform distribution on all $N+1$ outcomes. A nonnegative polynomial on the remaining grid gives a bound on how many outcomes we need. Hahn polynomials restrict which cases can attain equality.</p>
+  </div>
+  <dl class="ledger">
+   <div><dt>Known before</dt><dd>The linear bound is $t\le j$. For even order $t=2s$, an earlier dimension argument gives $N\ge(s+1)^2-1$. Low-order thresholds were also known or announced.</dd></div>
+   <div><dt>Result</dt><dd>One bound for all orders and a classification of equality. At spin eight, Grassl’s example attains the largest possible order, five.</dd></div>
+   <div><dt>In Lean</dt><dd>The bound, equality orders, rotated forms and spin-eight maximum. Comparator checks eight statements.</dd></div>
+   <div><dt>Other checks</dt><dd>The paper gives the geometric interpretation, design comparisons and a subspace bound. Five additional exclusions use exact arithmetic outside Lean.</dd></div>
+   <div><dt>Open</dt><dd>Whether the bound is close to the truth for large $t$.</dd></div>
+   <div><dt>Review</dt><dd>AI assistants wrote the proofs. No independent human peer review.</dd></div>
+  </dl>
+ </div>
+ <figure>
+  <svg id="chart" role="img" aria-label="Spin order versus 2j from 2 to 20. Equality occurs at 2, 4, 6 and 12 stars. Crosses mark additional exclusions of order 4 for 10 and 11 stars and order 6 for 17 stars."></svg>
+  <figcaption class="fold">Each column shows the orders attained by an example in Grassl’s tables. The top dot is black, or red at equality. The red line uses the bound and its equality cases. Crosses mark further exclusions at $(N,t)=(10,4),(11,4),(17,6)$. <span class="rest">An empty cell below the line makes no claim about existence. The remaining two certificates exclude $(21,7)$ and $(26,8)$, outside this chart.</span><button class="more" data-fold aria-expanded="false"></button></figcaption>
+ </figure>
+ <div class="text">
+ <p>A spherical $t$-design averages every polynomial of degree at most $t$ just as the sphere does. The Delsarte–Goethals–Seidel lower bound for its size on $S^2$ is the same number as in the spin inequality. The same four figures attain equality. For other constellations the two properties can differ.</p>
+ <p>Björk and coauthors conjectured that for each $N$ the highest spin order and the highest design strength coincide. The paper verifies agreement for $N=2,3,4,6,8,10,11,12,16$. The comparisons at 10 and 11 use the design bound of Singh and Singh. The argument leaves the general conjecture open.</p>
+ </div>
+ <div class="refs"><h2>Sources</h2><ul class="src">
+  <li><a href="https://github.com/arturfse/math/tree/main/04-spin">A lower bound on spin for pure anticoherent states</a>, manuscript and proofs.</li>
+  <li>D. Baguette, T. Bastin, J. Martin, <a href="https://arxiv.org/abs/1407.1738">Multiqubit symmetric states with maximally mixed one-qubit reductions</a>, 2014</li>
+  <li>J. Denis, J. Martin, <a href="https://arxiv.org/abs/2106.11680">Extreme depolarization for any spin</a>, 2022</li>
+  <li>M. Grassl, <a href="http://polarization.markus-grassl.de/">Tables of extremal polarization states</a>.</li>
+  <li>G. Björk et al., <a href="https://doi.org/10.1088/0031-8949/90/10/108008">Stars of the quantum Universe</a>, 2015, Sections 5 and 7.</li>
+  <li>A. Z. Goldberg and others, <a href="https://arxiv.org/abs/2010.04732">Extremal quantum states</a>, 2020</li>
+  <li>J. Martin, S. Weigert and O. Giraud, <a href="https://arxiv.org/abs/1909.08355">Optimal detection of rotations about unknown axes</a>, 2020, Section 4.4.5.</li>
+  <li>E. Serrano-Ensástiga, C. Chryssomalakos and J. Martin, <a href="https://arxiv.org/abs/2404.15548">Quantum metrology of rotations with mixed spin states</a>, 2025.</li>
+  <li>P. Delsarte, J. M. Goethals and J. J. Seidel, <a href="https://doi.org/10.1007/BF03187604">Spherical codes and designs</a>, 1977.</li>
+  <li>R. Okada, <a href="https://arxiv.org/abs/2502.14165">A quantum analog of Delsarte’s linear programming bounds</a>, 2025, Theorem 2.2.2.</li>
+  <li>Z. He, <a href="https://api.datacite.org/dois/10.5281/zenodo.25119300">Archived abstract on low-order thresholds</a>, 2026. The manuscript was unavailable.</li>
+  <li>S. Singh and V. Singh, <a href="https://arxiv.org/abs/2609.31689">Finite-defect rigidity and the minimum spherical 4-design on the two-sphere</a>, 2026.</li>
+ </ul></div>
+</section>
+
+<section class="panel" id="panel-cao-wang-zuo" role="tabpanel" aria-labelledby="tab-cao-wang-zuo" hidden>
+ <h2 class="sr">Cao–Wang–Zuo conjecture</h2>
+ <div class="claim">
+ <p>Fix $\alpha\ne0$ and write $z=\sin\theta$ for height on the sphere. Among degree-two Rossby–Haurwitz waves with linear term $\alpha z$, exactly one pair of polar orbits has the same distribution of absolute vorticity.</p>
+ <p>Representatives are $\alpha(z+W)$ and $\alpha(z-W)$, with</p>
+ <p>$$W=\tfrac12(3z^2-1)+\sqrt2\,(x^2-y^2).$$</p>
+ <p>They are mirror images. Equatorial reflection $R$ acts on vorticity by $Sf=-f\circ R$.</p>
+ <nav class="papers" aria-label="Rossby–Haurwitz waves resources"><a href="https://github.com/arturfse/math/blob/main/03-rossby/paper.pdf">Paper (PDF)</a> <a href="https://github.com/arturfse/math/tree/main/03-rossby/formal">Lean proofs</a> <a href="https://github.com/arturfse/math/blob/main/03-rossby/VERIFICATION.md">Verification guide</a></nav>
+ </div>
+ <div class="text intro">
+ <p>In an ideal incompressible flow on a rotating sphere, each particle keeps its absolute vorticity. The flow also preserves area. Raise the water level in the picture. The areas above it agree at every height, even when the regions have different shapes.</p>
+ <p>In Remark 6.3, Cao, Wang and Zuo asked whether this distribution determines $f=\alpha z+Y$, with $Y$ a degree-two spherical harmonic, up to composition with an orthogonal map fixing both poles. These maps include rotations around the axis and reflections across meridian planes. They act by composition alone. Reflection across the equator exchanges the poles and adds a minus sign to the reflected vorticity.</p>
+ </div>
+ <figure>
+  <div class="planets">
+   <div class="gl"><p class="lab">${\sin\theta + W}$</p><div class="stack"><canvas class="globe turn" id="g1" role="img" aria-label="Globe of the first wave"></canvas><canvas class="over" id="f1" aria-hidden="true"></canvas></div></div>
+   <div class="mid">
+    <div class="twin num"><p id="a1"></p><p id="a2"></p></div>
+    <svg id="dist" role="img" aria-label="Share of the sphere above each level. The curves of the two waves coincide."></svg>
+    <input id="sea" type="range" min="-2" max="1.96" step="0.02" value="0.5" aria-label="Water level"><p class="sub hint" style="margin-bottom:0">Drag to change the water level</p>
+    <p class="sub hint" style="margin:10px 0 0"><button class="go in" id="hold">Pause the flow</button></p>
+   </div>
+   <div class="gr"><p class="lab">${\sin\theta - W}$</p><div class="stack"><canvas class="globe turn" id="g2" role="img" aria-label="Globe of the second wave"></canvas><canvas class="over" id="f2" aria-hidden="true"></canvas></div></div>
+   <canvas class="map" id="m1" role="img" aria-label="Equal-area map of the first wave"></canvas>
+   <canvas class="map" id="m2" role="img" aria-label="Equal-area map of the second wave"></canvas>
+  </div>
+  <figcaption class="fold">The two profiles $F_\pm=z\pm W$ are shown at $\alpha=1$. At level zero each has exactly half its area strictly above the water. On the left this is one connected region. On the right there are two. <span class="rest">The streaks follow the corresponding steady flows at rotation rate $\omega=1/3$, with time rescaled. Drag either globe to rotate both. The lower maps preserve area. The numerical labels estimate each area separately.</span><button class="more" data-fold aria-expanded="false"></button></figcaption>
+ </figure>
+ <div class="duo">
+  <div class="text">
+  <p>The maximum of $F_+$ is $2$ at the north pole alone. The maximum of $F_-$ is also $2$, at two points of height $3-2\sqrt2$. Composition with a rotation or reflection preserves the number of maxima, so it cannot take one profile to the other.</p>
+  <p>Why do the areas agree? Reflecting across the equator takes $z$ to $-z$ and leaves $W$ fixed, so $F_-=-F_+\circ R$. For $F=F_+$, the spherical averages satisfy the following recurrence for $m\ge2$.</p>
+  <p>$$(4m^2-1)\,\langle F^m\rangle = 16\,(m-1)^2\,\langle F^{m-2}\rangle .$$</p>
+  <p>Since $\langle F\rangle=0$, all odd moments vanish. The values lie in a bounded interval, so the moments determine the distribution. It is symmetric about zero, which is exactly the condition under which the signed reflection preserves a distribution.</p>
+  <p>For each fixed nonzero $\alpha$, any two waves with the same distribution are related by a map fixing both poles, possibly followed by this signed reflection. Comparing moments of orders two through nine suffices. Eight do not suffice.</p>
+  </div>
+  <dl class="ledger">
+   <div><dt>Known before</dt><dd>Signed equatorial reflection is a symmetry of the fluid equation. Cao, Wang and Zuo proved orbital stability.</dd></div>
+   <div><dt>Result</dt><dd>One exceptional pair of polar orbits, the distribution criterion for signed reflection and the sharp cutoff at nine moments.</dd></div>
+   <div><dt>In Lean</dt><dd>The classification, failure at eight moments for $\alpha=1$, the reflected velocities and the stationary and energy identities in polynomial coordinates. Comparator checks 28 statements.</dd></div>
+   <div><dt>On paper</dt><dd>Scaling the eight-moment example to any nonzero $\alpha$, the geometric interpretation of the operators and the time-dependent symmetry.</dd></div>
+   <div><dt>Stability</dt><dd>The counterexample concerns Remark 6.3. The stability theorem remains valid.</dd></div>
+   <div><dt>Review</dt><dd>AI assistants wrote the proofs. No independent human peer review.</dd></div>
+  </dl>
+ </div>
+ <div class="refs"><h2>Sources</h2><ul class="src">
+  <li><a href="https://github.com/arturfse/math/tree/main/03-rossby">Equatorial reflection and rearrangements of degree-two Rossby–Haurwitz waves</a>, manuscript and proofs.</li>
+  <li>D. Cao, G. Wang and B. Zuo, <a href="https://arxiv.org/abs/2305.03279v4">Stability of degree-2 Rossby–Haurwitz waves</a>, Remark 6.3 in version 4. <a href="https://doi.org/10.1007/s00205-026-02266-5">Journal version</a>, online December 2026.</li>
+  <li>A. Bihlo and R. O. Popovych, <a href="https://arxiv.org/abs/0902.4099v3">Lie symmetries and exact solutions of the barotropic vorticity equation</a>, 2009.</li>
+  <li>E. Dos Santos Cardoso-Bihlo and R. O. Popovych, <a href="https://arxiv.org/abs/1206.6919v4">Complete point symmetry group of the barotropic vorticity equation on a rotating sphere</a>, 2013.</li>
+ </ul></div>
+</section>
+
+<section class="all" id="checks">
+ <h2>Verification</h2>
+ <div class="folds">
+  <div class="fold"><h3><button data-fold aria-expanded="false">Lean</button></h3><div class="rest">
+  <p>All four projects use Lean 4 and Mathlib. The proofs use only propositional extensionality, classical choice and quotient soundness as axioms. Comparator checked selected results against separate formal statements, covering one for the random graph, twelve for spherical harmonics, eight for spin and twenty-eight for waves.</p>
+  <p>These checks apply to formal statements. Readers still need to compare each statement with the mathematical question. The verification guide for each paper identifies the scope of its checks.</p>
+  </div></div>
+  <div class="fold"><h3><button data-fold aria-expanded="false">Publication</button></h3><div class="rest">
+  <p>The <a href="https://github.com/arturfse/math">public repository</a> contains all four papers and their verification files. Hexagon also hosts the <a href="https://hexagonmath.org/2701.00567v1">random graph</a> and <a href="https://hexagonmath.org/2701.01024v1">spherical harmonics</a> preprints. AI assistants developed the proofs, code and manuscripts. The coordinator selected the problems and has not independently checked the proofs. None of these papers has undergone independent human peer review.</p>
+  </div></div>
+  <div class="fold"><h3><button data-fold aria-expanded="false">Figures</button></h3><div class="rest">
+  <p>The interactive figures are numerical illustrations. The network uses one fixed set of edge thresholds. Both growth curves use precomputed samples. The common zeros in the random pair are located numerically. Spin probabilities come from the star coordinates. The wave plots integrate the areas separately and count connected regions on a grid.</p>
+  </div></div>
+ </div>
+</section>
+
+</main>
+<footer><a href="#">Four theorems</a> &nbsp;·&nbsp; <a href="https://github.com/arturfse/math">GitHub</a> &nbsp;·&nbsp; January 2027</footer>
+</body>
+</html>
